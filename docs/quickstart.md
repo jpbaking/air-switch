@@ -1,10 +1,8 @@
 ---
 title: Quickstart guide
+description: Install AirSwitch, add your proxy, switch from the toolbar, and route sites by rules, in about five minutes.
+lede: From installing AirSwitch to routing traffic through your proxy, in about five minutes. You need the address and port of a proxy server you can use; AirSwitch does not provide one.
 ---
-
-[← Home](./)
-
-This guide takes you from installing AirSwitch to routing traffic through a proxy, in about five minutes. You need the address and port of a proxy server you can use (AirSwitch does not provide one).
 
 ## 1. Install the extension
 
@@ -44,7 +42,7 @@ The **Bypass List** lists hosts that always connect directly, one per line. Loca
 
 Click the AirSwitch toolbar icon (or press **Alt+Shift+O**) and pick a profile. The highlighted entry is the active one.
 
-![The toolbar popup listing profiles](images/05-popup.png)
+![The toolbar popup listing profiles](images/05-popup.png){: .small}
 
 - **[Direct]** connects without any proxy.
 - **[System Proxy]** uses your operating system's proxy settings. This is the default.
@@ -53,11 +51,15 @@ Click the AirSwitch toolbar icon (or press **Alt+Shift+O**) and pick a profile. 
 
 That's it: choose your Proxy Profile and the browser's traffic goes through it. Choose **[Direct]** or **[System Proxy]** to turn it off again.
 
-## 4. Use rules to switch automatically (optional)
+![Diagram: the active profile decides where every request from the browser goes](img/hero.svg){: .diagram}
+
+## 4. Use rules to switch automatically (optional) {#rules}
 
 If you only want *some* sites to use a proxy, use a Switch Profile such as **auto switch**. Each row is a rule: a condition and the profile to use when it matches. Rules are checked top to bottom and the first match wins; anything that matches no rule uses the **Default** row at the bottom.
 
 ![Auto switch rules with host wildcard and IP/CIDR conditions](images/04-auto-switch.png)
+
+![Diagram: rules run top to bottom and the first match picks the profile](img/flow-switch.svg){: .diagram}
 
 In this example:
 
@@ -73,7 +75,7 @@ To add a rule, click **Add condition**, choose a **Condition Type**, type the pa
 Tips:
 
 - **IP / CIDR** accepts `10.0.0.0/8`, `192.168.1.1` or `fc00::/7`. It matches URLs that use a literal IP address, not domain names.
-- For `https://` sites, use **Host wildcard** or **IP / CIDR** (or **Host regex**, after turning on **Show advanced condition types** under **Interface**). Browsers hide the path of `https://` URLs from proxy rules, so URL-based conditions only see full paths on `http://`. See the [FAQ](https://github.com/jpbaking/air-switch/blob/main/FAQ.md) for details.
+- For `https://` sites, use **Host wildcard** or **IP / CIDR** (or **Host regex**, after turning on **Show advanced condition types** under **Interface**). Browsers hide the path of `https://` URLs from proxy rules, so URL-based conditions only see full paths on `http://`. See the [FAQ](faq.html) for details.
 - **[System Proxy]** cannot be used inside rules. Create a Proxy Profile with your system proxy's address instead.
 
 ## 5. Back up your settings
@@ -90,8 +92,17 @@ Backups are only stored where you save them; AirSwitch never uploads anything.
 
 ![Interface settings page](images/07-interface.png)
 
+## Go further with rusty-conduit
+
+AirSwitch only sets the browser's proxy; you still need a proxy to point it at. [rusty-conduit](https://rusty-conduit.lazyway.io/) is a family of small, fast proxies in single Rust binaries, from the same author:
+
+- **Reach a homelab or private network:** run `rusty-conduit-ssh my-bastion`, then point an AirSwitch rule such as `*.home.internal` at a SOCKS5 profile on `127.0.0.1:1080`.
+- **Use the same rules outside the browser:** `rusty-conduit-switch` and the Rusty Conduit GUI desktop app import AirSwitch backups, so command-line tools, SDKs and containers can follow the rules you already wrote.
+
+![Diagram: an AirSwitch rule sends homelab hosts through rusty-conduit-ssh and everything else direct](img/uc-rusty.svg){: .diagram}
+
 ## Need help?
 
-- [FAQ](https://github.com/jpbaking/air-switch/blob/main/FAQ.md)
-- [Privacy policy](https://github.com/jpbaking/air-switch/blob/main/PRIVACY.md)
+- [FAQ](faq.html)
+- [Privacy policy](privacy.html)
 - [Open an issue](https://github.com/jpbaking/air-switch/issues)

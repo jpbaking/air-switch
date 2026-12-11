@@ -162,13 +162,11 @@ msgstr ""
 #, fuzzy
 msgid "condition_alert_fullUrlLimitation"
 msgstr ""
-"Повна відповідність URL-адреси більше не можливо для<code>https://</"
-"code>починаючи з Chrome 52. <ahref='https://github.com/FelisCatus/"
-"AirSwitch/wiki/Chromium-Full-URL- Limitation'>Дізнатися більше...</a>"
+"Повна відповідність URL-адреси більше не можливо для<code>https://</code>починаючи з Chrome 52. <ahref='https://air-switch.lazyway.io/faq.html#full-url-matching-on-https'>Дізнатися більше...</a>"
 
 msgid "condition_alert_fullUrlLimitationLink"
 msgstr ""
-"https://github.com/jpbaking/air-switch/blob/main/FAQ.md#full-url-matching-on-https"
+"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
 
 #, fuzzy
 msgid "condition_group_default"
@@ -1430,16 +1428,12 @@ msgstr ""
 #, fuzzy
 msgid "about_disclaimer_privacy"
 msgstr ""
-"AirSwitch не відслідковує вас і не вставляє рекламу в веб-сторінки. Будь "
-"ласка, ознайомтеся з нашою <ahref='https://github.com/FelisCatus/"
-"AirSwitch/wiki/Privacy#english'>політикою конфіденційності</a>."
+"AirSwitch не відслідковує вас і не вставляє рекламу в веб-сторінки. Будь ласка, ознайомтеся з нашою <ahref='https://air-switch.lazyway.io/privacy.html'>політикою конфіденційності</a>."
 
 #, fuzzy
 msgid "about_help"
 msgstr ""
-"Інші питання? Потрібна допомога з використанням AirSwitch? Будь ласка, "
-"дивіться наш <ahref='https://github.com/FelisCatus/SwitchyOmega/wiki/"
-"FAQ'>FAQ</a>."
+"Інші питання? Потрібна допомога з використанням AirSwitch? Будь ласка, дивіться наш <ahref='https://air-switch.lazyway.io/faq.html'>FAQ</a>."
 
 #, fuzzy
 msgid "about_copyright"

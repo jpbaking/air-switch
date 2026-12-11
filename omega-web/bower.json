@@ -11,7 +11,7 @@
     "extension"
   ],
   "license": "GPL",
-  "homepage": "https://github.com/jpbaking/air-switch",
+  "homepage": "https://air-switch.lazyway.io/",
   "private": true,
   "ignore": [
     "**/.*",

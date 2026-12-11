@@ -130,7 +130,8 @@ msgid "condition_alert_fullUrlLimitation"
 msgstr ""
 
 msgid "condition_alert_fullUrlLimitationLink"
-msgstr "https://github.com/jpbaking/air-switch/blob/main/FAQ.md#full-url-matching-on-https"
+msgstr ""
+"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
 
 msgid "condition_group_default"
 msgstr " "
@@ -1108,15 +1109,11 @@ msgstr "AirSwitch proxy, VPN veya diğer ağ servislerini sağlamaz."
 
 msgid "about_disclaimer_privacy"
 msgstr ""
-"AirSwitch sizi takip etmez veya internet sitelerine reklam yerleştirmez. "
-"Lütfen <a href='https://github.com/FelisCatus/SwitchyOmega/wiki/"
-"Privacy#english'>gizlilik politikası</a> sayfasına bakın."
+"AirSwitch sizi takip etmez veya internet sitelerine reklam yerleştirmez. Lütfen <a href='https://air-switch.lazyway.io/privacy.html'>gizlilik politikası</a> sayfasına bakın."
 
 msgid "about_help"
 msgstr ""
-"AirSwitch kullanımı hakkında yardım ve diğer sorularınız için lütfen "
-"bakınız: <a href='https://github.com/FelisCatus/SwitchyOmega/wiki/"
-"FAQ'>SSS</a>."
+"AirSwitch kullanımı hakkında yardım ve diğer sorularınız için lütfen bakınız: <a href='https://air-switch.lazyway.io/faq.html'>SSS</a>."
 
 msgid "about_copyright"
 msgstr ""

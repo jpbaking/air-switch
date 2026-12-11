@@ -1,0 +1,144 @@
+---
+layout: default
+---
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Chrome · Brave · Edge · Firefox · Manifest V3</p>
+        <h1>Switch proxies in one click. Nothing phones home.</h1>
+        <p class="lede">AirSwitch keeps your proxies as profiles you pick from the toolbar, or routes each site by rules. It is strictly offline: no sync, no telemetry, no downloads.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://chromewebstore.google.com/detail/airswitch/dnckmdmcmfpmdeanggkddgahdokealim">Add to Chrome, Brave, Edge</a>
+          <a class="btn primary" href="https://addons.mozilla.org/en-US/firefox/addon/airswitch/">Add to Firefox</a>
+          <a class="btn" href="{{ '/quickstart.html' | relative_url }}">Quickstart guide</a>
+        </div>
+        <p class="notice"><strong>Bring your own proxy.</strong> AirSwitch sets which proxy your browser uses. It does not provide proxy servers or VPN service. Need one for development or a homelab? See <a href="#rusty-conduit">rusty-conduit</a>.</p>
+        <figure class="hero-fig">
+          <img src="img/hero.svg" width="960" height="380" alt="Every request from your browser goes through AirSwitch, which applies the profile you picked in the toolbar popup: [Direct] sends traffic straight out, a Proxy Profile sends it through one proxy server, an auto switch profile picks direct or a proxy per site by rules, and [System Proxy] uses your operating system's proxy settings.">
+        </figure>
+      </div>
+    </section>
+
+    <section id="why" class="band">
+      <div class="wrap">
+        <h2>Why people use it</h2>
+        <div class="grid features">
+          <article>
+            <h3>One click, or one shortcut</h3>
+            <p>Pick <code>[Direct]</code>, a proxy, or a rule set from the toolbar popup, or press <code>Alt+Shift+O</code>. The change applies right away, with no restart.</p>
+          </article>
+          <article>
+            <h3>Rules per site</h3>
+            <p>Send <code>*.example.com</code> through the office proxy and everything else direct. Host and URL wildcards, regexes, and a Default row; the first matching rule wins.</p>
+          </article>
+          <article>
+            <h3>IP / CIDR built in</h3>
+            <p>Route <code>10.0.0.0/8</code>, <code>192.168.1.1</code> or <code>fc00::/7</code> without turning on advanced settings. IPv4 and IPv6, with a bare IP treated as a single host.</p>
+          </article>
+          <article>
+            <h3>Strictly offline</h3>
+            <p>No GitHub Gist or WebDAV sync, no <code>chrome.storage.sync</code>, no online rule lists or remote PAC URLs, no telemetry. Settings live in your browser.</p>
+          </article>
+          <article>
+            <h3>Every common proxy type</h3>
+            <p>HTTP, HTTPS, SOCKS4 and SOCKS5, with optional username and password, per-scheme servers, a bypass list, and PAC export for other browsers.</p>
+          </article>
+          <article>
+            <h3>Bring your old settings</h3>
+            <p>Restore <code>.bak</code> backups from SwitchyOmega or ZeroOmega. Legacy sync and online fields are stripped on import, so nothing reaches out.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="flows">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="sub">Pick a view to see where your traffic goes, and where your settings stay.</p>
+        <div class="tabs" role="tablist" aria-label="How AirSwitch works">
+          <button type="button" role="tab" id="tab-rules" aria-controls="panel-rules" aria-selected="true">By rules</button>
+          <button type="button" role="tab" id="tab-offline" aria-controls="panel-offline" aria-selected="false">Offline by design</button>
+        </div>
+        <figure class="panel" role="tabpanel" id="panel-rules" aria-labelledby="tab-rules">
+          <a href="img/flow-switch.svg"><img src="img/flow-switch.svg" width="960" height="390" loading="lazy" alt="A page request reaches the auto switch profile, whose rules run top to bottom and stop at the first match: internal.example.com goes direct, any other *.example.com host and any IP in 10.0.0.0/8 go through the proxy profile, and everything else uses the Default row, which goes direct."></a>
+          <figcaption><strong>A Switch Profile</strong> checks each request against your rules, top to bottom, and uses the profile of the first match. Anything left over takes the <strong>Default</strong> row. <a href="{{ '/quickstart.html#rules' | relative_url }}">Set up rules →</a></figcaption>
+        </figure>
+        <figure class="panel" role="tabpanel" id="panel-offline" aria-labelledby="tab-offline">
+          <a href="img/flow-offline.svg"><img src="img/flow-offline.svg" width="960" height="310" loading="lazy" alt="AirSwitch stores profiles, rules and settings in the browser's local extension storage and writes backups only to a file you save. Cloud sync, telemetry, and remote rule-list, PAC and backup downloads were removed from the fork, so AirSwitch never contacts a server."></a>
+          <figcaption><strong>Everything stays on your device.</strong> Profiles and rules live in the browser's local storage, and backups are files you save yourself. The sync, telemetry and download features of the upstream projects were removed. <a href="{{ '/privacy.html' | relative_url }}">Privacy policy →</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="screens" class="band">
+      <div class="wrap">
+        <h2>See it</h2>
+        <p class="sub">The options page, with example settings. The <a href="{{ '/quickstart.html' | relative_url }}">quickstart</a> walks through each one.</p>
+        <figure class="shot" role="tabpanel" id="spanel-rules" aria-labelledby="stab-rules">
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/04-auto-switch.png" width="1280" height="800" alt="The auto switch profile with three rules: internal.example.com goes direct, *.example.com and the IP range 10.0.0.0/8 go through the proxy profile, and the Default row goes direct."></div>
+          <figcaption><strong>Auto switch rules.</strong> Host wildcards, URL patterns and IP / CIDR ranges, each pointing at a profile. Drag to reorder; the first match wins.</figcaption>
+        </figure>
+        <figure class="shot" role="tabpanel" id="spanel-proxy" aria-labelledby="stab-proxy">
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt="A Proxy Profile with protocol HTTP, server proxy.example.com and port 8080 highlighted, a bypass list for local addresses, and the Apply changes button highlighted."></div>
+          <figcaption><strong>A proxy in three fields.</strong> Protocol, server and port, plus optional sign-in and a bypass list. Nothing is saved until you click <strong>Apply changes</strong>.</figcaption>
+        </figure>
+        <figure class="shot" role="tabpanel" id="spanel-new" aria-labelledby="stab-new">
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/02-new-profile.png" width="1280" height="800" loading="lazy" alt="The New Profile dialog offering Proxy, Switch, PAC and Virtual profiles."></div>
+          <figcaption><strong>Four kinds of profile.</strong> A Proxy Profile for one server, a Switch Profile for rules, a PAC Profile for a script you already have, and a Virtual Profile that stands in for another.</figcaption>
+        </figure>
+        <figure class="shot" role="tabpanel" id="spanel-backup" aria-labelledby="stab-backup">
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/06-import-export.png" width="1280" height="800" loading="lazy" alt="The Import/Export page with Make backup and Restore from file buttons highlighted."></div>
+          <figcaption><strong>Local backups.</strong> <strong>Make backup</strong> saves a <code>.bak</code> file; <strong>Restore from file</strong> loads one, including SwitchyOmega and ZeroOmega backups.</figcaption>
+        </figure>
+        <div class="thumbs" role="tablist" aria-label="Screenshots">
+          <button type="button" role="tab" class="thumb" id="stab-rules" aria-controls="spanel-rules" aria-selected="true"><img src="images/04-auto-switch.png" width="1280" height="800" loading="lazy" alt=""><span>Auto switch rules</span></button>
+          <button type="button" role="tab" class="thumb" id="stab-proxy" aria-controls="spanel-proxy" aria-selected="false"><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt=""><span>Proxy profile</span></button>
+          <button type="button" role="tab" class="thumb" id="stab-new" aria-controls="spanel-new" aria-selected="false"><img src="images/02-new-profile.png" width="1280" height="800" loading="lazy" alt=""><span>Profile types</span></button>
+          <button type="button" role="tab" class="thumb" id="stab-backup" aria-controls="spanel-backup" aria-selected="false"><img src="images/06-import-export.png" width="1280" height="800" loading="lazy" alt=""><span>Backup and restore</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="rusty-conduit">
+      <div class="wrap pair">
+        <div>
+          <p class="eyebrow">Also from lazyway</p>
+          <h2>Need a proxy to switch to? Try rusty-conduit.</h2>
+          <p><a href="https://rusty-conduit.lazyway.io/">rusty-conduit</a> is a family of small, fast HTTP, HTTPS and SOCKS proxies in single Rust binaries, for development, testing and homelabs.</p>
+          <p>Run <code>rusty-conduit-ssh my-bastion</code> and point an AirSwitch rule at <code>127.0.0.1:1080</code> to reach a homelab or private network. <code>rusty-conduit-switch</code> and the Rusty Conduit GUI desktop app import AirSwitch backups, so your rules work outside the browser too.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://rusty-conduit.lazyway.io/">Visit rusty-conduit</a>
+            <a class="btn" href="https://github.com/rusty-conduit/rusty-conduit-series">On GitHub</a>
+          </div>
+        </div>
+        <figure>
+          <a href="img/uc-rusty.svg"><img src="img/uc-rusty.svg" width="960" height="330" loading="lazy" alt="An AirSwitch auto switch rule sends *.home.internal to a SOCKS5 profile at 127.0.0.1:1080, where rusty-conduit-ssh carries it through an SSH tunnel to a bastion and on to the homelab network, where those names resolve. Everything else goes direct to the internet."></a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="docs" class="band">
+      <div class="wrap">
+        <h2>Documentation</h2>
+        <div class="grid docs">
+          <a class="doc" href="{{ '/quickstart.html' | relative_url }}">
+            <h3>Quickstart guide</h3>
+            <p>Install, add your proxy, switch from the toolbar, and set up rules, in about five minutes.</p>
+          </a>
+          <a class="doc" href="{{ '/faq.html' | relative_url }}">
+            <h3>FAQ</h3>
+            <p>IP / CIDR rules, <code>https://</code> URL matching, why <code>[System Proxy]</code> can't be a rule target, and backups.</p>
+          </a>
+          <a class="doc" href="{{ '/privacy.html' | relative_url }}">
+            <h3>Privacy policy</h3>
+            <p>What AirSwitch stores, where, and the permissions it asks for. Short version: nothing leaves your device.</p>
+          </a>
+          <a class="doc" href="https://github.com/jpbaking/air-switch">
+            <h3>Source and issues</h3>
+            <p>GPLv3 source, build instructions, releases, and the issue tracker on GitHub.</p>
+          </a>
+        </div>
+        <p class="fine">AirSwitch is a fork of <a href="https://github.com/zero-peak/ZeroOmega">ZeroOmega</a> and <a href="https://github.com/FelisCatus/SwitchyOmega">SwitchyOmega</a>, with every online feature removed.</p>
+      </div>
+    </section>
+  </main>

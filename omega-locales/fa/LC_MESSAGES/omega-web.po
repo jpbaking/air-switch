@@ -155,12 +155,11 @@ msgstr ""
 
 msgid "condition_alert_fullUrlLimitation"
 msgstr ""
-"مچ کامل دیگر برای این آدرس از کروم 52 به ممکن نیست. <code>https://</code> . <"
-"a href='https://github.com/FelisCatus/SwitchyOmega/wiki/Chromium-Full-URL-"
-"Limitation'>اصلاعات بیشتر...</a>"
+"مچ کامل دیگر برای این آدرس از کروم 52 به ممکن نیست. <code>https://</code> . <a href='https://air-switch.lazyway.io/faq.html#full-url-matching-on-https'>اصلاعات بیشتر...</a>"
 
 msgid "condition_alert_fullUrlLimitationLink"
-msgstr "https://github.com/jpbaking/air-switch/blob/main/FAQ.md#full-url-matching-on-https"
+msgstr ""
+"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
 
 msgid "condition_group_default"
 msgstr " "
@@ -1280,14 +1279,11 @@ msgstr "AirSwitch پروکسی، وی پی ان یا دیگر خدمات شبک�
 
 msgid "about_disclaimer_privacy"
 msgstr ""
-"AirSwitch شما را ردیابی نمی کند یا تبلیغاتی را در صفحات وب درج نمی کند. "
-"لطفاً <a href='https://github.com/jpbaking/air-switch/blob/main/PRIVACY.md#"
-"english'>خط مشی رازداری</a> ما را ببینید."
+"AirSwitch شما را ردیابی نمی کند یا تبلیغاتی را در صفحات وب درج نمی کند. لطفاً <a href='https://air-switch.lazyway.io/privacy.html'>خط مشی رازداری</a> ما را ببینید."
 
 msgid "about_help"
 msgstr ""
-"بازم سوال دارید؟ نیاز به کمک دارید؟ لطفا به صفحه <a href='https://github.com/"
-"FelisCatus/AirSwitch/wiki/FAQ'>FAQ</a> مراجعه بفرمایید."
+"بازم سوال دارید؟ نیاز به کمک دارید؟ لطفا به صفحه <a href='https://air-switch.lazyway.io/faq.html'>FAQ</a> مراجعه بفرمایید."
 
 msgid "about_copyright"
 msgstr ""

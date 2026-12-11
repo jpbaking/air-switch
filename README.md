@@ -9,13 +9,14 @@ Manage and switch between multiple proxies quickly & easily — with **zero** ou
 - **Chrome, Brave, Edge:** [Chrome Web Store](https://chromewebstore.google.com/detail/airswitch/dnckmdmcmfpmdeanggkddgahdokealim)
 - **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/airswitch/)
 
-New to AirSwitch? Read the **[Quickstart guide](https://jpbaking.github.io/air-switch/quickstart.html)**.
+New to AirSwitch? Read the **[Quickstart guide](https://air-switch.lazyway.io/quickstart.html)**.
 
 ## Links
 
-- [Quickstart guide](https://jpbaking.github.io/air-switch/quickstart.html)
-- [FAQ](https://github.com/jpbaking/air-switch/blob/main/FAQ.md)
-- [Privacy Policy](https://github.com/jpbaking/air-switch/blob/main/PRIVACY.md)
+- [Home](https://air-switch.lazyway.io/)
+- [Quickstart guide](https://air-switch.lazyway.io/quickstart.html)
+- [FAQ](https://air-switch.lazyway.io/faq.html)
+- [Privacy Policy](https://air-switch.lazyway.io/privacy.html)
 - [Issues](https://github.com/jpbaking/air-switch/issues)
 - [Releases](https://github.com/jpbaking/air-switch/releases)
 

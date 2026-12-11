@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title }}: {{ site.tagline }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta property="og:title" content="{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/img/icon-48.png' | relative_url }}" type="image/png">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/img/icon-48.png' | relative_url }}" alt="" width="28" height="28"> AirSwitch</a>
+      <nav aria-label="Site">
+        <a href="{{ '/#why' | relative_url }}">Features</a>
+        <a href="{{ '/#flows' | relative_url }}">How it works</a>
+        <a href="{{ '/quickstart.html' | relative_url }}"{% if page.url == "/quickstart.html" %} aria-current="page"{% endif %}>Quickstart</a>
+        <a href="{{ '/faq.html' | relative_url }}"{% if page.url == "/faq.html" %} aria-current="page"{% endif %}>FAQ</a>
+        <a href="{{ '/privacy.html' | relative_url }}"{% if page.url == "/privacy.html" %} aria-current="page"{% endif %}>Privacy</a>
+        <a class="gh" href="https://github.com/jpbaking/air-switch">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+{{ content }}
+
+  <footer>
+    <div class="wrap foot">
+      <p><img src="{{ '/img/icon-48.png' | relative_url }}" alt="" width="18" height="18"> AirSwitch · GPLv3 · <a href="https://github.com/jpbaking/air-switch">Source on GitHub</a> · <a href="https://github.com/jpbaking/air-switch/issues">Issues</a></p>
+      <p>Also from lazyway: <a href="https://rusty-conduit.lazyway.io/">rusty-conduit</a>, small, fast Rust proxies for dev, testing, and homelabs.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      function select(tab) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { select(t); });
+        t.addEventListener('keydown', function (e) {
+          var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+        });
+      });
+      if (tabs.length) select(tabs[0]);
+    });
+  </script>
+</body>
+</html>

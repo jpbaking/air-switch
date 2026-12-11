@@ -1,5 +1,12 @@
 title: AirSwitch
-description: A strictly offline proxy switcher for Chrome, Brave, Edge and Firefox.
-theme: jekyll-theme-cayman
+tagline: an offline proxy switcher for your browser
+description: Switch between proxies in one click, or route sites by rules, in Chrome, Brave, Edge and Firefox. Strictly offline, with no sync and no telemetry.
+url: https://air-switch.lazyway.io
 exclude:
   - tools
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page

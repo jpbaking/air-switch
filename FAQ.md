@@ -24,7 +24,10 @@ Go to **Import/Export**:
 - Click **Make backup** to download a local `.bak` file.
 - Click **Restore from file** to restore from a local `.bak` file. Older SwitchyOmega/ZeroOmega backups are supported—any legacy sync or online rule-list fields are automatically stripped on restore.
 
-## How do I install AirSwitch locally in Chrome / Brave?
+## How do I install AirSwitch?
+Install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/airswitch/dnckmdmcmfpmdeanggkddgahdokealim) (Chrome, Brave, Edge) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/airswitch/). Then follow the [Quickstart guide](https://jpbaking.github.io/air-switch/quickstart.html).
+
+## How do I install a development build in Chrome / Brave?
 1. Build the project (see [README.md](https://github.com/jpbaking/air-switch/blob/main/README.md#building-the-project)).
 2. Open `chrome://extensions` or `brave://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select `omega-target-chromium-extension/build` (or `dist/AirSwitch`).

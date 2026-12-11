@@ -1,0 +1,97 @@
+---
+title: Quickstart guide
+---
+
+[← Home](./)
+
+This guide takes you from installing AirSwitch to routing traffic through a proxy, in about five minutes. You need the address and port of a proxy server you can use (AirSwitch does not provide one).
+
+## 1. Install the extension
+
+- **Chrome, Brave, Edge:** install from the [Chrome Web Store](https://chromewebstore.google.com/detail/airswitch/dnckmdmcmfpmdeanggkddgahdokealim).
+- **Firefox:** install from [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/airswitch/).
+
+After installing, pin AirSwitch to the toolbar so its icon is always visible (the puzzle-piece icon in Chrome, or the extensions menu in Firefox).
+
+The options page opens automatically the first time, with a short guided tour. Click **Next** to take the tour, or **Skip guide** to go straight to the settings. You can reopen the options page at any time from the toolbar icon → **Options**.
+
+![Welcome dialog shown on first run](images/01-welcome.png)
+
+## 2. Set up a proxy profile
+
+A **profile** is a named proxy setup. AirSwitch starts with a sample Proxy Profile called **proxy** and a sample Switch Profile called **auto switch**. You can edit those, or click **New profile…** in the sidebar to make your own:
+
+![New Profile dialog with the four profile types](images/02-new-profile.png)
+
+- **Proxy Profile** sends all traffic through one proxy server. Start here.
+- **Switch Profile** picks a profile per site using rules (see step 4).
+- **PAC Profile** uses a PAC script you paste in. Only needed if you already have one.
+- **Virtual Profile** stands in for another profile, so you can change many rules at once.
+
+Open your Proxy Profile and fill in the **(default)** row:
+
+1. **Protocol:** `HTTP`, `HTTPS`, `SOCKS4` or `SOCKS5`, depending on your proxy.
+2. **Server:** the proxy's host name or IP address, for example `proxy.example.com`.
+3. **Port:** for example `8080`.
+4. If the proxy needs a username and password, click the lock button at the end of the row.
+5. Click **Apply changes** in the sidebar. Nothing is saved until you do.
+
+![Proxy profile with protocol, server, and port filled in](images/03-proxy-profile.png)
+
+The **Bypass List** lists hosts that always connect directly, one per line. Local addresses (`127.0.0.1`, `::1`, `localhost`) are there by default.
+
+## 3. Switch profiles from the toolbar
+
+Click the AirSwitch toolbar icon (or press **Alt+Shift+O**) and pick a profile. The highlighted entry is the active one.
+
+![The toolbar popup listing profiles](images/05-popup.png)
+
+- **[Direct]** connects without any proxy.
+- **[System Proxy]** uses your operating system's proxy settings. This is the default.
+- Your own profiles (here **proxy** and **auto switch**) follow.
+- **Options** opens the settings page.
+
+That's it: choose your Proxy Profile and the browser's traffic goes through it. Choose **[Direct]** or **[System Proxy]** to turn it off again.
+
+## 4. Use rules to switch automatically (optional)
+
+If you only want *some* sites to use a proxy, use a Switch Profile such as **auto switch**. Each row is a rule: a condition and the profile to use when it matches. Rules are checked top to bottom and the first match wins; anything that matches no rule uses the **Default** row at the bottom.
+
+![Auto switch rules with host wildcard and IP/CIDR conditions](images/04-auto-switch.png)
+
+In this example:
+
+| Condition | Matches | Uses |
+| --- | --- | --- |
+| Host wildcard `internal.example.com` | that exact host | [Direct] |
+| Host wildcard `*.example.com` | every subdomain of example.com | proxy |
+| IP / CIDR `10.0.0.0/8` | sites addressed by an IP in 10.x.x.x | proxy |
+| Default | everything else | [Direct] |
+
+To add a rule, click **Add condition**, choose a **Condition Type**, type the pattern, and choose a **Profile**. Drag the arrows in the **Sort** column to reorder. Then click **Apply changes**, and select the Switch Profile in the toolbar popup to turn it on.
+
+Tips:
+
+- **IP / CIDR** accepts `10.0.0.0/8`, `192.168.1.1` or `fc00::/7`. It matches URLs that use a literal IP address, not domain names.
+- For `https://` sites, use **Host wildcard** or **IP / CIDR** (or **Host regex**, after turning on **Show advanced condition types** under **Interface**). Browsers hide the path of `https://` URLs from proxy rules, so URL-based conditions only see full paths on `http://`. See the [FAQ](https://github.com/jpbaking/air-switch/blob/main/FAQ.md) for details.
+- **[System Proxy]** cannot be used inside rules. Create a Proxy Profile with your system proxy's address instead.
+
+## 5. Back up your settings
+
+Under **Import/Export**, click **Make backup** to save a `.bak` file to your computer. Click **Restore from file** to load one back. Backups from SwitchyOmega and ZeroOmega work too.
+
+![Import/Export page with backup and restore buttons](images/06-import-export.png)
+
+Backups are only stored where you save them; AirSwitch never uploads anything.
+
+## Other settings
+
+**Interface** holds options such as refreshing the current tab when you switch profiles, the startup profile, and the keyboard shortcut.
+
+![Interface settings page](images/07-interface.png)
+
+## Need help?
+
+- [FAQ](https://github.com/jpbaking/air-switch/blob/main/FAQ.md)
+- [Privacy policy](https://github.com/jpbaking/air-switch/blob/main/PRIVACY.md)
+- [Open an issue](https://github.com/jpbaking/air-switch/issues)

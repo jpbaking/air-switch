@@ -1,0 +1,13 @@
+# User-guide screenshots
+
+`capture-screenshots.mjs` loads the unpacked extension in Chromium with Playwright, fills in example settings, and saves the screenshots used by the GitHub Pages site into `docs/images`.
+
+```sh
+cd omega-build && npm run build        # build the extension first
+cd ../docs/tools
+npm install
+npx playwright install chromium
+npm run capture
+```
+
+Branded Google Chrome ignores `--load-extension`, so the script uses Playwright's Chromium. Set `CHROMIUM_PATH` to use another Chromium binary.

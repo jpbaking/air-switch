@@ -4,6 +4,16 @@ A strictly offline, Manifest V3 proxy switcher for Chromium-based browsers (Chro
 
 Manage and switch between multiple proxies quickly & easily — with **zero** outgoing network requests, **zero** cloud syncing, and **zero** telemetry.
 
+## Install
+
+- **Chrome, Brave, Edge:** [Chrome Web Store](https://chromewebstore.google.com/detail/airswitch/dnckmdmcmfpmdeanggkddgahdokealim)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/airswitch/)
+
+New to AirSwitch? Read the **[Quickstart guide](https://jpbaking.github.io/air-switch/quickstart.html)**.
+
+## Links
+
+- [Quickstart guide](https://jpbaking.github.io/air-switch/quickstart.html)
 - [FAQ](https://github.com/jpbaking/air-switch/blob/main/FAQ.md)
 - [Privacy Policy](https://github.com/jpbaking/air-switch/blob/main/PRIVACY.md)
 - [Issues](https://github.com/jpbaking/air-switch/issues)
@@ -16,6 +26,8 @@ Manage and switch between multiple proxies quickly & easily — with **zero** ou
 - **Graceful Legacy Restore**: Local `.bak` files from SwitchyOmega / ZeroOmega can be imported directly—legacy sync and online-URL fields are automatically stripped.
 
 ## Building the Project
+
+Most people should install from the stores above. Build from source only if you want to develop AirSwitch.
 
 Node.js (v20+) and npm are required.
 
@@ -35,6 +47,7 @@ Load the generated `omega-target-chromium-extension/build` folder via **Load unp
 - `omega-web` — Web-based options and popup UI.
 - `omega-target-chromium-extension` — Manifest V3 WebExtension target (Chromium & Firefox).
 - `omega-locales` — Gettext `.po` translation catalogs compiled to `_locales/*/messages.json`.
+- `docs` — GitHub Pages site and quickstart guide; `docs/tools` regenerates its screenshots.
 
 ## Credits & Attribution
 

@@ -1,0 +1,5 @@
+title: AirSwitch
+description: A strictly offline proxy switcher for Chrome, Brave, Edge and Firefox.
+theme: jekyll-theme-cayman
+exclude:
+  - tools

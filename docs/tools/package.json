@@ -1,0 +1,12 @@
+{
+  "name": "airswitch-docs-screenshots",
+  "private": true,
+  "description": "Regenerates the user-guide screenshots in docs/images",
+  "type": "module",
+  "scripts": {
+    "capture": "node capture-screenshots.mjs ../../omega-target-chromium-extension/build ../images"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}

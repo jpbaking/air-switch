@@ -10,6 +10,8 @@ npx playwright install chromium
 npm run capture
 ```
 
+Before capturing, the script applies a dark base16 palette matched to `docs/style.css` through **Options → Theme**, so the screenshots blend with the site.
+
 Branded Google Chrome ignores `--load-extension`, so the script uses Playwright's Chromium. Set `CHROMIUM_PATH` to use another Chromium binary.
 
 ## Diagrams

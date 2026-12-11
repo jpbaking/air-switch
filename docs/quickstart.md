@@ -90,6 +90,8 @@ Backups are only stored where you save them; AirSwitch never uploads anything.
 
 **Interface** holds options such as refreshing the current tab when you switch profiles, the startup profile, and the keyboard shortcut.
 
+**Theme** switches the options page and popup between light, dark and dozens of color schemes, or takes your own CSS. The screenshots in this guide use a dark palette matched to this site; a fresh install starts out light.
+
 ![Interface settings page](images/07-interface.png)
 
 ## Go further with rusty-conduit

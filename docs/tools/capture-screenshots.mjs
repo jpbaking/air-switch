@@ -38,7 +38,7 @@ const shot = async (page, name, opts = {}) => {
 const highlight = (page, selector) =>
   page.evaluate((sel) => {
     for (const el of document.querySelectorAll(sel)) {
-      el.style.outline = '3px solid #e8590c';
+      el.style.outline = '3px solid #f97316';
       el.style.outlineOffset = '2px';
       el.style.borderRadius = '4px';
     }
@@ -48,6 +48,19 @@ const clearHighlights = (page) =>
     for (const el of document.querySelectorAll('[style*="outline"]')) el.style.outline = '';
   });
 
+// A base16 palette taken from the docs site's dark colors (docs/style.css),
+// combined with the extension's own theme files exactly as Options -> Theme
+// does for its built-in themes.
+const SITE_DARK = `:root {
+  color-scheme: dark;
+  --base00: #111827; --base01: #151d2c; --base02: #243049; --base03: #64748b;
+  --base04: #9aa5b8; --base05: #e5e9f0; --base06: #f3f6fb; --base07: #ffffff;
+  --base08: #f87171; --base09: #60a5fa; --base0A: #3b82f6; --base0B: #16a34a;
+  --base0C: #a78bfa; --base0D: #9aa5b8; --base0E: #f59e0b; --base0F: #2dd4bf;
+}`;
+const readTheme = (rel) => fs.readFileSync(path.join(extDir, rel), 'utf8');
+const themeCss = [readTheme('lib/themes/variable.css'), SITE_DARK, readTheme('lib/themes/base.css')].join('\n');
+
 // The extension opens its options page with a welcome dialog on first run.
 await wait(2000);
 let page = ctx.pages().find((p) => p.url().startsWith(base));
@@ -56,6 +69,9 @@ if (!page) {
   await page.goto(`${base}/options.html`);
 }
 await page.waitForSelector('text=Welcome to AirSwitch');
+// Settings can't be changed behind the first-run dialog, so apply the same
+// theme CSS to the page directly for this one shot.
+await page.addStyleTag({ content: themeCss });
 await shot(page, '01-welcome');
 await page.click('text=Skip guide');
 await wait(500);
@@ -69,6 +85,15 @@ const go = async (route) => {
     await wait(400);
   }
 };
+
+// Apply the theme through Options -> Theme, so the options page and the popup
+// both use it.
+await go('theme');
+await page.fill('textarea[ng-model="options[\\"-customCss\\"]"]', themeCss);
+await page.click('a[ng-click="applyOptions()"]');
+await wait(1000);
+await page.reload();
+await wait(1200);
 
 // Proxy profile: fill in a server.
 await go('profile/proxy');

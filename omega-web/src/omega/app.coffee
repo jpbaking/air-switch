@@ -30,7 +30,8 @@ angular.module('omega').constant 'isProfileNameReserved', (name) ->
   name.charCodeAt(1) == charCodeUnderscore)
 
 angular.module('omega').config ($stateProvider, $urlRouterProvider,
-$httpProvider, $animateProvider, $compileProvider) ->
+$httpProvider, $animateProvider, $compileProvider, $qProvider) ->
+  $qProvider.errorOnUnhandledRejections(false)
   $compileProvider.aHrefSanitizationWhitelist(
     /^\s*(https?|ftp|mailto|chrome-extension|moz-extension):/)
   $compileProvider.imgSrcSanitizationWhitelist(

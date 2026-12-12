@@ -137,11 +137,11 @@ msgstr ""
 
 msgid "condition_alert_fullUrlLimitation"
 msgstr ""
-"Chrome 52 起，<code>https://</code>協定下的完整網址無法正常比對。<a href='https://air-switch.lazyway.io/faq.html#full-url-matching-on-https'>更多訊息...</a>"
+"Chrome 52 起，<code>https://</code>協定下的完整網址無法正常比對。<a href='https://airswitch.lazyway.io/faq.html#full-url-matching-on-https'>更多訊息...</a>"
 
 msgid "condition_alert_fullUrlLimitationLink"
 msgstr ""
-"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
+"https://airswitch.lazyway.io/faq.html#full-url-matching-on-https"
 
 msgid "condition_group_default"
 msgstr " "
@@ -1140,11 +1140,11 @@ msgstr "AirSwitch 不提供代理伺服器、VPN等網路服務。"
 
 msgid "about_disclaimer_privacy"
 msgstr ""
-"AirSwitch 不會跟蹤您的上網記錄，不在頁面中插入廣告。請參見我們的<a href='https://air-switch.lazyway.io/privacy.html'>隱私政策</a>。"
+"AirSwitch 不會跟蹤您的上網記錄，不在頁面中插入廣告。請參見我們的<a href='https://airswitch.lazyway.io/privacy.html'>隱私政策</a>。"
 
 msgid "about_help"
 msgstr ""
-"如有其他問題或者需要說明，請參考<a href='https://air-switch.lazyway.io/faq.html'>常見問題</a>。"
+"如有其他問題或者需要說明，請參考<a href='https://airswitch.lazyway.io/faq.html'>常見問題</a>。"
 
 msgid "about_copyright"
 msgstr "版權所有 2012-2017 <a href='https://github.com/FelisCatus/SwitchyOmega/blob/master/AUTHORS'>The SwitchyOmega Authors</a>. 保留所有權利。<br>"

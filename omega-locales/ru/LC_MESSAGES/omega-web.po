@@ -163,11 +163,11 @@ msgstr ""
 
 msgid "condition_alert_fullUrlLimitation"
 msgstr ""
-"Полное соответствие URL-адреса больше не возможно для <code>https://</code>, начиная с Chrome 52. <a href='https://air-switch.lazyway.io/faq.html#full-url-matching-on-https'>Узнать больше…</a>"
+"Полное соответствие URL-адреса больше не возможно для <code>https://</code>, начиная с Chrome 52. <a href='https://airswitch.lazyway.io/faq.html#full-url-matching-on-https'>Узнать больше…</a>"
 
 msgid "condition_alert_fullUrlLimitationLink"
 msgstr ""
-"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
+"https://airswitch.lazyway.io/faq.html#full-url-matching-on-https"
 
 msgid "condition_group_default"
 msgstr " "
@@ -1392,11 +1392,11 @@ msgstr "AirSwitch не предоставляет прокси, VPN или др�
 
 msgid "about_disclaimer_privacy"
 msgstr ""
-"AirSwitch не отслеживает вас и не встраивает рекламу в сайты. Пожалуйста, ознакомьтесь с нашей <a href='https://air-switch.lazyway.io/privacy.html'>политикой конфиденциальности</a>."
+"AirSwitch не отслеживает вас и не встраивает рекламу в сайты. Пожалуйста, ознакомьтесь с нашей <a href='https://airswitch.lazyway.io/privacy.html'>политикой конфиденциальности</a>."
 
 msgid "about_help"
 msgstr ""
-"Остались вопросы? Нужна помощь с использованием AirSwitch? Смотрите наш <a href='https://air-switch.lazyway.io/faq.html'>ЧаВО</a>."
+"Остались вопросы? Нужна помощь с использованием AirSwitch? Смотрите наш <a href='https://airswitch.lazyway.io/faq.html'>ЧаВО</a>."
 
 msgid "about_copyright"
 msgstr "Авторское право © 2012-2017 <a href='https://github.com/FelisCatus/SwitchyOmega/blob/master/AUTHORS'>Авторы SwitchyOmega</a>. Все права защищены.<br>"

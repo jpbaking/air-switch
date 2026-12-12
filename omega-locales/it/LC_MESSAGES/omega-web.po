@@ -103,7 +103,7 @@ msgstr ""
 
 msgid "condition_alert_fullUrlLimitationLink"
 msgstr ""
-"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
+"https://airswitch.lazyway.io/faq.html#full-url-matching-on-https"
 
 msgid "condition_group_default"
 msgstr ""

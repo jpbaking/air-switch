@@ -11,7 +11,7 @@
     "extension"
   ],
   "license": "GPL",
-  "homepage": "https://air-switch.lazyway.io/",
+  "homepage": "https://airswitch.lazyway.io/",
   "private": true,
   "ignore": [
     "**/.*",

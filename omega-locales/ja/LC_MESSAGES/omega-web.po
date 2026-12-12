@@ -148,11 +148,11 @@ msgstr ""
 
 msgid "condition_alert_fullUrlLimitation"
 msgstr ""
-"URL全体のマッチは <code>https://</code> を使用したURLにおいてはChrome 52からできなくなりました。 <a href='https://air-switch.lazyway.io/faq.html#full-url-matching-on-https'>詳細はこちら</a>"
+"URL全体のマッチは <code>https://</code> を使用したURLにおいてはChrome 52からできなくなりました。 <a href='https://airswitch.lazyway.io/faq.html#full-url-matching-on-https'>詳細はこちら</a>"
 
 msgid "condition_alert_fullUrlLimitationLink"
 msgstr ""
-"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
+"https://airswitch.lazyway.io/faq.html#full-url-matching-on-https"
 
 msgid "condition_group_default"
 msgstr " "
@@ -1252,11 +1252,11 @@ msgstr "AirSwitch does not provide proxies, VPNs, or other network services."
 
 msgid "about_disclaimer_privacy"
 msgstr ""
-"AirSwitch does not track you or insert ads into webpages. Please see our <a href='https://air-switch.lazyway.io/privacy.html'>privacy policy</a>."
+"AirSwitch does not track you or insert ads into webpages. Please see our <a href='https://airswitch.lazyway.io/privacy.html'>privacy policy</a>."
 
 msgid "about_help"
 msgstr ""
-"Other questions? Need help with using AirSwitch? Please see our <a href='https://air-switch.lazyway.io/faq.html'>FAQ</a>."
+"Other questions? Need help with using AirSwitch? Please see our <a href='https://airswitch.lazyway.io/faq.html'>FAQ</a>."
 
 msgid "about_copyright"
 msgstr "Copyright 2012-2017 <a href='https://github.com/FelisCatus/SwitchyOmega/blob/master/AUTHORS'>The SwitchyOmega Authors</a>. All rights reserved."

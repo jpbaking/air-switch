@@ -107,12 +107,12 @@ msgstr ""
 
 msgid "condition_alert_fullUrlLimitation"
 msgstr ""
-"自 Chrome 52 起，<code>https://</code>下的完整網址將無法正常匹配。<a href='https://air-switch.lazyway.io/faq.html#full-url-matching-on-https'>更多訊息...</a>"
+"自 Chrome 52 起，<code>https://</code>下的完整網址將無法正常匹配。<a href='https://airswitch.lazyway.io/faq.html#full-url-matching-on-https'>更多訊息...</a>"
 
 #, fuzzy
 msgid "condition_alert_fullUrlLimitationLink"
 msgstr ""
-"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
+"https://airswitch.lazyway.io/faq.html#full-url-matching-on-https"
 
 #, fuzzy
 msgid "condition_group_default"

@@ -159,11 +159,11 @@ msgstr ""
 
 msgid "condition_alert_fullUrlLimitation"
 msgstr ""
-"La detección sobre URL completas no es posible al usar direcciones <code>https://</code> desde la versión 52 de Chrome. <a href='https://air-switch.lazyway.io/faq.html#full-url-matching-on-https'>Más información...</a>"
+"La detección sobre URL completas no es posible al usar direcciones <code>https://</code> desde la versión 52 de Chrome. <a href='https://airswitch.lazyway.io/faq.html#full-url-matching-on-https'>Más información...</a>"
 
 msgid "condition_alert_fullUrlLimitationLink"
 msgstr ""
-"https://air-switch.lazyway.io/faq.html#full-url-matching-on-https"
+"https://airswitch.lazyway.io/faq.html#full-url-matching-on-https"
 
 msgid "condition_group_default"
 msgstr " . "
@@ -1316,11 +1316,11 @@ msgstr "AirSwitch no proporciona proxies, VPN u otros servicios de red."
 
 msgid "about_disclaimer_privacy"
 msgstr ""
-"AirSwitch no te rastrea ni inserta anuncios en páginas web. Por favor ve nuestra <a href='https://air-switch.lazyway.io/privacy.html'>política de privacidad</a>."
+"AirSwitch no te rastrea ni inserta anuncios en páginas web. Por favor ve nuestra <a href='https://airswitch.lazyway.io/privacy.html'>política de privacidad</a>."
 
 msgid "about_help"
 msgstr ""
-"¿Otras preguntas? ¿Necesitas ayuda con el uso de AirSwitch? Por favor ve nuestro <a href='https://air-switch.lazyway.io/faq.html'>FAQ</a>."
+"¿Otras preguntas? ¿Necesitas ayuda con el uso de AirSwitch? Por favor ve nuestro <a href='https://airswitch.lazyway.io/faq.html'>FAQ</a>."
 
 msgid "about_copyright"
 msgstr ""

@@ -3,7 +3,7 @@
   "name": "AirSwitch",
   "version": "1.0.1",
   "description": "__MSG_manifest_app_description__",
-  "homepage_url": "https://air-switch.lazyway.io/",
+  "homepage_url": "https://airswitch.lazyway.io/",
   "icons": {
     "16": "img/icons/omega-action-16.png",
     "24": "img/icons/omega-action-24.png",

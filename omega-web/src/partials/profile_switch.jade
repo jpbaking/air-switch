@@ -64,7 +64,7 @@ div(ng-controller='SwitchProfileCtrl')
             td.sort-bar
               span.glyphicon.glyphicon-sort
             td(ng-class='{"has-icon": isUrlConditionType[rule.condition.conditionType]}')
-              select.form-control(ng-model='rule.condition.conditionType'
+              select.form-control(ng-model='rule.condition.conditionType' required
                 ng-options='type.type as ("condition_" + type.type | tr) group by (type.group | tr) for type in conditionTypes')
               a.icon-wrapper(ng-href='{{"condition_alert_fullUrlLimitationLink" | tr}}' target='_blank' ng-if='isUrlConditionType[rule.condition.conditionType]')
                 span.glyphicon.glyphicon-alert.text-danger
@@ -81,8 +81,8 @@ div(ng-controller='SwitchProfileCtrl')
                 input.form-control(type='number' max='99' min='1' ng-model='rule.condition.maxValue' placeholder='3' required)
               span(ng-switch-when='IpCondition')
                 input.form-control(type='text' ng-model='rule.condition' required
-                  omega-ip2str placeholder='e.g. 10.0.0.0/8, 192.168.1.1, fc00::/7'
-                  ui-validate='{pattern: "validateIpCondition(rule.condition, $value)"}')
+                  ng-model-options='{allowInvalid: true}'
+                  omega-ip2str placeholder='e.g. 10.0.0.0/8, 192.168.1.1, fc00::/7')
               span.host-levels-details(ng-switch-when='TimeCondition')
                 input.form-control(type='number' min='0' max='23' ng-model='rule.condition.startHour' placeholder='0' required)
                 = ' '

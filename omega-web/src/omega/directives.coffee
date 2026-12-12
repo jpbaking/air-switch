@@ -43,12 +43,15 @@ angular.module('omega').directive 'omegaIp2str', ->
   require: 'ngModel'
   link: (scope, element, attr, ngModel) ->
     ngModel.$parsers.push (value) ->
-      if value
+      if value and OmegaPac.Conditions.parseIp(value)?
         OmegaPac.Conditions.fromStr('Ip: ' + value)
       else
-        ({conditionType: 'IpCondition', ip: '0.0.0.0', prefixLength: 0})
+        ({conditionType: 'IpCondition'})
     ngModel.$formatters.push (value) ->
       if value?.ip
         OmegaPac.Conditions.str(value).split(' ', 2)[1]
       else
         ''
+    ngModel.$validators.pattern = (modelValue, viewValue) ->
+      return false unless viewValue
+      return OmegaPac.Conditions.parseIp(viewValue)?

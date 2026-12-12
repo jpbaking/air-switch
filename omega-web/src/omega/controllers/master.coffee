@@ -181,6 +181,49 @@ angular.module('omega').controller 'MasterCtrl', ($scope, $rootScope, $window,
           )
 
 
+  $rootScope.cloneProfile = (fromName) ->
+    profile = $rootScope.profileByName(fromName)
+    return unless profile
+    defaultName = "#{fromName} (copy)"
+    if $rootScope.profileByName(defaultName)
+      i = 2
+      while $rootScope.profileByName("#{fromName} (copy #{i})")
+        i++
+      defaultName = "#{fromName} (copy #{i})"
+    scope = $rootScope.$new('isolate')
+    scope.options = $rootScope.options
+    scope.defaultName = defaultName
+    scope.isProfileNameReserved = isProfileNameReserved
+    scope.isProfileNameHidden = isProfileNameHidden
+    scope.profileByName = $rootScope.profileByName
+    scope.validateProfileName =
+      conflict: '!$value || !profileByName($value)'
+      reserved: '!$value || !isProfileNameReserved($value)'
+    $modal.open(
+      templateUrl: 'partials/clone_profile.html'
+      scope: scope
+    ).result.then (toName) ->
+      cloned = angular.copy(profile)
+      cloned.name = toName
+      OmegaPac.Profiles.updateRevision(cloned)
+      attachedName = getAttachedName(fromName)
+      attached = $rootScope.profileByName(attachedName)
+      if attached
+        toAttachedName = getAttachedName(toName)
+        clonedAttached = angular.copy(attached)
+        clonedAttached.name = toAttachedName
+        OmegaPac.Profiles.updateRevision(clonedAttached)
+        toAttachedKey = OmegaPac.Profiles.nameAsKey(clonedAttached)
+        $rootScope.options[toAttachedKey] = clonedAttached
+        if cloned.defaultProfileName == attachedName
+          cloned.defaultProfileName = toAttachedName
+        if cloned.rules
+          for rule in cloned.rules
+            if rule.profileName == attachedName
+              rule.profileName = toAttachedName
+      $rootScope.options[OmegaPac.Profiles.nameAsKey(cloned)] = cloned
+      $state.go('profile', {name: toName})
+
   $rootScope.renameProfile = (fromName) ->
     $rootScope.applyOptionsConfirm().then ->
       profile = $rootScope.profileByName(fromName)

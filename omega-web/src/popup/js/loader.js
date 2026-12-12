@@ -18,6 +18,10 @@ $script('../js/omega_target_popup.js', 'om-target', function() {
       window.OmegaPopup.pageInfo = info;
       $script.done('om-page-info');
     });
+    OmegaTargetPopup.getTempRules(function(err, tempRules) {
+      window.OmegaPopup.tempRules = tempRules || {};
+      $script.done('om-temp-rules');
+    });
     OmegaTargetPopup.getState([
       'availableProfiles',
       'currentProfileName',

@@ -142,7 +142,7 @@ const createTabulator = () => {
         width: 300,
       },
       {field: "domain", formatter:"buttonCross",
-        topCalc:"count", width:30, hozAlign:"center", headerSort: false,
+        width:30, hozAlign:"center", headerSort: false,
         cellClick:function(e, cell){
           const rule = cell.getRow().getData()
           removeTempRule(rule);

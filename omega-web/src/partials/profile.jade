@@ -12,6 +12,11 @@
       = ' '
       | {{'options_profileExportPac' | tr}}
     = ' '
+    button.btn.btn-default(ng-click='cloneProfile(profile.name)')
+      span.glyphicon.glyphicon-duplicate
+      = ' '
+      | {{'options_cloneProfile' | tr}}
+    = ' '
     button.btn.btn-default(ng-click='renameProfile(profile.name)')
       span.glyphicon.glyphicon-edit
       = ' '

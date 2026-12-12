@@ -1,0 +1,23 @@
+form(ng-submit='cloneProfileForm.$valid && $close(newName)' name='cloneProfileForm')
+  .modal-header
+    button.close(type='button' ng-click='$dismiss()')
+      span(aria-hidden='true') ×
+      span.sr-only {{'dialog_close' | tr}}
+    h4.modal-title {{'options_modalHeader_cloneProfile' | tr}}
+  .modal-body
+    .form-group(ng-class='{"has-error": !cloneProfileForm.profileNewName.$valid}')
+      label(for='profile-clone-name') {{'options_renameProfileName' | tr}}
+      input#profile-clone-name.form-control(type='text' name='profileNewName' required ng-model='newName'
+        ui-validate='validateProfileName' ng-init='newName = defaultName' autofocus)
+      .help-block(ng-show='cloneProfileForm.profileNewName.$error.required') {{'options_profileNameEmpty' | tr}}
+      .help-block(ng-show='cloneProfileForm.profileNewName.$error.reserved') {{'options_profileNameReserved' | tr}}
+      .help-block(ng-show='!cloneProfileForm.profileNewName.$error.reserved && cloneProfileForm.profileNewName.$error.conflict')
+        | {{'options_profileNameConflict' | tr}}
+      .help-block(ng-show='cloneProfileForm.profileNewName.$valid && newName && isProfileNameHidden(newName)')
+        .text-info
+          span.glyphicon.glyphicon-info-sign
+          = ' '
+          | {{'options_profileNameHidden' | tr}}
+  .modal-footer
+    button.btn.btn-default(type='button' ng-click='$dismiss()') {{'dialog_cancel' | tr}}
+    button.btn.btn-primary(type='submit' ng-disabled='!cloneProfileForm.$valid') {{'options_cloneProfile' | tr}}

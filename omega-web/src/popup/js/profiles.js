@@ -24,6 +24,7 @@
 
   $script.ready('om-state', updateMenuByState);
   $script.ready('om-page-info', updateMenuByPageInfo);
+  $script.ready('om-temp-rules', updateTempRulesManagerItem);
   $script.ready(['om-state', 'om-page-info'], updateMenuByStateAndPageInfo);
 
   return;
@@ -54,6 +55,21 @@
     }
   }
 
+  function updateTempRulesManagerItem() {
+    var tempRules = OmegaPopup.tempRules || {};
+    var count = Object.keys(tempRules).length;
+    var item = document.querySelector('.om-nav-temprules-mgr');
+    if (!item) return;
+    if (count > 0) {
+      var label = OmegaTargetPopup.getMessage('popup_tempRules') || 'Temp rules';
+      document.getElementById('js-temprules-mgr-label').textContent =
+        label + ' (' + count + ')';
+      item.classList.remove('om-hidden');
+    } else {
+      item.classList.add('om-hidden');
+    }
+  }
+
   function updateMenuByPageInfo() {
     var info = OmegaPopup.pageInfo;
     if (info && info.errorCount > 0) {
@@ -73,6 +89,9 @@
     }
     if (!info || !info.url) return updateOtherItems(null);
     document.querySelector('.om-page-domain').textContent = info.domain;
+    if (info.tempRuleProfileName) {
+      document.querySelector('.om-nav-temprule').classList.add('om-temprule-active');
+    }
     OmegaPopup.showTempRuleDropdown = showTempRuleDropdown;
     $script.done('om-dropdowns');
   }
@@ -263,6 +282,32 @@
       }
       ul.appendChild(li);
     });
+    if (pageInfo.tempRuleProfileName) {
+      var divider = document.createElement('li');
+      divider.className = 'om-divider';
+      ul.appendChild(divider);
+
+      var clearLi = document.createElement('li');
+      clearLi.className = 'om-nav-item om-clear-temprule';
+      var clearLink = document.createElement('a');
+      clearLink.href = '#';
+      clearLink.setAttribute('role', 'button');
+      var clearIcon = document.createElement('span');
+      clearIcon.className = 'glyphicon glyphicon-remove';
+      var clearLabel = document.createElement('span');
+      clearLabel.textContent =
+        OmegaTargetPopup.getMessage('popup_clearTempRule') || 'Clear temp rule';
+      clearLink.appendChild(clearIcon);
+      clearLink.appendChild(clearLabel);
+      clearLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        $script.ready('om-main', function() {
+          OmegaPopup.removeTempRule(pageInfo.domain, pageInfo.tempRuleProfileName);
+        });
+      });
+      clearLi.appendChild(clearLink);
+      ul.appendChild(clearLi);
+    }
     return ul;
   }
 

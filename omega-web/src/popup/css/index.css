@@ -223,3 +223,6 @@ body {
 .glyphicon-chevron-down:before {
     content: "\e114";
 }
+.glyphicon-remove:before {
+    content: "\e014";
+}

@@ -422,6 +422,15 @@ main .page-header {
   background-color: var(--selectionBackground);
 }
 
+.om-nav-temprule.om-temprule-active > a > .glyphicon-filter {
+  color: var(--warningColor);
+}
+
+.om-clear-temprule > a,
+.om-clear-temprule > a:hover {
+  color: var(--negativeColor);
+}
+
 .om-dropdown {
   background-color: var(--lighterBackground);
   border-color: var(--selectionBackground);

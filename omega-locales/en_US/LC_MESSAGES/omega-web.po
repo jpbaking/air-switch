@@ -549,6 +549,9 @@ msgstr "Built-in Profiles"
 msgid "options_profileTabPrefix"
 msgstr "Profile :: "
 
+msgid "options_cloneProfile"
+msgstr "Clone"
+
 msgid "options_renameProfile"
 msgstr "Rename"
 
@@ -891,6 +894,9 @@ msgstr "Your changes to the options must be applied before you proceed."
 
 msgid "options_applyOptionsConfirm"
 msgstr "Do you want to save and apply the options?"
+
+msgid "options_modalHeader_cloneProfile"
+msgstr "Clone Profile"
 
 msgid "options_modalHeader_renameProfile"
 msgstr "Rename Profile"
@@ -1333,6 +1339,12 @@ msgstr "Network monitor"
 
 msgid "contextMenu_tempRulesManager"
 msgstr "Temp Rules Manager"
+
+msgid "popup_clearTempRule"
+msgstr "Clear temp rule"
+
+msgid "popup_tempRules"
+msgstr "Temp rules"
 
 msgid "about_title"
 msgstr "About"

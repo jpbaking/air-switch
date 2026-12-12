@@ -3,6 +3,10 @@
 section.settings-group
   h3 {{'Theme'}}
   p
+    button.btn.btn-default(type='button' role='button' ng-click='changeTheme("default-auto")')
+      span.glyphicon.glyphicon-adjust
+      = ' '
+      | {{'Auto'}}
     button.btn.btn-default(type='button' role='button' ng-click='changeTheme("default-dark")')
       span.glyphicon.glyphicon-heart
       = ' '
@@ -11,10 +15,6 @@ section.settings-group
       span.glyphicon.glyphicon-heart-empty
       = ' '
       | {{'Light'}}
-    button.btn.btn-default(type='button' role='button' ng-click='changeTheme("default-auto")')
-      span.glyphicon.glyphicon-adjust
-      = ' '
-      | {{'Auto'}}
     button.btn.btn-default(type='button' role='button' ng-click='changeTheme("")')
       span.glyphicon.glyphicon-remove
       = ' '

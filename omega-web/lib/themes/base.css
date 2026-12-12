@@ -43,6 +43,7 @@ a:hover {
 
 .nav-header {
   color: var(--highlightBackground);
+  text-shadow: none;
 }
 
 .nav > li > a:focus,
@@ -147,6 +148,9 @@ a:hover {
   background-color: var(--defaultBackground);
   border-color: var(--selectionBackground);
 }
+.form-control::placeholder {
+  color: var(--highlightBackground);
+}
 .form-control:focus {
   border-color: var(--infoColor);
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px var(--infoColor);
@@ -209,7 +213,7 @@ table {
 caption {
   padding-top: 8px;
   padding-bottom: 8px;
-  color: #777;
+  color: var(--highlightBackground);
   text-align: left;
 }
 
@@ -300,6 +304,7 @@ th {
 
 .modal-content {
   background-color: var(--defaultBackground);
+  border-color: var(--selectionBackground);
 }
 .modal-header {
   border-bottom-color: var(--lighterBackground);
@@ -335,6 +340,14 @@ legend {
 .well {
   background-color: var(--lighterBackground);
   border-color: var(--selectionBackground);
+}
+
+code,
+pre,
+kbd {
+  color: var(--defaultForeground);
+  background-color: var(--lighterBackground);
+  border: 1px solid var(--selectionBackground);
 }
 
 /**
@@ -405,6 +418,67 @@ main .page-header {
   border-color: var(--highlightBackground);
 }
 
+.om-nav-item.om-effective > a {
+  background-color: var(--selectionBackground);
+}
+
+.om-dropdown {
+  background-color: var(--lighterBackground);
+  border-color: var(--selectionBackground);
+}
+
+.om-reqinfo {
+  background-color: var(--lighterBackground);
+}
+
+.glyphicon-warning-sign {
+  color: var(--warningColor);
+}
+
+.om-keyboard-help,
+.shortcut-help {
+  color: var(--defaultForeground);
+  border-color: var(--selectionBackground);
+}
+
+.current-domain {
+  color: var(--primaryColor);
+}
+
+.om-text-danger {
+  color: var(--negativeColor);
+}
+
+.om-dialog-help {
+  color: var(--highlightBackground);
+}
+
+.om-btn-default {
+  color: var(--defaultForeground);
+  background-color: var(--defaultBackground);
+  border-color: var(--selectionBackground);
+}
+
+.om-btn-default:hover {
+  background-color: var(--lighterBackground);
+  border-color: var(--highlightBackground);
+}
+
+.om-btn-link {
+  color: var(--primaryColor);
+}
+
+.om-btn-link:hover {
+  color: var(--defaultForeground);
+}
+
+.om-btn-primary,
+.om-btn-primary:hover {
+  color: var(--whiteColor);
+  background-color: var(--primaryColor);
+  border-color: var(--primaryColor);
+}
+
 /**
 * spectrum.css
 **/
@@ -434,4 +508,121 @@ main .page-header {
   color: var(--defaultForeground);
   background-color: var(--lighterBackground);
   border-color: var(--lighterBackground);
+}
+
+/**
+* shepherd.js (walkthrough / tutorial)
+**/
+
+.shepherd-active .switch-rules {
+  background-color: var(--defaultBackground);
+}
+
+.shepherd-active .switch-rules,
+.shepherd-active .switch-rules th,
+.shepherd-active .switch-rules td,
+.shepherd-active .switch-rules tbody {
+  border-color: var(--lighterBackground) !important;
+}
+
+.shepherd-active .switch-rules .form-control,
+.shepherd-active .switch-rules .btn-default {
+  background-color: var(--defaultBackground);
+  border-color: var(--lighterBackground);
+  opacity: 0.45;
+}
+
+.shepherd-active .switch-rules .shepherd-enabled {
+  background-color: var(--lighterBackground);
+  border-color: var(--infoColor) !important;
+  box-shadow: inset 0 0 0 2px var(--infoColor);
+}
+
+.shepherd-active .switch-rules .shepherd-enabled td,
+.shepherd-active .switch-rules .shepherd-enabled tbody {
+  border-color: var(--selectionBackground) !important;
+}
+
+.shepherd-active .switch-rules .shepherd-enabled .form-control,
+.shepherd-active .switch-rules .shepherd-enabled .btn-default {
+  background-color: var(--defaultBackground);
+  border-color: var(--selectionBackground);
+  opacity: 1;
+}
+
+.shepherd-active .condition-help-section {
+  background-color: var(--defaultBackground);
+}
+
+.shepherd-active:not([data-shepherd-step="fixed-servers-step"]) .shepherd-enabled > a {
+  color: var(--primaryColor);
+  background-color: var(--lighterBackground);
+  box-shadow: inset 0 0 0 1px var(--infoColor);
+}
+
+.shepherd-active[data-shepherd-step="switch-default-step"] .sort-bar {
+  background-color: var(--selectionBackground);
+  color: var(--primaryColor);
+}
+
+.shepherd-enabled.fixed-servers {
+  background-color: var(--defaultBackground);
+  box-shadow: 0 0 0 2px var(--infoColor);
+}
+
+.shepherd-element.shepherd-theme-arrows .shepherd-content {
+  background: var(--lighterBackground);
+  color: var(--defaultForeground);
+  border: 1px solid var(--selectionBackground);
+  -webkit-filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.4));
+}
+
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-bottom.shepherd-element-attached-center .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-bottom.shepherd-element-attached-left.shepherd-target-attached-top .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-bottom.shepherd-element-attached-right.shepherd-target-attached-top .shepherd-content:before {
+  border-top-color: var(--lighterBackground);
+}
+
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-center .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-left.shepherd-target-attached-bottom .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-right.shepherd-target-attached-bottom .shepherd-content:before {
+  border-bottom-color: var(--lighterBackground);
+}
+
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-right.shepherd-element-attached-middle .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-right.shepherd-target-attached-left .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-bottom.shepherd-element-attached-right.shepherd-target-attached-left .shepherd-content:before {
+  border-left-color: var(--lighterBackground);
+}
+
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-left.shepherd-element-attached-middle .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-left.shepherd-target-attached-right .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-bottom.shepherd-element-attached-left.shepherd-target-attached-right .shepherd-content:before {
+  border-right-color: var(--lighterBackground);
+}
+
+.shepherd-element.shepherd-theme-arrows.shepherd-has-title .shepherd-content header {
+  background: var(--selectionBackground);
+  color: var(--defaultForeground);
+}
+
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-center.shepherd-has-title .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-right.shepherd-target-attached-bottom.shepherd-has-title .shepherd-content:before,
+.shepherd-element.shepherd-theme-arrows.shepherd-element-attached-top.shepherd-element-attached-left.shepherd-target-attached-bottom.shepherd-has-title .shepherd-content:before {
+  border-bottom-color: var(--selectionBackground);
+}
+
+.shepherd-element.shepherd-theme-arrows .shepherd-content header a.shepherd-cancel-link {
+  color: var(--highlightBackground);
+}
+
+.shepherd-element.shepherd-theme-arrows .shepherd-content footer .shepherd-buttons li .shepherd-button {
+  background: var(--infoColor);
+  color: var(--whiteColor);
+}
+
+.shepherd-element.shepherd-theme-arrows .shepherd-content footer .shepherd-buttons li .shepherd-button.shepherd-button-secondary {
+  background: var(--selectionBackground);
+  color: var(--defaultForeground);
 }

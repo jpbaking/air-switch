@@ -1,38 +1,40 @@
 :root {
-  --base00: #F8F4ED;
-  --base01: #E7E3DB;
-  --base02: #C7D2D4;
-  --base03: #A4ACA7;
-  --base04: #3a403b;
-  --base05: #2B312C;
-  --base06: #141714;
-  --base07: #090a09;
-  --base08: #EE3F4D;
-  --base09: #12AA9C;
-  --base0A: #619AC3;
-  --base0B: #41AE3C;
-  --base0C: #983680;
-  --base0D: #B78D12;
-  --base0E: #FC7930;
-  --base0F: #CC5595;
+  color-scheme: light;
+  --base00: #f8fcfd;
+  --base01: #edf6f8;
+  --base02: #cde2e8;
+  --base03: #42636e;
+  --base04: #244550;
+  --base05: #0b222a;
+  --base06: #06151a;
+  --base07: #040d10;
+  --base08: #dc2626;
+  --base09: #0e7490;
+  --base0A: #0891b2;
+  --base0B: #059669;
+  --base0C: #06b6d4;
+  --base0D: #42636e;
+  --base0E: #d97706;
+  --base0F: #0d9488;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --base00: #2B312C;
-    --base01: #1A2413;
-    --base02: #474B4C;
-    --base03: #617172;
-    --base04: #efebe5;
-    --base05: #E4DFD7;
-    --base06: #f3f1ed;
-    --base07: #f9f7f5;
-    --base08: #EE3F4D;
-    --base09: #619AC3;
-    --base0A: #EEA6B7;
-    --base0B: #96C2E4;
-    --base0C: #C8ADC4;
-    --base0D: #D276A3;
-    --base0E: #FC7930;
-    --base0F: #57C3C2;
+    color-scheme: dark;
+    --base00: #0a181f;
+    --base01: #0e2028;
+    --base02: #1b3844;
+    --base03: #5b8291;
+    --base04: #8eb3be;
+    --base05: #e6f5f7;
+    --base06: #f2fbfc;
+    --base07: #ffffff;
+    --base08: #f87171;
+    --base09: #22d3ee;
+    --base0A: #06b6d4;
+    --base0B: #34d399;
+    --base0C: #67e8f9;
+    --base0D: #8eb3be;
+    --base0E: #fbbf24;
+    --base0F: #2dd4bf;
   }
 }

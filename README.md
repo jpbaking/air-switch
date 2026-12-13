@@ -4,11 +4,19 @@
 
 <h1 align="center">AirSwitch</h1>
 
+<p align="center">
+  <a href="https://airswitch.lazyway.io/"><strong>airswitch.lazyway.io</strong></a> ·
+  <a href="https://airswitch.lazyway.io/quickstart.html">Quickstart</a> ·
+  <a href="https://airswitch.lazyway.io/faq.html">FAQ</a> ·
+  <a href="https://airswitch.lazyway.io/privacy.html">Privacy</a>
+</p>
+
 **Switch proxies in one click — nothing phones home.** Manage multiple proxy profiles from your
 browser toolbar or route each site automatically by rules. Built as a strictly offline, Manifest V3
 proxy switcher for Chromium browsers and Firefox: zero outgoing requests, zero cloud sync, zero
 telemetry.
 
+[![Website](https://img.shields.io/badge/website-airswitch.lazyway.io-0e7490)](https://airswitch.lazyway.io/)
 [![CI](https://github.com/jpbaking/air-switch/actions/workflows/ci.yml/badge.svg)](https://github.com/jpbaking/air-switch/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/jpbaking/air-switch)](https://github.com/jpbaking/air-switch/releases)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-06b6d4)

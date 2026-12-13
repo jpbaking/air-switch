@@ -30,6 +30,15 @@ Go to **Import/Export**:
 - Click **Make backup** to download a local `.bak` file.
 - Click **Restore from file** to restore from a local `.bak` file. Older SwitchyOmega/ZeroOmega backups are supported—any legacy sync or online rule-list fields are automatically stripped on restore.
 
+## How do themes work?
+By default, AirSwitch starts in **Auto** mode and follows your operating system's light or dark theme automatically. Under **Options → Theme**, you can switch between **Auto**, **Dark**, **Light**, dozens of bundled **Base16 presets**, or **Custom** CSS (applied to both the options page and the toolbar popup).
+
+## Does the toolbar popup support keyboard shortcuts?
+Yes. Press `Alt+Shift+O` (customizable under **Options → Interface**) to open the popup, then press `?` or `/` to display shortcut hints: `0` for `[Direct]`, `S` for `[System Proxy]`, `1`–`9` for your custom profiles, `A` to add a condition, `T` to add a temporary rule, `R` to inspect failed requests, `O` to open Options, and arrow keys or `j`/`k` to move through the list.
+
+## Why can't I name a profile starting with `_`?
+Names starting with `_` or `__` are reserved for internal profiles (such as attached rule lists) and are disallowed when creating, cloning, or renaming profiles.
+
 ## Where do I get a proxy to use with AirSwitch?
 AirSwitch only tells the browser which proxy to use; it does not provide one. Use the proxy your workplace, school or provider gives you, or run your own. [rusty-conduit](https://rusty-conduit.lazyway.io/), from the same author, has small Rust proxies for development, testing and homelabs, including `rusty-conduit-ssh`, which turns any SSH server you can log in to into a local SOCKS5 proxy. Its `rusty-conduit-switch` and desktop app can also import AirSwitch backups, so your rules work outside the browser too.
 

@@ -36,7 +36,7 @@ Open your Proxy Profile and fill in the **(default)** row:
 
 ![Proxy profile with protocol, server, and port filled in](images/03-proxy-profile.png)
 
-The **Bypass List** lists hosts that always connect directly, one per line. Local addresses (`127.0.0.1`, `::1`, `localhost`) are there by default.
+The **Bypass List** lists hosts that always connect directly, one per line. Local addresses (`127.0.0.1`, `::1`, `localhost`) are there by default. Use the header action bar at the top right of any profile to **Export PAC**, **Clone**, **Rename**, or **Delete** it, or click the color swatch next to the title to change its color.
 
 ## 3. Switch profiles from the toolbar
 
@@ -50,6 +50,8 @@ Click the AirSwitch toolbar icon (or press **Alt+Shift+O**) and pick a profile. 
 - **Options** opens the settings page.
 
 That's it: choose your Proxy Profile and the browser's traffic goes through it. Choose **[Direct]** or **[System Proxy]** to turn it off again.
+
+**Keyboard shortcuts in the popup:** press `?` (or `/`) inside the popup to show key hints — `0` for `[Direct]`, `S` for `[System Proxy]`, `1`–`9` for custom profiles, `A` to add a condition, `T` for a temporary rule, `R` for failed requests, `O` for Options, and arrow keys or `j`/`k` to navigate.
 
 ![Diagram: the active profile decides where every request from the browser goes](img/hero.svg){: .diagram}
 
@@ -68,9 +70,13 @@ In this example:
 | Host wildcard `internal.example.com` | that exact host | [Direct] |
 | Host wildcard `*.example.com` | every subdomain of example.com | proxy |
 | IP / CIDR `10.0.0.0/8` | sites addressed by an IP in 10.x.x.x | proxy |
+| IP / CIDR `192.168.100.0/24` | a local subnet | proxy |
+| IP / CIDR `fc00::/7` | IPv6 unique local addresses | proxy |
+| Host wildcard `*.homelab.internal` | private homelab hosts | proxy |
+| Host wildcard `docs.internal.example` | an internal docs host | [Direct] |
 | Default | everything else | [Direct] |
 
-To add a rule, click **Add condition**, choose a **Condition Type**, type the pattern, and choose a **Profile**. Drag the arrows in the **Sort** column to reorder. Then click **Apply changes**, and select the Switch Profile in the toolbar popup to turn it on.
+To add a rule, click **+ Add condition**, choose a **Condition Type**, type the pattern, and choose a **Profile**. Use the **ON** switch to temporarily disable a rule without deleting it, drag the handle (or click the up/down arrows) in the **Sort** column to reorder, and use the row action buttons to delete, clone, or attach a note. Click **Edit source code** in the top right to bulk-edit rules as text. Then click **Apply changes**, and select the Switch Profile in the toolbar popup to turn it on.
 
 Tips:
 
@@ -88,9 +94,11 @@ Backups are only stored where you save them; AirSwitch never uploads anything.
 
 ## Other settings
 
-**Interface** holds options such as refreshing the current tab when you switch profiles, the startup profile, and the keyboard shortcut.
+**Interface** holds options such as refreshing the current tab when you switch profiles, quick-switch profile cycling, the startup profile, advanced condition types, and the keyboard shortcut.
 
-**Theme** switches the options page and popup between light, dark and dozens of color schemes, or takes your own CSS. The screenshots in this guide use a dark palette matched to this site; a fresh install starts out light.
+**Built-in** (under **Profiles** in the sidebar) lets you customize the colors of `[Direct]` and `[System Proxy]`.
+
+**Theme** switches the options page and popup between **Auto** (follows your system light/dark preference by default), **Dark**, **Light**, dozens of **Base16 presets**, or **Custom** CSS (which remembers your last custom stylesheet when switching modes). The screenshots in this guide use a dark palette matched to this site.
 
 ![Interface settings page](images/07-interface.png)
 

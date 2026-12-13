@@ -95,15 +95,15 @@ layout: default
         <div class="section-head">
           <p class="eyebrow">Interface</p>
           <h2>See it in action</h2>
-          <p>The options page, with example settings and a dark theme (Options → Theme). The <a href="{{ '/quickstart.html' | relative_url }}">quickstart</a> walks through each one.</p>
+          <p>The redesigned options page with a dark theme (Options → Theme; fresh installs follow your OS light/dark mode automatically). The <a href="{{ '/quickstart.html' | relative_url }}">quickstart</a> walks through each one.</p>
         </div>
         <figure class="shot" role="tabpanel" id="spanel-rules" aria-labelledby="stab-rules">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/04-auto-switch.png" width="1280" height="800" alt="The auto switch profile with three rules: internal.example.com goes direct, *.example.com and the IP range 10.0.0.0/8 go through the proxy profile, and the Default row goes direct."></div>
-          <figcaption><strong>Auto switch rules.</strong> Host wildcards, URL patterns and IP / CIDR ranges, each pointing at a profile. Drag to reorder; the first match wins.</figcaption>
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/04-auto-switch.png" width="1280" height="800" alt="The auto switch profile showing host wildcard and IPv4/IPv6 CIDR rules with ON/OFF toggles, sort handles and arrows, per-row clone and note actions, an Edit source code button, and the Default row set to Direct."></div>
+          <figcaption><strong>Auto switch rules.</strong> Host wildcards, URL patterns, and IPv4/IPv6 CIDR ranges with per-rule ON/OFF toggles, notes, cloning, and source-code editing. Drag or use the arrows to reorder; the first match wins.</figcaption>
         </figure>
         <figure class="shot" role="tabpanel" id="spanel-proxy" aria-labelledby="stab-proxy">
-          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt="A Proxy Profile with protocol HTTP, server proxy.example.com and port 8080 highlighted, a bypass list for local addresses, and the Apply changes button highlighted."></div>
-          <figcaption><strong>A proxy in three fields.</strong> Protocol, server and port, plus optional sign-in and a bypass list. Nothing is saved until you click <strong>Apply changes</strong>.</figcaption>
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt="A Proxy Profile with protocol HTTP, server proxy.example.com and port 8080 highlighted, profile header actions (Export PAC, Clone, Rename, Delete), a bypass list for local addresses, and the Apply changes button highlighted."></div>
+          <figcaption><strong>A proxy in three fields.</strong> Protocol, server, and port, plus optional sign-in, per-scheme servers, one-click profile cloning, and a bypass list. Nothing is saved until you click <strong>Apply changes</strong>.</figcaption>
         </figure>
         <figure class="shot" role="tabpanel" id="spanel-new" aria-labelledby="stab-new">
           <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/02-new-profile.png" width="1280" height="800" loading="lazy" alt="The New Profile dialog offering Proxy, Switch, PAC and Virtual profiles."></div>
@@ -154,13 +154,13 @@ layout: default
         <ul class="features">
           <li class="feature">
             <span class="tile">1-CLICK</span>
-            <h3>One click, or one shortcut</h3>
-            <p>Pick <code>[Direct]</code>, a proxy, or a rule set from the toolbar popup, or press <code>Alt+Shift+O</code>. The change applies right away, with no restart.</p>
+            <h3>One click, or full keyboard</h3>
+            <p>Pick <code>[Direct]</code>, a proxy, or a rule set from the toolbar popup, or press <code>Alt+Shift+O</code> and use keys (<code>?</code> shows shortcuts). Changes apply right away.</p>
           </li>
           <li class="feature">
             <span class="tile">RULES</span>
             <h3>Rules per site</h3>
-            <p>Send <code>*.example.com</code> through the office proxy and everything else direct. Host and URL wildcards, regexes, and a Default row; the first matching rule wins.</p>
+            <p>Send <code>*.example.com</code> through the office proxy and everything else direct. Toggle rules on/off, add notes, edit raw source, and reorder — first match wins.</p>
           </li>
           <li class="feature">
             <span class="tile">CIDR</span>

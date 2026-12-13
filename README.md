@@ -12,7 +12,7 @@ telemetry.
 [![CI](https://github.com/jpbaking/air-switch/actions/workflows/ci.yml/badge.svg)](https://github.com/jpbaking/air-switch/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/jpbaking/air-switch)](https://github.com/jpbaking/air-switch/releases)
 ![Manifest V3](https://img.shields.io/badge/Manifest-V3-06b6d4)
-[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](COPYING)
 
 ## Features
 
@@ -109,4 +109,4 @@ Load `omega-target-chromium-extension/build` via **Load unpacked** in `chrome://
 
 AirSwitch is a fork of [ZeroOmega](https://github.com/zero-peak/ZeroOmega) (by the ZeroOmega Authors), which is a Manifest V3 fork of [SwitchyOmega](https://github.com/FelisCatus/SwitchyOmega) (by FelisCatus and [The SwitchyOmega Authors](AUTHORS)).
 
-Licensed under the **[GNU General Public License v3.0](LICENSE)** (or later).
+Licensed under the **[GNU General Public License v3.0](COPYING)** (or later), carried over from upstream.

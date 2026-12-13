@@ -1,18 +1,29 @@
-# SwitchyOmega authors:
+# AirSwitch
 
-FelisCatus <catusx@gmail.com>
+Copyright (C) 2026 Joseph Baking (https://github.com/jpbaking)
 
-# SwitchyOmega translators:
+AirSwitch is a strictly offline, zero-egress Manifest V3 fork of ZeroOmega and
+SwitchyOmega, distributed under the GNU General Public License v3.0 or later
+(see COPYING), carried over from upstream.
+
+# Upstream authors
+
+## ZeroOmega (Manifest V3 fork of SwitchyOmega)
+The ZeroOmega Authors (https://github.com/zero-peak/ZeroOmega)
+Copyright (C) 2024-2025 The ZeroOmega Authors
+
+## SwitchyOmega (original project)
+FelisCatus <catusx@gmail.com> (https://github.com/FelisCatus/SwitchyOmega)
+Copyright (C) 2012-2017 The SwitchyOmega Authors
+
+# Translators
 
 Filip <filip@havlin.cz>
 Michal Čihař <michal@cihar.com>
 masoud Rahmani <mrem71@gmail.com>
 
-# SwitchyOmega includes or links to (unchanged):
-# * jQuery UI (custom build)
-#     => omega-web/lib/jquery-ui-*.js
-#     => Copyright 2014 jQuery Foundation and other contributors; Licensed MIT
-# * Many npm packages and bower packages
-#     => **/node_modules, **/bower_components
-#     => Please refer to their project homepages or npm package pages for the
-#        copyright and license information of each package.
+# Third-party libraries
+
+AirSwitch includes or builds with open-source packages (React, Lucide,
+jsondiffpatch, file-saver, and other npm/bower dependencies). Please refer to
+each package's homepage or package metadata for its copyright and license.

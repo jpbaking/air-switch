@@ -66,22 +66,31 @@ const updateTabSelectorOptions = (selectedKey)=>{
   })
 }
 
+export const isMonitorableUrl = (url) => /^https?:\/\//i.test(url || '');
+
 const upateSelectedTabInfo = (selectorEl)=>{
   const containerEl = selectorEl.parentElement;
   const tabId = selectorEl.value;
+  const tabTipEl = containerEl.querySelector('.tab-tip');
   if (tabId) {
     containerEl.classList.add('tab-selected')
     const tab = tabInfo[tabId]
     if (tab) {
-      const tabTipEl = containerEl.querySelector('.tab-tip')
       if (tab.url) {
-        try {
-          const u = new URL(tab.url)
-          tabTipEl.innerText = u.hostname;
-        } catch(e){
-          tabTipEl.innerText = ''
+        if (!isMonitorableUrl(tab.url)) {
+          tabTipEl.innerText = 'Network Monitor only captures http:// and https:// pages.';
+          tabTipEl.style.color = 'var(--warningColor, #d97706)';
+        } else {
+          tabTipEl.style.color = '';
+          try {
+            const u = new URL(tab.url)
+            tabTipEl.innerText = u.hostname;
+          } catch(e){
+            tabTipEl.innerText = ''
+          }
         }
       } else {
+        tabTipEl.style.color = '';
         tabTipEl.innerText = ``
       }
       containerEl.classList.remove('tab-closed')
@@ -89,6 +98,10 @@ const upateSelectedTabInfo = (selectorEl)=>{
       containerEl.classList.add('tab-closed')
     }
   } else {
+    if (tabTipEl) {
+      tabTipEl.style.color = '';
+      tabTipEl.innerText = '';
+    }
     containerEl.classList.remove('tab-selected', 'tab-closed')
   }
 }

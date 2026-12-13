@@ -1,0 +1,81 @@
+/* AirSwitch Design System — Design Tokens
+ * Bridges AirSwitch base16 theme variables (--base00..--base0F) into semantic UI tokens
+ * so built-in Auto/Light/Dark and custom base16 themes work seamlessly.
+ */
+
+:root {
+  /* Surfaces */
+  --as-bg: var(--defaultBackground, #f7fbfc);
+  --as-bg-subtle: var(--lighterBackground, #edf5f7);
+  --as-bg-card: var(--defaultBackground, #ffffff);
+  --as-bg-elevated: var(--defaultBackground, #ffffff);
+  --as-bg-hover: color-mix(in srgb, var(--selectionBackground, #cde2e8) 45%, transparent);
+  --as-bg-active: color-mix(in srgb, var(--primaryColor, #0e7490) 14%, transparent);
+  --as-bg-selected: var(--selectionBackground, #cde2e8);
+
+  /* Text */
+  --as-text: var(--defaultForeground, #0b222a);
+  --as-text-strong: var(--lightForeground, #06151a);
+  --as-text-muted: var(--darkForeground, #3d5d68);
+  --as-text-subtle: var(--highlightBackground, #5a7b86);
+  --as-text-on-accent: var(--whiteColor, #ffffff);
+
+  /* Borders */
+  --as-border: color-mix(in srgb, var(--defaultForeground, #0b222a) 12%, transparent);
+  --as-border-strong: color-mix(in srgb, var(--defaultForeground, #0b222a) 22%, transparent);
+  --as-border-focus: var(--primaryColor, #0e7490);
+
+  /* Brand & Semantic Accents */
+  --as-accent: var(--primaryColor, #0e7490);
+  --as-accent-hover: color-mix(in srgb, var(--primaryColor, #0e7490) 86%, #000);
+  --as-accent-soft: color-mix(in srgb, var(--primaryColor, #0e7490) 12%, transparent);
+  --as-success: var(--positiveColor, #059669);
+  --as-success-soft: color-mix(in srgb, var(--positiveColor, #059669) 14%, transparent);
+  --as-danger: var(--negativeColor, #dc2626);
+  --as-danger-soft: color-mix(in srgb, var(--negativeColor, #dc2626) 13%, transparent);
+  --as-warning: var(--warningColor, #d97706);
+  --as-warning-soft: color-mix(in srgb, var(--warningColor, #d97706) 14%, transparent);
+  --as-info: var(--infoColor, #0891b2);
+  --as-info-soft: color-mix(in srgb, var(--infoColor, #0891b2) 13%, transparent);
+
+  /* Typography */
+  --as-font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --as-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+
+  --as-text-xs: 11.5px;
+  --as-text-sm: 13px;
+  --as-text-base: 14px;
+  --as-text-lg: 16px;
+  --as-text-xl: 20px;
+  --as-text-2xl: 24px;
+
+  /* Radii */
+  --as-radius-xs: 4px;
+  --as-radius-sm: 6px;
+  --as-radius-md: 10px;
+  --as-radius-lg: 14px;
+  --as-radius-pill: 999px;
+
+  /* Shadows */
+  --as-shadow-xs: 0 1px 2px rgba(6, 21, 26, 0.05);
+  --as-shadow-sm: 0 2px 6px rgba(6, 21, 26, 0.07), 0 1px 2px rgba(6, 21, 26, 0.04);
+  --as-shadow-md: 0 8px 24px rgba(6, 21, 26, 0.12), 0 2px 6px rgba(6, 21, 26, 0.06);
+  --as-shadow-lg: 0 20px 48px rgba(6, 21, 26, 0.22), 0 4px 12px rgba(6, 21, 26, 0.1);
+  --as-ring: 0 0 0 3px color-mix(in srgb, var(--as-accent) 24%, transparent);
+
+  /* Layout */
+  --as-sidebar-width: 256px;
+  --as-content-max: 960px;
+  --as-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --as-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+    --as-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.34);
+    --as-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --as-shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.6);
+  }
+}

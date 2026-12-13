@@ -1,11 +1,8 @@
 module.exports =
   default: [
+    'clean_build'
     'copy'
-    'jade'
-    'less'
-    'autoprefixer'
-    'coffeelint'
-    'coffee'
     'bower'
+    'vite_build'
   ]
-  test: ['mochaTest']
+  test: ['vitest_run']

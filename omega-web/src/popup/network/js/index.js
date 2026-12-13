@@ -1,5 +1,5 @@
 import { waitTimeout, safeTexts, copyToClipoard } from './utils.js'
-import { initTabsSelector } from './tab.js'
+import { initTabsSelector, isMonitorableUrl } from './tab.js'
 import { initUrlCellDetail } from './url.js'
 import Toastify from "../../../lib/zero-dependencies/toastify/toastify-es.js";
 import { filesize} from "../../../lib/zero-dependencies/filesize/filesize.esm.js";
@@ -419,54 +419,57 @@ function createConnectPort(tabulatorInstance, tabsSelectorInstance) {
     })
     if (sequenceUpdateDatas.isRunning) return
     sequenceUpdateDatas.isRunning = true
-    while(Object.keys(sequenceDataCache).length > 0){
-      if (document.visibilityState !== 'visible') {
-        break
+    try {
+      while(Object.keys(sequenceDataCache).length > 0){
+        if (document.visibilityState !== 'visible') {
+          break
+        }
+        if (!autoScrollToBottom) {
+          break
+        }
+        let useReplace = false
+        console.log('update datassssss:::', Object.keys(sequenceDataCache).length, sequenceDataCache)
+        if (Object.keys(sequenceDataCache).length > 20) {
+          useReplace = true
+          const tableDatas = tabulatorInstance.getData()
+          tableDatas.forEach((data)=> {
+            if (!sequenceDataCache[data.requestId]) {
+              sequenceDataCache[data.requestId] = data
+            }
+          })
+        }
+        let sequenceDatas = Object.values(sequenceDataCache)
+        const filterTabId = tabsSelectorInstance.getSelectedTabId()
+        if (filterTabId) {
+          sequenceDatas = sequenceDatas.filter((data)=> filterTabId == data.tabId)
+        }
+        sequenceDatas.sort(sortRequest)
+        if (sequenceDatas.length > MAXRECORDS) {
+          sequenceDatas = sequenceDatas.slice(-MAXRECORDS);
+        }
+        sequenceDataCache = {}
+        if (sequenceDatas.length == 0) {
+          continue
+        }
+        const lastRequestId = parseInt(sequenceDatas[sequenceDatas.length - 1].requestId)
+        if (useReplace) {
+          const selectedDatas = tabulatorInstance.getSelectedData()
+          await tabulatorInstance.replaceData(sequenceDatas)
+          tabulatorInstance.selectRow(selectedDatas.map((data)=> data.requestId));
+        } else {
+          await tabulatorInstance.updateOrAddData(sequenceDatas)
+        }
+        //await waitTimeout(100);
+        if (lastRequestId > recentlyRequestId) {
+          recentlyRequestId = lastRequestId;
+        }
       }
-      if (!autoScrollToBottom) {
-        break
+      if (autoScrollToBottom) {
+        scrollTabulatorToBottom(tabulatorInstance);
       }
-      let useReplace = false
-      console.log('update datassssss:::', Object.keys(sequenceDataCache).length, sequenceDataCache)
-      if (Object.keys(sequenceDataCache).length > 20) {
-        useReplace = true
-        const tableDatas = tabulatorInstance.getData()
-        tableDatas.forEach((data)=> {
-          if (!sequenceDataCache[data.requestId]) {
-            sequenceDataCache[data.requestId] = data
-          }
-        })
-      }
-      let sequenceDatas = Object.values(sequenceDataCache)
-      const filterTabId = tabsSelectorInstance.getSelectedTabId()
-      if (filterTabId) {
-        sequenceDatas = sequenceDatas.filter((data)=> filterTabId == data.tabId)
-      }
-      sequenceDatas.sort(sortRequest)
-      if (sequenceDatas.length > MAXRECORDS) {
-        sequenceDatas = sequenceDatas.slice(-MAXRECORDS);
-      }
-      sequenceDataCache = {}
-      if (sequenceDatas.length == 0) {
-        continue
-      }
-      const lastRequestId = parseInt(sequenceDatas[sequenceDatas.length - 1].requestId)
-      if (useReplace) {
-        const selectedDatas = tabulatorInstance.getSelectedData()
-        await tabulatorInstance.replaceData(sequenceDatas)
-        tabulatorInstance.selectRow(selectedDatas.map((data)=> data.requestId));
-      } else {
-        await tabulatorInstance.updateOrAddData(sequenceDatas)
-      }
-      //await waitTimeout(100);
-      if (lastRequestId > recentlyRequestId) {
-        recentlyRequestId = lastRequestId;
-      }
+    } finally {
+      sequenceUpdateDatas.isRunning = false
     }
-    if (autoScrollToBottom) {
-      scrollTabulatorToBottom(tabulatorInstance);
-    }
-    sequenceUpdateDatas.isRunning = false
   }
 
   document.addEventListener('visibilitychange', function() {
@@ -561,6 +564,37 @@ function createConnectPort(tabulatorInstance, tabsSelectorInstance) {
 
 const init = async () => {
   const currentTab = await chrome.tabs.getCurrent();
+  const sp = new URLSearchParams(document.location.search);
+  const requestedTabId = parseInt(sp.get('tabId'), 10);
+  if (requestedTabId) {
+    try {
+      const targetTab = await chrome.tabs.get(requestedTabId);
+      const targetUrl = targetTab?.pendingUrl || targetTab?.url || '';
+      if (!isMonitorableUrl(targetUrl)) {
+        const msg =
+          'Network Monitor does not work on internal or extension pages (only http:// and https://). Closing this tab…';
+        document.body.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;">
+            <div style="max-width:440px;padding:20px 24px;border-radius:10px;border:1px solid var(--selectionBackground,#cde2e8);background:var(--lighterBackground,#edf6f8);color:var(--defaultForeground,#0b222a);text-align:center;">
+              <p style="margin:0 0 14px;font-size:14px;line-height:1.5;">${safeTexts(msg)}</p>
+              <button id="js-close-now" class="btn btn-default btn-sm" type="button">Close now</button>
+            </div>
+          </div>`;
+        const closeSelf = () => {
+          if (currentTab?.id) {
+            chrome.tabs.remove(currentTab.id);
+          } else {
+            window.close();
+          }
+        };
+        document.getElementById('js-close-now')?.addEventListener('click', closeSelf);
+        setTimeout(closeSelf, 2500);
+        return;
+      }
+    } catch {
+      // Tab no longer exists; continue normally.
+    }
+  }
   await chrome.tabs.update(currentTab.id, {autoDiscardable: false});
   const tabulatorInstance = await createTabulator();
   const tabsSelectorContainerEl = document.querySelector('.tabs-selector-container')

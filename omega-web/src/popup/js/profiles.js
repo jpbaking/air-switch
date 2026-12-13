@@ -134,11 +134,6 @@
     }
   }
 
-    var isValidResultProfile = {};
-    validResultProfiles.forEach(function(name) {
-      isValidResultProfile['+' + name] = true;
-    });
-
   function createGlobeIcon(targetEl, color){
     var el = document.createElement('span')
     el.className = 'glyphicon glyphicon-globe'

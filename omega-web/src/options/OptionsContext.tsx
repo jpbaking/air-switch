@@ -111,11 +111,6 @@ function defaultNavigate(path: string) {
   window.location.hash = '#' + path;
 }
 
-function swallowDismiss(err: unknown) {
-  if (err === MODAL_DISMISSED || err === 'form_invalid') return;
-  throw err;
-}
-
 export interface OptionsProviderProps {
   children: React.ReactNode;
   navigate?: (path: string) => void;
@@ -188,7 +183,7 @@ export const OptionsProvider: React.FC<OptionsProviderProps> = ({
       setToast({ type: alert.type, message });
       toastShownAt.current = Date.now();
       if (toastTimer.current) clearTimeout(toastTimer.current);
-      toastTimer.current = setTimeout(() => hideAlert(), alertTimeout);
+      toastTimer.current = setTimeout(() => hideAlert(true), alertTimeout);
     },
     [target, hideAlert, alertTimeout]
   );
@@ -379,8 +374,8 @@ export const OptionsProvider: React.FC<OptionsProviderProps> = ({
         draft[nameAsKey(profile.name)] = profile;
       });
       navigateRef.current(profilePath(profile.name));
-    } catch (err) {
-      swallowDismiss(err);
+    } catch {
+      // the modal was dismissed or the form was invalid
     }
   }, [openModal, updateOptions]);
 
@@ -421,8 +416,8 @@ export const OptionsProvider: React.FC<OptionsProviderProps> = ({
           draft[nameAsKey(toName)] = cloned;
         });
         navigateRef.current(profilePath(toName));
-      } catch (err) {
-        swallowDismiss(err);
+      } catch {
+        // the modal was dismissed or the form was invalid
       }
     },
     [openModal, updateOptions]
@@ -466,8 +461,8 @@ export const OptionsProvider: React.FC<OptionsProviderProps> = ({
         } catch (err) {
           showAlert({ type: 'error', message: String(err) });
         }
-      } catch (err) {
-        swallowDismiss(err);
+      } catch {
+        // the modal was dismissed or the form was invalid
       }
     },
     [applyOptionsConfirm, openModal, target, updateOptions, applyOptions, showAlert]
@@ -513,8 +508,8 @@ export const OptionsProvider: React.FC<OptionsProviderProps> = ({
           }
         });
         navigateRef.current('/ui');
-      } catch (err) {
-        swallowDismiss(err);
+      } catch {
+        // the modal was dismissed or the form was invalid
       }
     },
     [openModal, updateOptions]
@@ -535,8 +530,8 @@ export const OptionsProvider: React.FC<OptionsProviderProps> = ({
         } catch (err) {
           showAlert({ type: 'error', message: String(err) });
         }
-      } catch (err) {
-        swallowDismiss(err);
+      } catch {
+        // the modal was dismissed or the form was invalid
       }
     },
     [applyOptionsConfirm, openModal, target, showAlert]
@@ -565,8 +560,8 @@ export const OptionsProvider: React.FC<OptionsProviderProps> = ({
         navigateRef.current(profilePath(profileName));
         startTour('options');
       }
-    } catch (err) {
-      swallowDismiss(err);
+    } catch {
+      // the modal was dismissed or the form was invalid
     }
   }, [target, openModal, startTour]);
 

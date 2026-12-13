@@ -1,70 +1,57 @@
-# GOAL — Agentic unit tests for omega-web (>=90% lines/branches, 100% functions)
+# GOAL — Fix omega-web bugs, inconsistencies, and dead branches surfaced by agentic tests
 
 ## Goal
-- Goal ID: 20261213-omega-web-agentic-tests
-- Outcome: Lock down existing behavior across all omega-web TypeScript/React source files with agent-authored unit tests (`*.agentic.spec.ts(x)`) achieving >= 90% lines, >= 90% branches, and 100% functions overall (measured by agent tests only) without editing production code or user tests.
-- Done when: All agent tests pass 3 consecutive runs, all existing user tests and TypeScript typecheck pass, no production code or user test files were modified, `agentic-test-plan.md` is complete, and agent-tests-only V8 coverage over `omega-web/src/**/*.{ts,tsx}` (excluding `src/test/**` and `src/lib/types.ts`) reaches >= 90% lines, >= 90% branches, and 100% functions overall.
+- Goal ID: 20261213-omega-web-fix-test-findings
+- Outcome: Fix all bugs, UX/validation inconsistencies, and unreachable dead defensive branches in `omega-web` surfaced by the agentic unit test suite, reconcile affected agent tests, and maintain >= 90% lines, >= 90% branches, and 100% functions overall.
+- Done when: All 4 phases are done, `tsc --noEmit` passes, all user tests pass, all agent tests pass 3 consecutive runs with zero `act(...)` warnings, and agent-tests-only V8 coverage over `omega-web/src/**/*.{ts,tsx}` (excluding `src/test/**` and `src/lib/types.ts`) meets >= 90% lines, >= 90% branches, and 100% functions overall.
 - Goal status: completed
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0007
+- Last completed phase: phase-0004
 
 ## Execution
 - Execution mode: delegated
 - Planner tier: Antigravity (Gemini 4 Neon Medium)
-- Executor tier: opencode default (via herdr-subagent)
-- Full verification: cd omega-web && npm run typecheck && npm test && npx vitest run --config vitest.agentic.config.ts --coverage && node -e "const s=require('./tmp/coverage/coverage-summary.json').total; console.log(s); if (s.lines.pct < 90 || s.branches.pct < 90 || s.functions.pct < 100) process.exit(1);"
+- Executor tier: claude default (via herdr-subagent)
+- Full verification: cd omega-web && npm run typecheck && npm test && for i in 1 2 3; do npx vitest run --config vitest.agentic.config.ts || exit 1; done && npx vitest run --config vitest.agentic.config.ts --coverage && node -e "const s=require('./tmp/coverage/coverage-summary.json').total; console.log(JSON.stringify(s)); if (s.lines.pct < 90 || s.branches.pct < 90 || s.functions.pct < 100) process.exit(1);"
 
 ## Git
 - Repository: yes
 - Strategy: isolated-branch
-- Starting branch: main
-- Work branch: goal/20261213-omega-web-agentic-tests
-- Baseline commit: 85bdc70f4da9f48ae68039c9c1827809995b7b1a
-- Starting upstream at start: origin/main@74d2bc121f2570e670c5dd9b4052858596d370be
+- Starting branch: goal/20261213-omega-web-agentic-tests
+- Work branch: goal/20261213-omega-web-fix-test-findings
+- Baseline commit: 48ac6332d86f835e83ffa4e649ab81a26fefe83f
+- Starting upstream at start: none
 - Work upstream at start: none
 
 ## Phases
-- [done] phase-0001 — Configure Vitest agent-test coverage and baseline plan
-- [done] phase-0002 — Write agent tests for omega-web lib and UI components
-- [done] phase-0003 — Write agent tests for omega-web options modals
-- [done] phase-0004 — Write agent tests for omega-web options pages
-- [done] phase-0005 — Write agent tests for omega-web profile editors
-- [done] phase-0006 — Write agent tests for omega-web options core and shell
-- [done] phase-0007 — Write agent tests for omega-web popup-app and close coverage gaps
+- [done] phase-0001 — Fix core and popup logic bugs
+- [done] phase-0002 — Fix UI and modal consistency issues
+- [done] phase-0003 — Clean up dead defensive branches and FixedProfileEditor act warning
+- [done] phase-0004 — Reconcile agent tests and verify full coverage thresholds
 
 ## Handoff
 - Current position: completed
 - Next role: planner
 - Next action: none
-- Last verified evidence: Gate D full verification passed (tsc --noEmit clean; 117 user tests pass; 3x 604 agent tests pass; agent-only V8 coverage 99.87% lines / 97.75% branches / 100% functions; zero production or user test files modified; 60/60 plan entries done)
+- Last verified evidence: phase-0004 full verify passed: tsc clean, 117/117 user tests, 604/604 agent tests x3 (0 act warnings), V8 coverage 99.96% lines / 97.90% branches / 100% functions
 - Blockers: none
 
 ## Review
 - Reviewed by: Antigravity (Gemini 4 Neon Medium)
-- Verification result: PASS — tsc --noEmit clean; 8 user test files (117 tests) pass; 9 agent test files (604 tests) pass 3 consecutive runs; agent-only V8 coverage 99.87% lines (6175/6183), 97.75% branches (1915/1959), 100% functions (380/380); zero banned assertions; 60/60 agentic-test-plan.md entries done
-- Diff reviewed: 85bdc70f4da9f48ae68039c9c1827809995b7b1a..HEAD (full file-list & per-phase commit audit; 20 files changed — only .goal-ledger/*, agentic-test-plan.md, omega-web/package.json devDependency, omega-web/vitest.agentic.config.ts, and 9 new omega-web/src/test/agentic/*.agentic.spec.{ts,tsx} files; zero production code or user test edits)
-- Findings: none (one phase-0004 finding — two banned expect(true).toBe(true) assertions — was reopened, fixed in 1cfbac6, and verified clean)
+- Verification result: PASS — tsc --noEmit clean; 8 user test files (117 tests) pass; 9 agent test files (604 tests) pass 3 consecutive runs with 0 act warnings; agent-only V8 coverage 99.96% lines (6165/6167), 97.90% branches (1915/1956), 100% functions (379/379); zero banned assertions
+- Diff reviewed: 48ac6332d86f835e83ffa4e649ab81a26fefe83f..HEAD (full diff reviewed across all 4 phases; every changed path falls inside phase Scope: In — 9 production files fixed, 1 user test updated for disallowed _-prefix, 6 agent specs reconciled, agentic-test-plan.md + .goal-ledger/* updated)
+- Findings: none
 
 ## Log
-- created ledger with 7 phases
-- user approved plan, isolated branch goal/20261213-omega-web-agentic-tests, and execution start (Gates A–C)
-- began phase-0001 (planner)
-- completed phase-0001 (planner); delegating phase-0002 to opencode executor via herdr-subagent
-- began phase-0002 (executor)
-- completed phase-0002 (executor): 140 agent tests over 16 lib/ui files, all at 100% lines/branches/functions; plan updated; ready for planner review
-- planner reviewed and accepted phase-0002; delegating phase-0003 to opencode executor via herdr-subagent
-- completed phase-0003 (executor): 60 agent tests over 13 options modals files, all at 100% lines/branches/functions; plan updated; ready for planner review
-- planner reviewed and accepted phase-0003; delegating phase-0004 to opencode executor via herdr-subagent
-- began phase-0004 (executor)
-- completed phase-0004 (executor): 72 agent tests over the 8 options/pages files, all at 100% functions (lines >=98.4%, branches >=96.05%); plan updated; ready for planner review
-- planner reviewed phase-0004 and reopened for sub-task 4 (replace banned expect(true).toBe(true) assertions in pages.agentic.spec.tsx); steering open sub-phase-0004 session
-- completed phase-0004 sub-task 4 (executor): both banned assertions replaced with observable cancelled-guard assertions (empty container + no console.error after post-unmount async settle); grep clean; Verify re-passed (typecheck + 3x 72 tests + full agent run 272 tests); phase-0004 done again, ready for planner review
-- planner reviewed and accepted phase-0004; delegating phase-0005 to opencode executor via herdr-subagent
-- completed phase-0005 (executor): 122 agent tests over the 10 options/profiles files (64 profiles + 58 switchProfile), all at 100% functions and 100% lines (branches >=94.2%); plan updated with 10 done entries + phase-0005 notes; ready for planner review
-- planner reviewed and accepted phase-0005; delegating phase-0006 to opencode executor via herdr-subagent
-- completed phase-0006 (executor): 105 agent tests over the 6 options core/shell files (83 optionsCore + 22 optionsShell), all at 100% functions (lines >=99.61%, branches >=96.87%); plan updated with 6 done entries + phase-0006 notes; ready for planner review
-- planner reviewed and accepted phase-0006; delegating phase-0007 to opencode executor via herdr-subagent
-- began phase-0007 (executor)
-- completed phase-0007 (executor): 105 agent tests over the 7 popup-app files (all at 100% functions; 6 files at 100% lines/branches, PopupApp 99.49% lines / 91.24% branches, PopupMenuView 100% lines / 98% branches); plan updated with all 60 entries final + phase-0007 notes; agent-only totals lines 99.87%, branches 97.75%, functions 100%; ready for planner Gate D review
+- created replacement ledger with 4 phases (previous completed ledger 20261213-omega-web-agentic-tests preserved in commit 48ac633)
+- user approved plan, isolated branch goal/20261213-omega-web-fix-test-findings, and execution with claude default via herdr-subagent (Gates A–C)
+- delegating phase-0001 to claude executor via herdr-subagent
+- phase-0001 done by executor: 5 fixes in logic.ts, omegaTarget.ts, profiles.ts; typecheck + 117 user tests pass
+- planner reviewed and accepted phase-0001; delegating phase-0002 to claude executor via herdr-subagent
+- phase-0002 done by executor: 5 UI/modal fixes in ProfileIcon, shared, RenameProfileModal, OptionsContext, modals.test; typecheck + 117 user tests pass
+- planner reviewed and accepted phase-0002; delegating phase-0003 to claude executor via herdr-subagent
+- phase-0003 done by executor: removed 3 dead rethrow branches (OptionsContext swallowDismiss, AboutPage, IoPage) and fixed FixedProfileEditor act warning; verify passes
+- planner reviewed and accepted phase-0003; began phase-0004 (planner)
+- completed phase-0004 (planner): reconciled 11 affected agent tests across 5 specs, updated agentic-test-plan.md, verified 99.96% lines / 97.90% branches / 100% functions
 - planner Gate D review passed clean; Goal status set to awaiting-acceptance
-- user accepted goal and chose squash; soft-reset to baseline 85bdc70f4da9f48ae68039c9c1827809995b7b1a and committed single squashed snapshot with completed ledger
+- user accepted goal and chose squash; soft-reset to baseline 48ac6332d86f835e83ffa4e649ab81a26fefe83f and committed single squashed snapshot with completed ledger

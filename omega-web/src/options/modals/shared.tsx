@@ -1,5 +1,4 @@
 import React, { useId } from 'react';
-import { Info } from 'lucide-react';
 import { tr } from '../../lib/i18n';
 import { isProfileNameHidden, isProfileNameReserved } from '../../lib/profiles';
 
@@ -24,7 +23,7 @@ export function validateProfileName(
   allowName?: string
 ): NameError {
   if (!value) return 'required';
-  if (isProfileNameReserved(value)) return 'reserved';
+  if (isProfileNameReserved(value) || isProfileNameHidden(value)) return 'reserved';
   if (value !== allowName && exists(value)) return 'conflict';
   return null;
 }
@@ -61,11 +60,6 @@ export const ProfileNameField: React.FC<{
         )}
         {error === 'conflict' && (
           <p className="as-help" style={dangerText}>{tr('options_profileNameConflict')}</p>
-        )}
-        {!error && value && isProfileNameHidden(value) && (
-          <p className="as-help">
-            <Info size={12} /> {tr('options_profileNameHidden')}
-          </p>
         )}
       </div>
     </div>

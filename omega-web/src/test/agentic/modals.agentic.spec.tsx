@@ -130,17 +130,16 @@ describe('shared.tsx', () => {
     expect(container.querySelectorAll('.as-help')).toHaveLength(1);
   });
 
-  it('ProfileNameField hints hidden names only when valid and non-empty', () => {
+  it('ProfileNameField renders no help text when error is null', () => {
+    expect(validateProfileName('_secret', () => false)).toBe('reserved');
     const { rerender, container } = render(
       <ProfileNameField label="lbl" value="_secret" onChange={vi.fn()} error={null} />
     );
-    expect(screen.getByText('options_profileNameHidden')).toBeInTheDocument();
+    expect(container.querySelector('.as-help')).toBeNull();
 
-    // Empty value: no hint (the `value` operand is falsy).
     rerender(<ProfileNameField label="lbl" value="" onChange={vi.fn()} error={null} />);
     expect(container.querySelector('.as-help')).toBeNull();
 
-    // Visible value: no hint.
     rerender(<ProfileNameField label="lbl" value="home" onChange={vi.fn()} error={null} />);
     expect(container.querySelector('.as-help')).toBeNull();
   });
@@ -513,11 +512,9 @@ describe('NewProfileModal', () => {
     fireEvent.change(nameInput(), { target: { value: '__nope' } });
     expect(screen.getByText('options_profileNameReserved')).toBeInTheDocument();
 
-    // Quirk (consistent with lib/profiles isValidNewProfileName): a hidden
-    // "_"-prefixed name is a valid new profile name and stays enabled.
     fireEvent.change(nameInput(), { target: { value: '_secret' } });
-    expect(screen.getByText('options_profileNameHidden')).toBeInTheDocument();
-    expect(create).toBeEnabled();
+    expect(screen.getByText('options_profileNameReserved')).toBeInTheDocument();
+    expect(create).toBeDisabled();
   });
 
   it('creates the selected profile type on submit', () => {
@@ -643,20 +640,23 @@ describe('RenameProfileModal', () => {
     return screen.getByLabelText('options_renameProfileName') as HTMLInputElement;
   }
 
-  it('starts from the current name without a conflict and renames to a free name', () => {
+  it('starts from the current name with submit disabled and renames to a free name', () => {
     const { onClose, onDismiss } = renderModal();
     expect(nameInput()).toHaveValue('work');
-    expect(screen.getByRole('button', { name: 'options_renameProfile' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'options_renameProfile' })).toBeDisabled();
     fireEvent.change(nameInput(), { target: { value: 'office' } });
+    expect(screen.getByRole('button', { name: 'options_renameProfile' })).toBeEnabled();
     fireEvent.click(screen.getByRole('button', { name: 'options_renameProfile' }));
     expect(onClose).toHaveBeenCalledWith('office');
     expect(onDismiss).not.toHaveBeenCalled();
   });
 
-  it('submits the unchanged name (the caller treats a no-op rename)', () => {
+  it('blocks submitting the unchanged name', () => {
     const { onClose } = renderModal();
-    fireEvent.click(screen.getByRole('button', { name: 'options_renameProfile' }));
-    expect(onClose).toHaveBeenCalledWith('work');
+    const submit = screen.getByRole('button', { name: 'options_renameProfile' });
+    expect(submit).toBeDisabled();
+    fireEvent.submit(nameInput().closest('form')!);
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   it('flags duplicates and empty names', () => {

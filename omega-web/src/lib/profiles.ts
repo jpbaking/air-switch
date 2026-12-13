@@ -75,7 +75,7 @@ export function getProfileColor(
   let color: string | undefined;
   const visited = new Set<string>();
   while (current) {
-    color = current.color ?? color;
+    color = color ?? current.color;
     if (current.name && visited.has(current.name)) break;
     if (current.name) visited.add(current.name);
     current = getVirtualTarget(current, options);
@@ -105,7 +105,7 @@ export function isValidNewProfileName(
 ): boolean {
   const trimmed = name.trim();
   if (!trimmed) return false;
-  if (isProfileNameReserved(trimmed)) return false;
+  if (isProfileNameReserved(trimmed) || isProfileNameHidden(trimmed)) return false;
   if (trimmed === 'direct' || trimmed === 'system') return false;
   if (options && Object.prototype.hasOwnProperty.call(options, '+' + trimmed)) {
     return false;

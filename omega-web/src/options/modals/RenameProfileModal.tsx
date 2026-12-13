@@ -26,7 +26,7 @@ export const RenameProfileModal: React.FC<RenameProfileModalProps> = ({
       footer={
         <>
           <Button onClick={onDismiss}>{tr('dialog_cancel')}</Button>
-          <Button variant="primary" type="submit" form={formId} disabled={!!error}>
+          <Button variant="primary" type="submit" form={formId} disabled={!!error || newName === fromName}>
             {tr('options_renameProfile')}
           </Button>
         </>
@@ -36,7 +36,7 @@ export const RenameProfileModal: React.FC<RenameProfileModalProps> = ({
         id={formId}
         onSubmit={(e) => {
           e.preventDefault();
-          if (!error) onClose(newName);
+          if (!error && newName !== fromName) onClose(newName);
         }}
       >
         <ProfileNameField

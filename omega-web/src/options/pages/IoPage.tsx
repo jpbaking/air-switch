@@ -3,7 +3,7 @@ import { AlertTriangle, FileCode2, FolderOpen, Info, Save } from 'lucide-react';
 import { Button, Card, ProfileIcon, Toggle } from '../../components/ui';
 import { dispName, tr } from '../../lib/i18n';
 import { useOmegaTarget } from '../../lib/omegaTarget';
-import { MODAL_DISMISSED, useOptions } from '../OptionsContext';
+import { useOptions } from '../OptionsContext';
 import { deepClone, downloadFile } from '../helpers';
 import { getParentName } from '../../lib/profiles';
 import { PageHeader, rowStyle, stackStyle } from './PageHeader';
@@ -126,9 +126,8 @@ export const IoPage: React.FC = () => {
   const exportOptions = async () => {
     try {
       await applyOptionsConfirm();
-    } catch (err) {
-      if (err === MODAL_DISMISSED || err === 'form_invalid') return;
-      throw err;
+    } catch {
+      return;
     }
     const content = JSON.stringify(deepClone(options));
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });

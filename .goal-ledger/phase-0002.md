@@ -1,46 +1,54 @@
-# phase-0002 — Write agent tests for omega-web lib and UI components
+# phase-0002 — Fix UI and modal consistency issues
 
 - Status: done
 - Owner: executor
 - Depends on: phase-0001
-- Goal: Write thorough, non-flaky agent unit tests covering `omega-web/src/lib/*` (5 runtime files) and `omega-web/src/components/ui/*` (11 files) to reach >= 90% lines, >= 90% branches, and 100% functions on these 16 files.
-- Done when: `omega-web/src/test/agentic/lib.agentic.spec.ts` and `omega-web/src/test/agentic/ui.agentic.spec.tsx` each pass 3 consecutive runs, all 16 files have 100% function coverage and >= 90% line/branch coverage in `tmp/coverage/coverage-summary.json`, and `agentic-test-plan.md` is updated for all 16 files.
-- Pattern to follow: `omega-web/src/test/lib.test.ts:1-80` (testing lib helpers with `createFallbackOmegaTarget`) and `omega-web/src/test/ui.test.tsx:1-60` (rendering UI components with `@testing-library/react` and `@testing-library/user-event`)
+- Goal: Fix the UI and modal consistency findings across `ProfileIcon.tsx`, `modals/shared.tsx`, `NewProfileModal.tsx`, `CloneProfileModal.tsx`, `RenameProfileModal.tsx`, and `OptionsContext.tsx` (and update the one user test in `modals.test.tsx:62-63` that asserted `_hidden` was allowed).
+- Done when: All 5 UI/modal fixes are implemented, `cd omega-web && npm run typecheck && npm test` passes cleanly, and no agent test files were modified yet.
+- Pattern to follow: `omega-web/src/options/modals/NewProfileModal.tsx:1-60` and `omega-web/src/options/OptionsContext.tsx:179-195`
 
 ## Context
-Strict `agentic-unit-test` rules apply: NEVER modify production code (`omega-web/src/lib/*`, `omega-web/src/components/ui/*`) or user tests (`omega-web/src/test/*.test.*`, `omega-web/src/test/setup.ts`). Main code is correct by definition — if you observe quirky behavior, assert it as-is and add a short note in `agentic-test-plan.md`. Every test must make real behavioral assertions (no empty tests, no `expect(true).toBe(true)`, no asserting your own mock setup). Note: `omega-web/src/test/options/utils.tsx` defines a `MemoryStorage` polyfill for `localStorage` under newer Node; if `theme.ts` or `omegaTarget.ts` uses `localStorage`, ensure a working `localStorage` shim in your agent test without editing `utils.tsx` or `setup.ts`.
+User decisions locked in:
+- Hidden `_`-prefixed names are disallowed everywhere: `validateProfileName` returns `'reserved'` when `isProfileNameHidden(value)` is true, so the dead `!error && value && isProfileNameHidden(value)` hint in `ProfileNameField` (and unused `Info`/`isProfileNameHidden` imports) should be removed, and `omega-web/src/test/options/modals.test.tsx:62-63` should be updated to assert `options_profileNameReserved` and disabled Create button for `_hidden`.
+- `RenameProfileModal`: disable the submit button (and guard `onSubmit`) when `newName.trim() === fromName` (or `newName === fromName`) so submitting an unchanged name is prevented instead of running a silent no-op.
+- Validation error display: keep `NewProfileModal`'s `touched` gate consistent, or show errors immediately once non-empty / touched — specifically, in `NewProfileModal`, `CloneProfileModal`, and `RenameProfileModal`, ensure `CloneProfileModal` and `RenameProfileModal` behave consistently (they start with a prefilled name, so immediate validation on conflict/empty/reserved makes sense; in `NewProfileModal`, empty starts untouched so it doesn't flash red on open, which is good UX — only ensure all three trim/validate consistently and `RenameProfileModal` disables submit when unchanged).
+- `OptionsContext.tsx:191`: pass `hideAlert(true)` in the `setTimeout` callback (`setTimeout(() => hideAlert(true), alertTimeout)`) so short `alertTimeout` (< 1000ms) still auto-hides while keeping the 1s click-debounce guard on `document.addEventListener('click', () => hideAlert())`.
+Do NOT modify `omega-web/src/test/agentic/**` in this phase (reconciled in `phase-0004`).
 
 ## Scope
-- In: `omega-web/src/test/agentic/lib.agentic.spec.ts`, `omega-web/src/test/agentic/ui.agentic.spec.tsx`, `agentic-test-plan.md`
-- Out: all files in `omega-web/src/lib/`, `omega-web/src/components/ui/`, `omega-web/src/options/`, `omega-web/src/popup-app/`, `omega-web/src/test/*.test.*`, `omega-web/src/test/setup.ts`, `omega-web/vitest*.config.ts`, `omega-web/package.json`
+- In: `omega-web/src/components/ui/ProfileIcon.tsx`, `omega-web/src/options/modals/shared.tsx`, `omega-web/src/options/modals/RenameProfileModal.tsx`, `omega-web/src/options/OptionsContext.tsx`, `omega-web/src/test/options/modals.test.tsx`
+- Out: `omega-web/src/test/agentic/**`, `omega-web/src/popup-app/**`, `omega-web/src/lib/**`, `omega-web/src/options/pages/**`, `omega-web/src/options/profiles/**`, `agentic-test-plan.md`
 
 ## Sub-tasks
-1. [done] Create `omega-web/src/test/agentic/lib.agentic.spec.ts` covering all functions and branches in `omega-web/src/lib/i18n.ts`, `omega-web/src/lib/omegaTarget.ts`, `omega-web/src/lib/pac.ts`, `omega-web/src/lib/profiles.ts`, and `omega-web/src/lib/theme.ts` — done when: running `npx vitest run --config vitest.agentic.config.ts src/test/agentic/lib.agentic.spec.ts` 3 times in a row passes all 3 runs.
-2. [done] Create `omega-web/src/test/agentic/ui.agentic.spec.tsx` covering all functions and branches in `omega-web/src/components/ui/Button.tsx`, `Card.tsx`, `ColorPicker.tsx`, `index.ts`, `InputWithClear.tsx`, `Modal.tsx`, `ProfileIcon.tsx`, `ProfileSelect.tsx`, `SidebarLayout.tsx`, `Toast.tsx`, and `Toggle.tsx` — done when: running `npx vitest run --config vitest.agentic.config.ts src/test/agentic/ui.agentic.spec.tsx` 3 times in a row passes all 3 runs.
-3. [done] Run agent-tests-only coverage, close any remaining uncovered functions/branches in these 16 files, and update their 16 entries in `agentic-test-plan.md` to `done (NN%)` — done when: `tmp/coverage/coverage-summary.json` shows 100% functions and >= 90% lines/branches across these 16 files (or unreached branches are documented after 3 attempts) and `agentic-test-plan.md` reflects the exact percentages.
+1. [done] Fix `ProfileIcon` in `omega-web/src/components/ui/ProfileIcon.tsx:62`: replace template string with `['as-profile-icon', isVirtual ? 'is-virtual' : '', className].filter(Boolean).join(' ')` so there is never a double space — done when: non-virtual `ProfileIcon` with `className="me"` renders `class="as-profile-icon me"`.
+2. [done] Update `omega-web/src/options/modals/shared.tsx:1-73`: in `validateProfileName`, return `'reserved'` when `isProfileNameReserved(value) || isProfileNameHidden(value)`; remove the now-unreachable hidden-name hint block (`lines 65-69`) and unused `Info` import — done when: `_hidden` returns `'reserved'` and `tsc --noEmit` has no unused import issues.
+3. [done] Update `omega-web/src/options/modals/RenameProfileModal.tsx:19-40`: disable the primary submit button when `!!error || newName === fromName` and guard `onSubmit` with `if (!error && newName !== fromName) onClose(newName);` — done when: unchanged name disables submit and cannot call `onClose`.
+4. [done] Fix toast auto-hide in `omega-web/src/options/OptionsContext.tsx:191`: change `setTimeout(() => hideAlert(), alertTimeout)` to `setTimeout(() => hideAlert(true), alertTimeout)` so short `alertTimeout` values auto-hide while keeping click-debounce protection intact — done when: `OptionsContext.tsx:191` calls `hideAlert(true)`.
+5. [done] Update `omega-web/src/test/options/modals.test.tsx:62-63` to assert that `_hidden` shows `options_profileNameReserved` and keeps the Create button disabled (matching the user decision to disallow `_`-prefixed names) — done when: `cd omega-web && npm run typecheck && npm test` passes all 117 user tests.
 
 ## Verify
 ```sh
-cd omega-web && npm run typecheck && for i in 1 2 3; do npx vitest run --config vitest.agentic.config.ts src/test/agentic/lib.agentic.spec.ts src/test/agentic/ui.agentic.spec.tsx || exit 1; done && npx vitest run --config vitest.agentic.config.ts --coverage
+cd omega-web && npm run typecheck && npm test
 ```
 
 ## Escalate when
-- A function or branch in `src/lib/*` or `src/components/ui/*` cannot be reached without editing production code → note it in `agentic-test-plan.md` after 3 attempts; if it prevents reaching 100% function coverage on a file, stop, set Status: needs-human — reason: unreachable function in <file>
-- `npm run typecheck` fails due to a pre-existing issue outside agent tests → stop, set Status: needs-human — reason: pre-existing typecheck failure
+- Any other user test in `omega-web/src/test/` fails unexpectedly → stop, set Status: needs-human — reason: unexpected user test failure in <file>
+- `RenameProfileModal` change breaks an existing user test expecting unchanged rename submit → stop, set Status: needs-human — reason: user test expects unchanged rename
 
 ## Log
 - (append-only, one line per event)
-- phase started (Status: todo → ongoing); ledger recovery point committed
-- sub-task 1 done: lib.agentic.spec.ts (57 tests) covers i18n, omegaTarget, pac, profiles, theme; passed 3 consecutive runs
-- sub-task 2 done: ui.agentic.spec.tsx (82→83 tests) covers all 11 ui files; passed 3 consecutive runs (first attempt had 14 test-side bugs — lucide renamed icon classes, jsdom rgb normalization, li-vs-button clicks, stale containers — fixed in-test, no production edits)
-- sub-task 3 done: agent-only coverage over the 16 phase files → all 100% lines / 100% branches / 100% functions; agentic-test-plan.md updated (16 entries + quirks notes)
-- phase verified: typecheck clean, both agent specs pass 3 consecutive runs (140 tests), coverage summary meets the 16-file bar; user tests still pass (117)
+- 1: ProfileIcon className now built with filter(Boolean).join(' ') (ProfileIcon.tsx:62)
+- 2: validateProfileName returns 'reserved' for hidden names; removed dead hidden hint and Info import (shared.tsx:1-26)
+- 3: RenameProfileModal submit disabled and onSubmit guarded when newName === fromName (RenameProfileModal.tsx:29,39)
+- 4: toast timer now calls hideAlert(true) (OptionsContext.tsx:191)
+- 5: modals.test.tsx asserts _hidden shows options_profileNameReserved and Create stays disabled
+- verify passed: typecheck clean, 117/117 user tests; no agentic test files touched
 
 ## Evidence
 - (append-only: command → observed result)
-- `npx vitest run --config vitest.agentic.config.ts src/test/agentic/lib.agentic.spec.ts` ×3 → "Tests  57 passed (57)" each run
-- `npx vitest run --config vitest.agentic.config.ts src/test/agentic/ui.agentic.spec.tsx` ×3 → "Tests  82 passed (82)" each run
-- sub-task 3: agent-only coverage over the 16 phase files → all 100% lines / 100% branches / 100% functions (ProfileSelect initially 92.59% branches; two defensive branches closed with two extra tests → 140 tests pass); agentic-test-plan.md updated for all 16 entries + quirks notes
-- phase Verify: `npm run typecheck` → clean; 3× `npx vitest run --config vitest.agentic.config.ts src/test/agentic/lib.agentic.spec.ts src/test/agentic/ui.agentic.spec.tsx` → "Tests  140 passed (140)" each run; `npx vitest run --config vitest.agentic.config.ts --coverage` → coverage-summary.json: all 16 phase files 100% lines / 100% branches / 100% functions
-- `npm test` (user tests) → "Tests  117 passed (117)"
-- `python3 ~/.agents/skills/goal-ledger/scripts/validate_goal_ledger.py --root <repo>` → "Goal Ledger valid (7 phases, 0 warnings)"
+- 1: node -e eval of new className expression → "as-profile-icon me" (non-virtual, className=me), "as-profile-icon is-virtual" (virtual, no className)
+- 2: grep -n "Hidden\|Info" src/options/modals/shared.tsx → only import line 3 and line 26 `if (isProfileNameReserved(value) || isProfileNameHidden(value)) return 'reserved';`; tsc --noEmit clean
+- 3: git diff RenameProfileModal.tsx → `disabled={!!error || newName === fromName}` and `if (!error && newName !== fromName) onClose(newName);`
+- 4: grep -n "hideAlert(true)" src/options/OptionsContext.tsx → 191: toastTimer.current = setTimeout(() => hideAlert(true), alertTimeout);
+- 5/Verify: cd omega-web && npm run typecheck && npm test → tsc --noEmit clean; Test Files 8 passed (8), Tests 117 passed (117)
+- git status --short → only the 5 in-scope files modified; nothing under src/test/agentic/**

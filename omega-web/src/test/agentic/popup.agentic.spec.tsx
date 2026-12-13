@@ -180,10 +180,10 @@ describe('logic.ts — profilesByNames', () => {
     expect(profilesByNames(['work', 'missing', 'direct'], profiles)).toEqual([work, direct]);
   });
 
-  it('hides __-reserved names but keeps single-underscore names that exist', () => {
+  it('hides both __-reserved and _-hidden names', () => {
     const staff: OmegaProfile = { name: '_staff', profileType: 'FixedProfile', color: '#123' };
     const map = { ...profiles, '+_staff': staff };
-    expect(profilesByNames(['__ruleListOf_auto', '_staff', 'auto'], map)).toEqual([staff, auto]);
+    expect(profilesByNames(['__ruleListOf_auto', '_staff', 'auto'], map)).toEqual([auto]);
   });
 });
 
@@ -253,7 +253,7 @@ describe('logic.ts — generateConditionSuggestion', () => {
     );
   });
 
-  it('treats domains ending in a digit as IPs and ignores the subdomain level', () => {
+  it('treats IPv4 addresses as IPs and hostnames ending in digits as normal hostnames', () => {
     const { suggestion, level } = generateConditionSuggestion('10.0.0.1', 'www', 3);
     expect(level).toBe(3);
     expect(suggestion.HostWildcardCondition).toBe('10.0.0.1');
@@ -261,6 +261,10 @@ describe('logic.ts — generateConditionSuggestion', () => {
     expect(suggestion.UrlWildcardCondition).toBe('*://10.0.0.1/*');
     expect(suggestion.UrlRegexCondition).toBe('://10\\.0\\.0\\.1(:\\d+)?/');
     expect(suggestion.KeywordCondition).toBe('10.0.0.1');
+
+    const host = generateConditionSuggestion('server1', undefined, 0);
+    expect(host.suggestion.HostWildcardCondition).toBe('*.server1');
+    expect(host.suggestion.HostRegexCondition).toBe('(^|\\.)server1$');
   });
 
   it('brackets IPv6-like hosts containing a colon and escapes the brackets', () => {
@@ -272,13 +276,12 @@ describe('logic.ts — generateConditionSuggestion', () => {
     expect(bare.suggestion.KeywordCondition).toBe('[::1]');
   });
 
-  it('keeps already-bracketed hosts as-is (brackets stay unescaped — quirk)', () => {
+  it('keeps already-bracketed IPv6 hosts wrapped and escapes brackets in regexes', () => {
     const bracketed = generateConditionSuggestion('[fe80::1]', undefined, 0);
     expect(bracketed.suggestion.HostWildcardCondition).toBe('[fe80::1]');
-    // Quirk: the bracket-escaping only runs when the host gets wrapped, so an
-    // already-bracketed host yields an unescaped regex character class.
-    expect(bracketed.suggestion.HostRegexCondition).toBe('^[fe80::1]$');
+    expect(bracketed.suggestion.HostRegexCondition).toBe('^\\[fe80::1\\]$');
     expect(bracketed.suggestion.UrlWildcardCondition).toBe('*://[fe80::1]/*');
+    expect(bracketed.suggestion.UrlRegexCondition).toBe('://\\[fe80::1\\](:\\d+)?/');
   });
 });
 
@@ -388,15 +391,14 @@ describe('logic.ts — openNetworkInspector', () => {
     });
   });
 
-  it('appends the literal null when activeTabId is missing (quirk)', () => {
+  it('omits tabId when activeTabId is missing', () => {
     const create = vi.fn();
     (globalThis as ChromeGlobal).chrome = {
       runtime: { getURL: (path: string) => path },
       tabs: { create },
     };
     openNetworkInspector('?other=1');
-    // URLSearchParams.get returns null, which string-concatenates to "null".
-    expect(create).toHaveBeenCalledWith({ url: 'popup/network/index.html?tabId=null' });
+    expect(create).toHaveBeenCalledWith({ url: 'popup/network/index.html' });
   });
 
   it('does nothing without a usable chrome API', () => {

@@ -1,4 +1,4 @@
-import { getVirtualTarget } from '../lib/profiles';
+import { getVirtualTarget, isProfileNameHidden, isProfileNameReserved } from '../lib/profiles';
 import type { OmegaProfile, RequestDomainInfo, RequestInfo } from '../lib/types';
 
 export type ProfileMap = Record<string, OmegaProfile>;
@@ -14,13 +14,11 @@ export const CONDITION_TYPES = [
 export type SuggestedConditionType = (typeof CONDITION_TYPES)[number];
 export type ConditionSuggestion = Record<SuggestedConditionType, string>;
 
-const UNDERSCORE = '_'.charCodeAt(0);
-
-/** Names starting with "__" are reserved/internal and never listed in the popup. */
+/** Hidden ("_") and reserved ("__") names are never listed in the popup. */
 export function profilesByNames(names: string[] | undefined, available: ProfileMap): OmegaProfile[] {
   const result: OmegaProfile[] = [];
   for (const name of names ?? []) {
-    const shown = name.charCodeAt(0) !== UNDERSCORE || name.charCodeAt(1) !== UNDERSCORE;
+    const shown = !isProfileNameReserved(name) && !isProfileNameHidden(name);
     const profile = available['+' + name];
     if (shown && profile) result.push(profile);
   }
@@ -63,9 +61,9 @@ export function generateConditionSuggestion(
     domainLooksLikeIp = true;
     if (currentDomain[0] !== '[') {
       currentDomain = '[' + currentDomain + ']';
-      currentDomainEscaped = escapeDots(currentDomain).replace(/\[/g, '\\[').replace(/\]/g, '\\]');
     }
-  } else if (/[0-9]$/.test(currentDomain)) {
+    currentDomainEscaped = escapeDots(currentDomain).replace(/\[/g, '\\[').replace(/\]/g, '\\]');
+  } else if (/^(\d{1,3}\.){3}\d{1,3}$/.test(currentDomain)) {
     domainLooksLikeIp = true;
   }
 
@@ -203,6 +201,8 @@ export function openNetworkInspector(search: string = window.location.search): v
   const chromeApi = (globalThis as { chrome?: any }).chrome;
   if (!chromeApi?.runtime?.getURL || !chromeApi?.tabs?.create) return;
   const activeTabId = new URLSearchParams(search).get('activeTabId');
-  const url = chromeApi.runtime.getURL('popup/network/index.html?tabId=') + activeTabId;
+  const url = activeTabId
+    ? chromeApi.runtime.getURL(`popup/network/index.html?tabId=${encodeURIComponent(activeTabId)}`)
+    : chromeApi.runtime.getURL('popup/network/index.html');
   chromeApi.tabs.create({ url });
 }

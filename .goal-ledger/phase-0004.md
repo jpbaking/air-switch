@@ -1,58 +1,37 @@
-# phase-0004 — Write agent tests for omega-web options pages
+# phase-0004 — Reconcile agent tests and verify full coverage thresholds
 
 - Status: done
-- Owner: executor
+- Owner: planner
 - Depends on: phase-0003
-- Goal: Write thorough, non-flaky agent unit tests covering all 8 files in `omega-web/src/options/pages/*` (`AboutPage.tsx`, `BuiltinPage.tsx`, `GeneralPage.tsx`, `IoPage.tsx`, `PageHeader.tsx`, `ProfilePage.tsx`, `ThemePage.tsx`, `UiPage.tsx`) to reach >= 90% lines, >= 90% branches, and 100% functions on these 8 files.
-- Done when: `omega-web/src/test/agentic/pages.agentic.spec.tsx` passes 3 consecutive runs, all 8 page files have 100% function coverage and >= 90% line/branch coverage in `tmp/coverage/coverage-summary.json`, and `agentic-test-plan.md` is updated for all 8 files.
-- Pattern to follow: `omega-web/src/test/options/pages.test.tsx:1-80` and `omega-web/src/test/options/utils.tsx:37-105` (import read-only helpers from `../options/utils`)
+- Goal: Reconcile all agent tests that fail due to the intentional production fixes from phases 1–3, update `agentic-test-plan.md`, and verify all user tests, all agent tests (3 consecutive runs, zero act warnings), `tsc --noEmit`, and >= 90% lines, >= 90% branches, and 100% functions overall.
+- Done when: `Full verification` in `GOAL.md` exits 0, zero `act(...)` warnings appear, zero banned assertions exist, and `agentic-test-plan.md` reflects the updated percentages and resolved notes.
+- Pattern to follow: `omega-web/src/test/agentic/lib.agentic.spec.ts` and `omega-web/src/test/agentic/popup.agentic.spec.tsx`
 
 ## Context
-Strict `agentic-unit-test` rules apply: NEVER modify production code (`omega-web/src/options/pages/*`) or user tests (`omega-web/src/test/options/*`). `IoPage.tsx` uses `file-saver` / `FileReader` / `fetch` for backup/restore — mock those browser APIs cleanly in the test file without editing production code. Lock down actual behavior as-is and note any quirks in `agentic-test-plan.md`.
+Phases 1–3 intentionally changed production behavior that the agent tests previously locked down as-is (IPv6 bracket escaping, IPv4 detection, `openNetworkInspector` null `tabId`, `lastUrl` JSON storage, `getProfileColor` virtual-first precedence, `_`-prefixed name rejection, `ProfileIcon` className spacing, `RenameProfileModal` unchanged submit guard, `hideAlert` short timeout auto-hide, and dead rethrow removal). Run the full agent suite, inspect every failure as old-locked vs new-fixed behavior, update the corresponding agent test assertions to lock the new behavior (adding tests for newly added branches where needed to keep 100% functions and >= 90% lines/branches), and update `agentic-test-plan.md`.
 
 ## Scope
-- In: `omega-web/src/test/agentic/pages.agentic.spec.tsx`, `agentic-test-plan.md`
-- Out: all files in `omega-web/src/options/`, `omega-web/src/lib/`, `omega-web/src/components/`, `omega-web/src/popup-app/`, `omega-web/src/test/options/`, `omega-web/vitest*.config.ts`, `omega-web/package.json`
+- In: `omega-web/src/test/agentic/*.agentic.spec.ts`, `omega-web/src/test/agentic/*.agentic.spec.tsx`, `agentic-test-plan.md`
+- Out: all production files in `omega-web/src/{components,lib,options,popup-app}/`, all user tests in `omega-web/src/test/*.test.*`
 
 ## Sub-tasks
-1. [done] Create `omega-web/src/test/agentic/pages.agentic.spec.tsx` covering `PageHeader.tsx`, `AboutPage.tsx`, `BuiltinPage.tsx`, `GeneralPage.tsx`, and `UiPage.tsx` (all toggles, selects, buttons, quick-switch reordering, custom CSS, shortcut config) — done when: `npx vitest run --config vitest.agentic.config.ts src/test/agentic/pages.agentic.spec.tsx` passes.
-2. [done] Extend `omega-web/src/test/agentic/pages.agentic.spec.tsx` to cover `ThemePage.tsx`, `ProfilePage.tsx` (header actions, color picker, rename/clone/delete/missing profile), and `IoPage.tsx` (export backup, restore from file, restore from URL, invalid JSON/error branches, reset options) — done when: running `npx vitest run --config vitest.agentic.config.ts src/test/agentic/pages.agentic.spec.tsx` 3 times in a row passes all 3 runs.
-3. [done] Run agent-tests-only coverage, close any remaining uncovered functions/branches in these 8 files, and update their 8 entries in `agentic-test-plan.md` to `done (NN%)` — done when: `tmp/coverage/coverage-summary.json` shows 100% functions and >= 90% lines/branches across these 8 files and `agentic-test-plan.md` is updated.
-4. [done] Replace the two banned `expect(true).toBe(true)` assertions at `omega-web/src/test/agentic/pages.agentic.spec.tsx:813` and `:1267` with real observable assertions (e.g., verify the async resolution after unmount leaves the container empty and logs no `console.error`) — done when: `grep -n "expect(true).toBe(true)" omega-web/src/test/agentic/pages.agentic.spec.tsx` returns no matches and `## Verify` passes.
-
-### Sub-task log
-- Wrote pages.agentic.spec.tsx with PageHeader/About/Builtin/General/Ui suites (renderPageDirect harness + CtxProbe + MemoryStorage shim + file-saver mock); first vitest run started.
-- Sub-task 1 done: `npx vitest run --config vitest.agentic.config.ts src/test/agentic/pages.agentic.spec.tsx` → 33 passed, no act warnings (fixed two diff-shape assertions: nested -builtinProfiles diff observed via CtxProbe; missing keys diff as [new]).
-- Sub-task 2 started: adding ThemePage, ProfilePage, IoPage suites. Note: IoPage has no restore-from-URL UI in production code (user test asserts the offline-only form); covering the existing restore paths and noting this in the plan.
-- Sub-task 2 done: 72 tests pass 3 consecutive runs (added ThemePage/ProfilePage/IoPage + editorTypeFor/sanitizeBackupForOffline unit suites; harness gained ToastProbe; jest-dom here lacks toHavePlaceholder → toHaveAttribute('placeholder', ...) used).
-- Sub-task 3 done: coverage closed the last gaps (Move-down onClick, restore-button onClick, non-attached sourceUrl strip, condition-type `: 0` arm). All 8 page files: 100% functions, >= 98.4% lines, >= 96.05% branches. agentic-test-plan.md updated with 8 done entries + phase-0004 notes.
+1. [done] Run the full agent test suite to identify every failure caused by phases 1–3, and update each failing agent test to assert the new intended behavior (plus add targeted tests for any new branches such as IPv4 vs hostname-ending-in-digit, virtual own-color vs target fallback, `openNetworkInspector` without `tabId`, unchanged rename disabled, and short `alertTimeout` auto-hide) — done when: all 9 agent test files pass 3 consecutive runs with zero `act(...)` warnings and zero banned assertions.
+2. [done] Run agent-tests-only V8 coverage, verify overall `lines >= 90%`, `branches >= 90%`, `functions === 100%`, and update `agentic-test-plan.md` with the new percentages and updated notes — done when: `Full verification` exits 0 and `agentic-test-plan.md` is up to date.
 
 ## Verify
 ```sh
-cd omega-web && npm run typecheck && for i in 1 2 3; do npx vitest run --config vitest.agentic.config.ts src/test/agentic/pages.agentic.spec.tsx || exit 1; done && npx vitest run --config vitest.agentic.config.ts --coverage
+cd omega-web && npm run typecheck && npm test && for i in 1 2 3; do npx vitest run --config vitest.agentic.config.ts || exit 1; done && npx vitest run --config vitest.agentic.config.ts --coverage && node -e "const s=require('./tmp/coverage/coverage-summary.json').total; console.log(JSON.stringify(s)); if (s.lines.pct < 90 || s.branches.pct < 90 || s.functions.pct < 100) process.exit(1);"
 ```
 
 ## Escalate when
-- A function in `src/options/pages/*` cannot be reached without editing production code → stop, set Status: needs-human — reason: unreachable function in <file>
-- `file-saver` or `fetch` mocking fails in jsdom after 3 attempts → stop, set Status: needs-human — reason: jsdom mock blocker in IoPage
+- Any agent test failure reveals an unintended bug in phases 1–3 rather than an expected behavior change → stop, fix or reopen the relevant phase rather than weakening the test
+- Coverage drops below 90% lines, 90% branches, or 100% functions and cannot be restored in tests → stop, set Status: needs-human — reason: coverage threshold regression
 
 ## Log
-- began phase-0004 (executor)
-- sub-task 1 done: PageHeader/About/Builtin/General/Ui suites, 33 tests passing
-- sub-task 2 done: ThemePage/ProfilePage/IoPage suites added, 72 tests passing 3 consecutive runs
-- sub-task 3 done: coverage targets met on all 8 files (100% functions), plan updated
-- phase-0004 done: Verify block passed (typecheck + 3x spec runs + full agent coverage run, 272 tests); user suite unaffected (117 tests)
-- planner review reopened phase-0004: added sub-task 4 to replace two banned expect(true).toBe(true) assertions at pages.agentic.spec.tsx:813 and :1267
-- began phase-0004 sub-task 4 (executor, reopened run)
-- sub-task 4 done: replaced both banned assertions with spy-on-console.error + empty-container assertions after post-unmount async settle
-- phase-0004 done (reopened run): Verify block re-passed (typecheck + 3x spec runs 72 tests + full agent coverage run 272 tests, all 8 files still >= targets)
+- (append-only, one line per event)
+- began phase-0004 (planner)
+- reconciled all 11 failing agent tests across 5 spec files (lib, ui, modals, optionsCore, popup), updated agentic-test-plan.md, and verified full suite + coverage thresholds
 
 ## Evidence
-- `npx vitest run --config vitest.agentic.config.ts src/test/agentic/pages.agentic.spec.tsx` → after sub-task 1: 33 passed; after sub-task 2: 72 passed (no act warnings)
-- sub-task 2 done-when: same command run 3 times in a row → `Tests 72 passed (72)` × 3
-- `npm run typecheck` → clean (tsc --noEmit, no errors)
-- `npx vitest run --config vitest.agentic.config.ts --coverage` → Test Files 4 passed (4), Tests 272 passed (272); coverage-summary.json for the 8 page files: AboutPage 98.4/97.14/100, BuiltinPage 100/100/100, GeneralPage 100/100/100, IoPage 99.11/96.05/100, PageHeader 100/100/100, ProfilePage 100/96/100, ThemePage 100/100/100, UiPage 100/97.43/100 (lines/branches/functions) → 100% functions, >= 90% lines/branches on all 8
-- `npm test` (user suite, unchanged) → Test Files 8 passed (8), Tests 117 passed (117)
-- `python3 ~/.agents/skills/goal-ledger/scripts/validate_goal_ledger.py --root <repo>` → Goal Ledger valid (7 phases, 0 warnings)
-- sub-task 4 done-when: `grep -n "expect(true).toBe(true)" omega-web/src/test/agentic/pages.agentic.spec.tsx` → no matches (exit 1)
-- sub-task 4 Verify: `npm run typecheck` clean; 3 consecutive `npx vitest run --config vitest.agentic.config.ts src/test/agentic/pages.agentic.spec.tsx` → `Tests 72 passed (72)` × 3; `npx vitest run --config vitest.agentic.config.ts --coverage` → `Test Files 4 passed (4), Tests 272 passed (272)`; coverage-summary.json: all 8 page files still 100% functions, >= 90% lines/branches
+- (append-only: command → observed result)
+- `cd omega-web && npm run typecheck && npm test && 3x vitest --config vitest.agentic.config.ts && coverage + thresholds` → exit 0; tsc clean; 117/117 user tests; 604/604 agent tests x3 (0 act warnings); V8 totals 99.96% lines (6165/6167), 97.90% branches (1915/1956), 100% functions (379/379)

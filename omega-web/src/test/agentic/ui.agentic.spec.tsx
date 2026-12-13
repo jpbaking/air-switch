@@ -517,20 +517,27 @@ describe('ProfileIcon', () => {
     expect(span).toHaveStyle({ color: 'rgb(221, 102, 51)' });
   });
 
-  it('marks virtual profiles and resolves the target icon and color', () => {
+  it('marks virtual profiles and resolves the target icon and color (own color wins, falls back to target)', () => {
     const virtual: OmegaProfile = {
       name: 'virt',
       profileType: 'VirtualProfile',
       color: '#fa8',
       defaultProfileName: 'work',
     };
-    const { container } = render(<ProfileIcon profile={virtual} options={optionsWithWork} />);
+    const { container, rerender } = render(
+      <ProfileIcon profile={virtual} options={optionsWithWork} />
+    );
     const span = container.querySelector('span.as-profile-icon') as HTMLElement;
     expect(span).toHaveClass('is-virtual');
-    // Resolves through the virtual target: FixedProfile icon. Quirk: the walk
-    // keeps overwriting the color, so the target's color (#47b) wins over the
-    // virtual profile's own color (#fa8).
     expect(span.querySelector('svg')).toHaveClass('lucide-globe');
+    expect(span).toHaveStyle({ color: 'rgb(255, 170, 136)' });
+
+    const uncoloredVirtual: OmegaProfile = {
+      name: 'virt2',
+      profileType: 'VirtualProfile',
+      defaultProfileName: 'work',
+    };
+    rerender(<ProfileIcon profile={uncoloredVirtual} options={optionsWithWork} />);
     expect(span).toHaveStyle({ color: 'rgb(68, 119, 187)' });
   });
 
@@ -546,13 +553,12 @@ describe('ProfileIcon', () => {
     expect(span.querySelector('svg')).toHaveClass('lucide-circle-help');
   });
 
-  it('applies size and className', () => {
+  it('applies size and className without extra spaces', () => {
     const { container } = render(
       <ProfileIcon profile={directProfile} size={20} className="me" />
     );
     const span = container.querySelector('span.as-profile-icon') as HTMLElement;
-    // Quirk: the empty is-virtual slot leaves a double space in the class name.
-    expect(span.className).toBe('as-profile-icon  me');
+    expect(span.className).toBe('as-profile-icon me');
     const svg = span.querySelector('svg');
     expect(svg).toHaveAttribute('width', '20');
     expect(svg).toHaveAttribute('height', '20');

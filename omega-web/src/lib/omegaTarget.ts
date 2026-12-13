@@ -34,7 +34,7 @@ export function createFallbackOmegaTarget(): OmegaTargetApi {
       const key = 'omega.local.web.last_url';
       if (url !== undefined) {
         try {
-          localStorage.setItem(key, url);
+          localStorage.setItem(key, JSON.stringify(url));
         } catch {
           // ignore storage errors in restricted contexts
         }

@@ -590,7 +590,8 @@ describe('FixedProfileEditor', () => {
       workOptions({ proxyForHttps: { scheme: 'https', host: 'h', port: 443 } })
     );
     renderOptions(target, '/profile/work');
-    expect(screen.getByTestId('proxy-row-https')).toBeInTheDocument();
+    expect(await screen.findByTestId('proxy-row-https')).toBeInTheDocument();
+    await act(async () => {});
     expect(screen.queryByRole('button', { name: /options_proxy_expand/ })).not.toBeInTheDocument();
   });
 

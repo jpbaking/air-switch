@@ -35,11 +35,11 @@ Baseline: 0% lines, 0% branches, 0% functions (0 agent tests)
 - [x] omega-web/src/options/modals/RuleResetConfirmModal.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/modals/shared.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/OptionsApp.tsx — done (100% lines / 96.87% branches / 100% functions; line 60 `route.profileName ?? ''` arm unreachable from production routing)
-- [x] omega-web/src/options/OptionsContext.tsx — done (99.61% lines / 97.39% branches / 100% functions; lines 116-117 `throw err` arm of swallowDismiss unreachable via the public API)
-- [x] omega-web/src/options/pages/AboutPage.tsx — done (98.4% lines / 97.14% branches / 100% functions)
+- [x] omega-web/src/options/OptionsContext.tsx — done (100% lines / 97.88% branches / 100% functions)
+- [x] omega-web/src/options/pages/AboutPage.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/pages/BuiltinPage.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/pages/GeneralPage.tsx — done (100% lines / 100% branches / 100% functions)
-- [x] omega-web/src/options/pages/IoPage.tsx — done (99.11% lines / 96.05% branches / 100% functions)
+- [x] omega-web/src/options/pages/IoPage.tsx — done (100% lines / 97.29% branches / 100% functions)
 - [x] omega-web/src/options/pages/PageHeader.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/pages/ProfilePage.tsx — done (100% lines / 96% branches / 100% functions)
 - [x] omega-web/src/options/pages/ThemePage.tsx — done (100% lines / 100% branches / 100% functions)
@@ -167,3 +167,13 @@ Quirky behaviors observed in production code and asserted as-is (main code is co
 - `popup-app/main.tsx` entry sets `document.title` and mounts into `#root` at import time; agent tests import it under `vi.resetModules()` + a mocked `PopupApp` (inside `act`) and assert both the mount and the no-`#root` title-only path.
 - Uncovered defensive arms left as-is (overall thresholds still met): `PopupApp` `!data` early return, the `: prev` `setRule` arms, and the `currentDomain` guards; `PopupMenuView` `!nav` guard. These are unreachable through the public UI.
 - Agent tests follow the user-test harness pattern (`makePopupTarget`-style `createFallbackOmegaTarget` + `OmegaTargetProvider`, `testGetMessage`) defined locally in the spec; the read-only message helper comes from `src/test/options/utils` — no user file or production file was modified.
+
+## Notes — 20261213-omega-web-fix-test-findings (reconciled)
+
+The following production findings were fixed on `goal/20261213-omega-web-fix-test-findings` and their agent tests were reconciled:
+- `popup-app/logic.ts`: `generateConditionSuggestion` now escapes `[`/`]` on already-bracketed IPv6 hosts and matches IPv4 via `/^(\d{1,3}\.){3}\d{1,3}$/`; `openNetworkInspector` omits `?tabId=` when missing; `profilesByNames` excludes `_`-hidden names.
+- `lib/omegaTarget.ts`: `lastUrl` stores `JSON.stringify(url)` (retaining legacy raw read fallback).
+- `lib/profiles.ts`: `getProfileColor` gives virtual profiles' own color precedence over target; `isValidNewProfileName` disallows `_`-prefixed names.
+- `components/ui/ProfileIcon.tsx`: className joins cleanly without double spaces.
+- `options/modals/shared.tsx` & `RenameProfileModal.tsx`: `_`-prefixed names return `'reserved'`; dead hidden-name hint removed; unchanged rename submit disabled.
+- `options/OptionsContext.tsx`, `AboutPage.tsx`, `IoPage.tsx`: toast timeout calls `hideAlert(true)`; unreachable dead rethrow arms removed (raising overall agent-only coverage to 99.96% lines / 97.90% branches / 100% functions).

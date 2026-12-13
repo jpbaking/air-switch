@@ -60,7 +60,8 @@ describe('Profile modals', () => {
     expect(within(modal).getByText('options_profileNameReserved')).toBeInTheDocument();
 
     fireEvent.change(input, { target: { value: '_hidden' } });
-    expect(within(modal).getByText('options_profileNameHidden')).toBeInTheDocument();
+    expect(within(modal).getByText('options_profileNameReserved')).toBeInTheDocument();
+    expect(create).toBeDisabled();
 
     fireEvent.change(input, { target: { value: 'home' } });
     fireEvent.click(within(modal).getByRole('radio', { name: /options_profileTypeSwitchProfile/ }));

@@ -59,7 +59,7 @@ export const ProfileIcon: React.FC<ProfileIconProps> = ({
 
   return (
     <span
-      className={`as-profile-icon ${isVirtual ? 'is-virtual' : ''} ${className}`.trim()}
+      className={['as-profile-icon', isVirtual ? 'is-virtual' : '', className].filter(Boolean).join(' ')}
       style={resolvedColor ? { color: resolvedColor } : undefined}
       aria-hidden="true"
     >

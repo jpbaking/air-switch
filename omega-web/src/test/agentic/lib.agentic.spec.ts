@@ -154,12 +154,12 @@ describe('omegaTarget fallback adapter', () => {
     const target = createFallbackOmegaTarget();
     localStorage.clear();
     expect(target.lastUrl('https://example.com/path')).toBe('https://example.com/path');
-    // Stored raw (not JSON.stringify'd), so reading it back falls out of the
-    // JSON.parse branch and returns the raw string.
+    expect(localStorage.getItem('omega.local.web.last_url')).toBe('"https://example.com/path"');
     expect(target.lastUrl()).toBe('https://example.com/path');
 
-    localStorage.setItem('omega.local.web.last_url', '"https://json.example/"');
-    expect(target.lastUrl()).toBe('https://json.example/');
+    // Legacy raw (non-JSON) values still fall back cleanly on read.
+    localStorage.setItem('omega.local.web.last_url', 'https://legacy.example/');
+    expect(target.lastUrl()).toBe('https://legacy.example/');
 
     localStorage.removeItem('omega.local.web.last_url');
     expect(target.lastUrl()).toBeUndefined();
@@ -522,8 +522,15 @@ describe('getProfileColor', () => {
     expect(getProfileColor(options['+fixed'] as OmegaProfile, options)).toBe('#47b');
   });
 
-  it('walks the virtual chain to the first available color', () => {
+  it('walks the virtual chain to the first available color (virtual own color wins over target)', () => {
     expect(getProfileColor(options['+virt'] as OmegaProfile, options)).toBe('#47b');
+    const coloredVirt: OmegaProfile = {
+      name: 'coloredVirt',
+      profileType: 'VirtualProfile',
+      color: '#fa8',
+      defaultProfileName: 'fixed',
+    };
+    expect(getProfileColor(coloredVirt, options)).toBe('#fa8');
   });
 
   it('breaks out of virtual loops without infinite recursion', () => {
@@ -569,18 +576,18 @@ describe('isValidNewProfileName', () => {
     '+proxy': { name: 'proxy', profileType: 'FixedProfile', bypassList: [] },
   };
 
-  it('rejects empty, reserved, builtin and taken names', () => {
+  it('rejects empty, reserved, hidden, builtin and taken names', () => {
     expect(isValidNewProfileName('', options)).toBe(false);
     expect(isValidNewProfileName('   ', options)).toBe(false);
     expect(isValidNewProfileName('__sys', options)).toBe(false);
+    expect(isValidNewProfileName('_hidden', options)).toBe(false);
     expect(isValidNewProfileName('direct', options)).toBe(false);
     expect(isValidNewProfileName('system', options)).toBe(false);
     expect(isValidNewProfileName('proxy', options)).toBe(false);
   });
 
-  it('accepts fresh names, including hidden-style names and nullish options', () => {
+  it('accepts fresh names and nullish options', () => {
     expect(isValidNewProfileName('Work Proxy', options)).toBe(true);
-    expect(isValidNewProfileName('_hidden', options)).toBe(true);
     expect(isValidNewProfileName('anything', null)).toBe(true);
     expect(isValidNewProfileName('anything', undefined)).toBe(true);
   });

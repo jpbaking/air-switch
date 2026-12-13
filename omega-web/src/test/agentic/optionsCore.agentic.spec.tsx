@@ -1549,17 +1549,17 @@ describe('OptionsContext: toasts and alerts', () => {
     }
   });
 
-  it('keeps a toast when alertTimeout is shorter than the 1s hide gate', async () => {
+  it('auto-hides a toast even when alertTimeout is shorter than 1s', async () => {
     vi.useFakeTimers();
     try {
       renderHarness({ alertTimeout: 300 });
       await act(async () => {});
       act(() => capturedCtx!.showAlert({ type: 'info', message: 'x' }));
+      expect(capturedCtx!.toast).toEqual({ type: 'info', message: 'x' });
       act(() => {
-        vi.advanceTimersByTime(5000);
+        vi.advanceTimersByTime(300);
       });
-      // The timer fired but hideAlert's time gate swallowed it (quirk).
-      expect(capturedCtx!.toast).not.toBeNull();
+      expect(capturedCtx!.toast).toBeNull();
     } finally {
       vi.useRealTimers();
     }

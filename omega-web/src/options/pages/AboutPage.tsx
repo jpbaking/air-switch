@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AlertTriangle, Download, EyeOff, HelpCircle, Info, RotateCcw } from 'lucide-react';
 import { Button, Card } from '../../components/ui';
 import { tr } from '../../lib/i18n';
-import { MODAL_DISMISSED, useOptions } from '../OptionsContext';
+import { useOptions } from '../OptionsContext';
 import { downloadFile } from '../helpers';
 import { PageHeader, rowStyle, stackStyle } from './PageHeader';
 
@@ -58,9 +58,8 @@ export const AboutPage: React.FC = () => {
   const showResetOptionsModal = async () => {
     try {
       await openModal({ kind: 'resetOptionsConfirm' });
-    } catch (err) {
-      if (err === MODAL_DISMISSED) return;
-      throw err;
+    } catch {
+      return;
     }
     setOptionsResetting(true);
     try {

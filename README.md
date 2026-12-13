@@ -1,37 +1,91 @@
-# AirSwitch
+<p align="center">
+  <img src="omega-web/img/icons/omega-128.png" alt="AirSwitch icon" width="128">
+</p>
 
-A strictly offline, Manifest V3 proxy switcher for Chromium-based browsers (Chrome, Brave, Edge) and Firefox, forked from [ZeroOmega](https://github.com/zero-peak/ZeroOmega) / [SwitchyOmega](https://github.com/FelisCatus/SwitchyOmega).
+<h1 align="center">AirSwitch</h1>
 
-Manage and switch between multiple proxies quickly & easily — with **zero** outgoing network requests, **zero** cloud syncing, and **zero** telemetry.
+**Switch proxies in one click — nothing phones home.** Manage multiple proxy profiles from your
+browser toolbar or route each site automatically by rules. Built as a strictly offline, Manifest V3
+proxy switcher for Chromium browsers and Firefox: zero outgoing requests, zero cloud sync, zero
+telemetry.
+
+[![CI](https://github.com/jpbaking/air-switch/actions/workflows/ci.yml/badge.svg)](https://github.com/jpbaking/air-switch/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/jpbaking/air-switch)](https://github.com/jpbaking/air-switch/releases)
+![Manifest V3](https://img.shields.io/badge/Manifest-V3-06b6d4)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+
+## Features
+
+- 🔒 **Strictly offline / zero egress**: removed GitHub Gist sync, WebDAV sync, `chrome.storage.sync`, online rule lists, remote PAC URLs, online backup restore, background `alarms`, and telemetry
+- ⚡ **One-click & full keyboard popup**: switch profiles from the toolbar or press `Alt+Shift+O` (`?` shows shortcuts, `0` Direct, `S` System, `1–9` custom profiles, `A`/`T`/`R`/`O` for quick actions)
+- 🎯 **Rules per site (Auto Switch)**: match by Host wildcard, URL wildcard, IP / CIDR, or regex; toggle individual rules **ON/OFF** without deleting them, attach notes, clone rows, or bulk-edit via **Edit source code**
+- 🌐 **First-class IP / CIDR routing**: `10.0.0.0/8`, `192.168.1.1`, and `fc00::/7` are built into the default basic condition types, with bare IPs automatically treated as `/32` or `/128`
+- 🎨 **Modern React UI & themes**: rebuilt options and popup interface with **Auto** (follows OS light/dark mode), **Dark**, **Light**, dozens of bundled **Base16 presets**, and **Custom CSS**
+- 📋 **Profile productivity**: one-click **Clone**, **Rename**, **Delete**, color picker, **Export PAC**, and customizable `[Direct]` / `[System Proxy]` built-in colors
+- 🔌 **Every common proxy protocol**: HTTP, HTTPS, SOCKS4, and SOCKS5 with optional authentication, per-scheme servers, and a bypass list
+- 💾 **Graceful legacy `.bak` restore**: import local backups from SwitchyOmega or ZeroOmega — legacy sync and remote URL fields are stripped automatically
+- 🌍 **Clean multi-language support**: refined English (`en_US`) copy plus full Korean (`ko_KR`) and 25+ bundled locales
+
+## See it in action
+
+<p align="center">
+  <img src="docs/images/04-auto-switch.png" alt="AirSwitch Auto Switch rules editor showing host wildcards, IPv4 and IPv6 CIDR ranges, ON/OFF toggles, sort handles, per-row actions, and Edit source code." width="100%">
+</p>
+
+## How it works
+
+<p align="center">
+  <img src="docs/img/hero.svg" alt="Every browser request goes through AirSwitch, which routes it via Direct, a Proxy Profile, an Auto Switch rule table, or System Proxy." width="100%">
+</p>
+
+Pick a single proxy profile to route all browser traffic through one server, or use an **Auto Switch**
+profile to evaluate rules top to bottom — the first matching rule wins, and everything else falls
+back to the **Default** row:
+
+<p align="center">
+  <img src="docs/img/flow-switch.svg" alt="Auto Switch evaluates rules top to bottom: internal.example.com goes Direct, *.example.com and 10.0.0.0/8 go through proxy, and everything else uses Default." width="100%">
+</p>
 
 ## Install
 
-- **Chrome, Brave, Edge:** [Chrome Web Store](https://chromewebstore.google.com/detail/airswitch/dnckmdmcmfpmdeanggkddgahdokealim)
-- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/airswitch/)
+| Browser | Install from | Notes |
+| --- | --- | --- |
+| **Chrome, Brave, Edge** | [Chrome Web Store](https://chromewebstore.google.com/detail/airswitch/dnckmdmcmfpmdeanggkddgahdokealim) | Recommended for Chromium browsers |
+| **Firefox** | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/airswitch/) | Signed Manifest V3 XPI |
+| **Manual / Offline** | [GitHub Releases](https://github.com/jpbaking/air-switch/releases) | `chromium-release.zip` & `firefox-release.zip` with `.sha256` checksums |
 
-New to AirSwitch? Read the **[Quickstart guide](https://airswitch.lazyway.io/quickstart.html)**.
+## Quick start
 
-## Links
+1. Install AirSwitch from the store above and pin its icon to your browser toolbar.
+2. Open **Options → proxy**, fill in **Protocol**, **Server**, and **Port**, then click **Apply changes**.
+3. Click the toolbar icon (or press `Alt+Shift+O`) and select **proxy** (or **auto switch** for per-site rules).
+4. Back up your setup anytime under **Import/Export → Make backup** (saved locally as a `.bak` file).
 
-- [Home](https://airswitch.lazyway.io/)
-- [Quickstart guide](https://airswitch.lazyway.io/quickstart.html)
-- [FAQ](https://airswitch.lazyway.io/faq.html)
-- [Privacy Policy](https://airswitch.lazyway.io/privacy.html)
-- [Issues](https://github.com/jpbaking/air-switch/issues)
-- [Releases](https://github.com/jpbaking/air-switch/releases)
+Full walkthrough: **[Quickstart guide](https://airswitch.lazyway.io/quickstart.html)**.
 
-## What Makes AirSwitch Different
-- **100% Offline / Zero Egress**: Removed GitHub Gist sync, WebDAV sync, `chrome.storage.sync`, online rule lists, remote PAC URLs, online backup restore, background `alarms`, and issue-reporting links.
-- **Modern React UI & UX**: Rebuilt options and popup UI (React 19 + TypeScript + Vite) with **Auto / Dark / Light / Custom** themes (following OS color scheme by default), one-click **Clone Profile**, per-rule **ON/OFF** toggles, rule notes, bulk **Edit source code** mode, a spotlight guided tour, and full keyboard navigation in the popup.
-- **CIDR / IP Routing First-Class**: **IP / CIDR** (`10.0.0.0/8`, `192.168.1.1`, `fc00::/7`) is promoted to the default basic condition types in Auto Switch, with helpful input placeholders across all condition types.
-- **Clean Multi-Language Support**: Refined English (`en_US`) copy plus full South Korean (`ko_KR`) translation alongside existing locales.
-- **Graceful Legacy Restore**: Local `.bak` files from SwitchyOmega / ZeroOmega can be imported directly—legacy sync and online-URL fields are automatically stripped.
+## Documentation
 
-## Building the Project
+The full user guide and privacy documentation live at **[airswitch.lazyway.io](https://airswitch.lazyway.io/)**:
 
-Most people should install from the stores above. Build from source only if you want to develop AirSwitch.
+- [Quickstart guide](https://airswitch.lazyway.io/quickstart.html): install, configure a proxy, and set up rules in five minutes
+- [FAQ](https://airswitch.lazyway.io/faq.html): IP / CIDR rules, `https://` URL matching, themes, popup shortcuts, and backups
+- [Privacy policy](https://airswitch.lazyway.io/privacy.html): what AirSwitch stores, permissions, and zero-egress guarantees
+- [Issues](https://github.com/jpbaking/air-switch/issues) & [Releases](https://github.com/jpbaking/air-switch/releases)
 
-Node.js (v20+) and npm are required.
+## Good to know
+
+- **Bring your own proxy.** AirSwitch is an independent open-source proxy configuration tool — it does not provide proxy servers, VPN services, or advertisements.
+- **Need a local proxy for development or a homelab?** Check out **[RustyConduit](https://rustyconduit.lazyway.io/)** (from the same author): run `rusty-conduit-ssh my-bastion` and point an AirSwitch rule at `127.0.0.1:1080`, or import your AirSwitch `.bak` into `rusty-conduit-switch` to reuse the same rules outside the browser.
+
+  <p align="center">
+    <img src="docs/img/uc-rusty.svg" alt="An AirSwitch rule routes *.home.internal to a SOCKS5 profile at 127.0.0.1:1080 backed by rusty-conduit-ssh, while everything else goes direct." width="100%">
+  </p>
+
+- **Full URL matching on `https://`**: browsers strip paths from `https://` URLs before passing them to PAC scripts; use **Host wildcard**, **IP / CIDR**, or **Host regex** for HTTPS sites.
+
+## Building from source
+
+Most people should install from the stores above. Build from source only for development (requires Node.js 20+ and npm):
 
 ```sh
 cd omega-build
@@ -40,40 +94,19 @@ npm run dev      # Link local modules for development
 npm run build    # Build all modules -> omega-target-chromium-extension/build
 ```
 
-Load the generated `omega-target-chromium-extension/build` folder via **Load unpacked** in `chrome://extensions` or `brave://extensions` (with **Developer mode** enabled).
+Load `omega-target-chromium-extension/build` via **Load unpacked** in `chrome://extensions` or `brave://extensions` (with **Developer mode** enabled).
 
-## Project Structure
+### Project structure
 
 - `omega-pac` — Standalone PAC script generator and profile/condition model.
 - `omega-target` — Browser-independent options manager and profile application logic.
 - `omega-web` — React 19 + TypeScript + Vite options and popup UI (with Vitest unit test suite).
 - `omega-target-chromium-extension` — Manifest V3 WebExtension target (Chromium & Firefox).
 - `omega-locales` — Gettext `.po` translation catalogs compiled to `_locales/*/messages.json`.
-- `docs` — GitHub Pages site and quickstart guide; `docs/tools` regenerates its screenshots.
+- `docs` — GitHub Pages site and quickstart guide (`docs/tools` regenerates screenshots).
 
-## Credits & Attribution
+## Credits & License
 
-AirSwitch is a fork of [ZeroOmega](https://github.com/zero-peak/ZeroOmega) (by the ZeroOmega Authors), which is a Manifest V3 fork of [SwitchyOmega](https://github.com/FelisCatus/SwitchyOmega) (by FelisCatus and [The SwitchyOmega Authors](https://github.com/jpbaking/air-switch/blob/main/AUTHORS)).
+AirSwitch is a fork of [ZeroOmega](https://github.com/zero-peak/ZeroOmega) (by the ZeroOmega Authors), which is a Manifest V3 fork of [SwitchyOmega](https://github.com/FelisCatus/SwitchyOmega) (by FelisCatus and [The SwitchyOmega Authors](AUTHORS)).
 
-## License
-
-![GPLv3](https://www.gnu.org/graphics/gplv3-127x51.png)
-
-AirSwitch is licensed under the [GNU General Public License](https://www.gnu.org/licenses/gpl.html) Version 3 or later.
-
-AirSwitch is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-AirSwitch is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with AirSwitch.  If not, see <https://www.gnu.org/licenses/>.
-
-## Notice
-
-AirSwitch is an independent open-source proxy configuration tool. It does not provide proxy servers, VPN services, or network connections, and contains no advertisements.
+Licensed under the **[GNU General Public License v3.0](LICENSE)** (or later).

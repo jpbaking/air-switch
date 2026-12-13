@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test-and-coverage:
+    name: Typecheck, Tests & Coverage Gate (>=90%)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build omega-pac bundle
+        run: |
+          (cd omega-build && npm install)
+          (cd omega-pac && npm install && ../omega-build/node_modules/.bin/grunt)
+
+      - name: Install omega-web dependencies
+        working-directory: 'omega-web'
+        run: npm install
+
+      - name: Typecheck omega-web
+        working-directory: 'omega-web'
+        run: npm run typecheck
+
+      - name: Run user unit tests
+        working-directory: 'omega-web'
+        run: npm test
+
+      - name: Run agentic unit tests with coverage gate (>=90% lines/branches/functions)
+        working-directory: 'omega-web'
+        run: |
+          npx vitest run --config vitest.agentic.config.ts --coverage
+          node -e "
+            const s = require('./tmp/coverage/coverage-summary.json').total;
+            const summary = { lines: s.lines.pct, branches: s.branches.pct, functions: s.functions.pct };
+            console.log('Agentic coverage:', JSON.stringify(summary));
+            const failed = Object.entries(summary).filter(([, pct]) => pct < 90);
+            if (failed.length) {
+              console.error('Coverage gate failed (<90%):', failed.map(([k, v]) => k + '=' + v + '%').join(', '));
+              process.exit(1);
+            }
+          "
+
+      - name: Build omega-web
+        working-directory: 'omega-web'
+        run: npm run build

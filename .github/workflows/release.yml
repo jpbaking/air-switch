@@ -13,20 +13,40 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Install dependencies, build, release
+      - name: Install dependencies and build
         working-directory: 'omega-build'
         run: |
           npm run deps
           npm run dev
           npm run build
-          npm run release
+
+      - name: Typecheck, unit tests & coverage gate (>=90% lines/branches/functions)
+        working-directory: 'omega-web'
+        run: |
+          npm run typecheck
+          npm test
+          npx vitest run --config vitest.agentic.config.ts --coverage
+          node -e "
+            const s = require('./tmp/coverage/coverage-summary.json').total;
+            const summary = { lines: s.lines.pct, branches: s.branches.pct, functions: s.functions.pct };
+            console.log('Agentic coverage:', JSON.stringify(summary));
+            const failed = Object.entries(summary).filter(([, pct]) => pct < 90);
+            if (failed.length) {
+              console.error('Coverage gate failed (<90%):', failed.map(([k, v]) => k + '=' + v + '%').join(', '));
+              process.exit(1);
+            }
+          "
+
+      - name: Package release
+        working-directory: 'omega-build'
+        run: npm run release
 
       - name: Generate SHA-256 checksum
         run: |

@@ -17,6 +17,7 @@
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",
+    "@vitest/coverage-v8": "^3.2.7",
     "grunt": "^0.4.5",
     "grunt-bower-task": "^0.5.0",
     "grunt-contrib-copy": "^0.5.0",

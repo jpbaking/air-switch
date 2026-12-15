@@ -37,6 +37,52 @@ describe('Core UI primitives', () => {
     expect(onChange).toHaveBeenCalledWith('work');
   });
 
+  it('ProfileSelect portals listbox to document.body and flips upward near viewport bottom', () => {
+    const profiles: OmegaProfile[] = [
+      { name: 'direct', profileType: 'DirectProfile', color: '#aaa' },
+      { name: 'work', profileType: 'FixedProfile', color: '#47b', bypassList: [] },
+    ];
+    const onChange = vi.fn();
+    const { container } = render(
+      <div className="as-table-wrap">
+        <ProfileSelect profiles={profiles} value="direct" onChange={onChange} />
+      </div>
+    );
+
+    const trigger = screen.getByRole('button');
+    vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+      top: 700,
+      bottom: 734,
+      left: 100,
+      right: 260,
+      width: 160,
+      height: 34,
+      x: 100,
+      y: 700,
+      toJSON: () => ({}),
+    });
+
+    fireEvent.click(trigger);
+    const listbox = screen.getByRole('listbox');
+    expect(listbox.parentElement).toBe(document.body);
+    expect(container.querySelector('[role="listbox"]')).toBeNull();
+    expect(listbox.style.bottom).toBe(`${window.innerHeight - 700 + 4}px`);
+
+    // Mousedown inside the portaled menu should not close it before click fires.
+    fireEvent.mouseDown(screen.getByText('work'));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+
+    // Scroll inside the menu itself is ignored; window scroll/resize updates position.
+    fireEvent.scroll(listbox);
+    fireEvent.scroll(window);
+    fireEvent.resize(window);
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('work'));
+    expect(onChange).toHaveBeenCalledWith('work');
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
   it('ColorPicker selects preset swatch and accepts hex input', () => {
     const onChange = vi.fn();
     render(<ColorPicker value="#9ce" onChange={onChange} />);

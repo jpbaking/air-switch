@@ -671,10 +671,7 @@
 }
 
 .as-profile-select-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
+  position: fixed;
   min-width: 190px;
   max-height: 260px;
   overflow-y: auto;
@@ -685,7 +682,7 @@
   border: 1px solid var(--as-border-strong);
   border-radius: var(--as-radius-sm);
   box-shadow: var(--as-shadow-md);
-  z-index: 60;
+  z-index: 105;
 }
 
 .as-profile-select-option {

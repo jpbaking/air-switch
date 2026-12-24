@@ -6,7 +6,7 @@
 - Done when: the Full verification command exits 0, and the built extension contains the same files as v2.0.1 apart from hashed asset names and the library files phase-0004 updates.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0004
+- Last completed phase: phase-0005
 
 ## Execution
 - Execution mode: delegated
@@ -28,13 +28,13 @@
 - [done] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
 - [done] phase-0003 — Update the options and popup UI toolchain
 - [done] phase-0004 — Update the libraries that ship in the extension
-- [ongoing] phase-0005 — Update the workflows and docs for Node.js 26 LTS
+- [done] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0005 executing
-- Next role: executor
-- Next action: finish phase-0005
-- Last verified evidence: phase-0004 Verify block exits 0; golden.json unchanged
+- Current position: phase-0005 done
+- Next role: planner
+- Next action: review phase-0005 and continue
+- Last verified evidence: phase-0005 Verify block exits 0; all ci.yml steps pass in a clean Linux container
 - Blockers: none
 
 ## Review
@@ -63,3 +63,4 @@
 - planner verified phase-0004: diff read; golden.json unchanged; accepted the extra updates and the leading-zero handling, which gives the same result as v2.0.1 for 010.0.0.1; added a unit test for it and made a flaky agentic test wait for its data
 - to be named to the user: the newer public suffix list changes suggested base domains (for example a.pages.dev), and an IP condition with two prefixes (::1/64/8) is no longer accepted
 - delegated phase-0005
+- executor completed phase-0005

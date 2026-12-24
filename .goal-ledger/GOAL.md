@@ -31,9 +31,9 @@
 - [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0001 done; phase-0002 waits for the executor to be free
-- Next role: planner
-- Next action: delegate phase-0002
+- Current position: phase-0002 delegated
+- Next role: executor
+- Next action: execute phase-0002
 - Last verified evidence: behaviour tests pass on the reference build and the published v2.0.1
 - Blockers: none
 
@@ -50,3 +50,4 @@
 - planner decision: the third-party files Bower fetched from the tip of github.com/zero-peak/zero-dependencies are vendored from the published v2.0.1, so a build can no longer pick up an unreviewed change
 - planner decision: package-lock.json is committed from now on; until now every build resolved its own versions
 - planner completed phase-0001
+- delegated phase-0002

@@ -3,6 +3,7 @@ const ZeroLogFactory = ()=>{
 
   const logSequence = []
   let isRunning = false
+  let clearRequested = false
   let splitStr = '\n----A-i-r-S-w-i-t-c-h--------------\n'
 
   const originConsoleLog = console.log
@@ -16,7 +17,12 @@ const ZeroLogFactory = ()=>{
     const dayOfWeek = _moment.format('E') // Day of Week (ISO),  keep logs max 7 day
     const monthNum = _moment.format('DD')
     const logKey = 'zerolog-' + dayOfWeek
-    while (logSequence.length > 0) {
+    while (clearRequested || logSequence.length > 0) {
+      if (clearRequested) {
+        clearRequested = false
+        await idbKeyval.clear(logStore)
+        continue
+      }
       const str = logSequence.join('\n');
       logSequence.length = 0;
       let logInfo = await idbKeyval.get(logKey, logStore)
@@ -61,6 +67,8 @@ const ZeroLogFactory = ()=>{
       try {
         if (typeof obj == 'string') {
           str = obj
+        } else if (obj instanceof Error) {
+          str = obj.stack || String(obj)
         } else {
           str = JSON.stringify(obj, replacerFn, 4)
         }
@@ -106,8 +114,10 @@ const ZeroLogFactory = ()=>{
     lastErrorLogFn.apply(null, arguments)
   }
 
-  const ZeroLogClear = async function(){
-    await idbKeyval.clear(logStore)
+  // Clears in the write loop, so a write in progress can't bring old lines back.
+  globalThis.clearSavedLog = function(){
+    clearRequested = true
+    _logFn()
   }
 
   console.log = ZeroLogInfo

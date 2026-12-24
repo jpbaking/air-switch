@@ -2,13 +2,13 @@
 
 `capture-screenshots.mjs` loads the unpacked extension in Chromium with Playwright, fills in example settings in the React options (`options.html`) and popup (`popup.html`) UI, and saves the screenshots used by the GitHub Pages site into `docs/images`.
 
+Run these from the repository root (Node.js 26 LTS). Playwright comes from the root `package.json`:
+
 ```sh
-cd omega-web && npm run build          # build the React UI
-cd ../omega-build && npm run build     # build the extension
-cd ../docs/tools
-npm install
+npm ci
+npm run build                          # build the extension
 npx playwright install chromium
-npm run capture
+node docs/tools/capture-screenshots.mjs omega-target-chromium-extension/build docs/images
 ```
 
 Before capturing, the script switches **Options → Theme** to **Custom** mode and applies a dark base16 palette matched to `docs/style.css`, so the screenshots blend with the site.

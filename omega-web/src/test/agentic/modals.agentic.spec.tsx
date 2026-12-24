@@ -230,7 +230,7 @@ describe('ResetOptionsConfirmModal', () => {
     const { onClose, onDismiss } = renderModal();
     expect(screen.getByText('options_modalHeader_resetOptions')).toBeInTheDocument();
     const body = screen.getByText('options_resetOptionsConfirm');
-    expect(body).toHaveStyle({ color: 'var(--as-danger)' });
+    expect(body.style.color).toBe('var(--as-danger)');
     fireEvent.click(screen.getByRole('button', { name: 'options_reset' }));
     expect(onClose).toHaveBeenCalledWith('ok');
     expect(onDismiss).not.toHaveBeenCalled();

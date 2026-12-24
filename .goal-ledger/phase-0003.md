@@ -1,6 +1,6 @@
 # phase-0003 — Update the options and popup UI toolchain
 
-- Status: todo
+- Status: ongoing
 - Owner: executor
 - Depends on: phase-0002
 - Goal: omega-web builds and tests with current stable packages.
@@ -17,7 +17,7 @@ Browsers: the Chromium manifest says minimum_chrome_version 88 and the Firefox m
 - Out: test expectations, omega-pac/, omega-target/, omega-target-chromium-extension/, omega-web/vendor/
 
 ## Sub-tasks
-1. [todo] Update vite, @vitejs/plugin-react, vitest, @vitest/coverage-v8, jsdom, typescript, @testing-library/*, @types/*, react, react-dom, lucide-react, jsondiffpatch, and file-saver — done when: `npm outdated --workspace omega-web` lists only packages Evidence explains
+1. [ongoing] Update vite, @vitejs/plugin-react, vitest, @vitest/coverage-v8, jsdom, typescript, @testing-library/*, @types/*, react, react-dom, lucide-react, jsondiffpatch, and file-saver — done when: `npm outdated --workspace omega-web` lists only packages Evidence explains
 2. [todo] Set Vite's build.target explicitly from the two manifests' minimum browser versions — done when: vite.config.ts names them and the build passes
 3. [todo] Run the agentic coverage gate as .github/workflows/ci.yml does — done when: lines, branches, and functions are each at least 90 percent
 

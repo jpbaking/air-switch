@@ -4,7 +4,7 @@
 - Goal ID: 20261224-modern-build
 - Outcome: AirSwitch builds reproducibly with esbuild and Vite from one committed lock file on Node.js 26 LTS, without Grunt, Browserify, or Bower; the extension behaves the same, and its own source code stays as it is apart from small call changes that a library update needs.
 - Done when: the Full verification command exits 0, and the built extension contains the same files as v2.0.1 apart from hashed asset names and the library files phase-0004 updates.
-- Goal status: executing
+- Goal status: completed
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
 - Last completed phase: phase-0005
 
@@ -31,17 +31,17 @@
 - [done] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0005 done
+- Current position: completed
 - Next role: planner
-- Next action: review phase-0005 and continue
-- Last verified evidence: phase-0005 Verify block exits 0; all ci.yml steps pass in a clean Linux container
+- Next action: none
+- Last verified evidence: Full verification exit 0 on 2026-12-24
 - Blockers: none
 
 ## Review
-- Reviewed by: none
-- Verification result: none
-- Diff reviewed: none
-- Findings: none
+- Reviewed by: planner (Claude Opus 5.6), 2026-12-24
+- Verification result: Full verification exit 0: omega-pac 143 (1 pending), omega-web 118 and 604, bundle 7, browser 6. Same file list, manifest, and locales as v2.0.1. A profile made with v2.0.1 keeps its settings and routes the same after the upgrade. web-ext lint: 0 errors
+- Diff reviewed: the whole range, phase by phase; vendored files compared byte for byte with the published v2.0.1; lock file not read line by line
+- Findings: url held at 0.10.3 (see phase-0004). Not run in a real Firefox
 
 ## Log
 - created ledger with 5 phases (first ledger in this repo)
@@ -64,3 +64,5 @@
 - to be named to the user: the newer public suffix list changes suggested base domains (for example a.pages.dev), and an IP condition with two prefixes (::1/64/8) is no longer accepted
 - delegated phase-0005
 - executor completed phase-0005
+- planner verified phase-0005 and Gate D passed after holding url at 0.10.3
+- accepted under the approval the user gave on 2026-12-24 (merge by the planner once CI and review pass); the squash merge happens only if pull request CI is green

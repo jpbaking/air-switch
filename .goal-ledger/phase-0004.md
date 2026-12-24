@@ -59,3 +59,4 @@ npm ci && npm run lint && npm run build && npm test && npm run test:bundle && np
 - 4: npm audit after → 4 moderate, exit 0 at --audit-level=high. bootstrap 3.4.1 ships (its CSS and dropdown.js); no fixed 3.x exists. mocha, glob, minimatch are test-only and do not ship
 - Verify block, run exactly as written → exit 0; the built extension has the same file list as before this phase
 - one earlier run with all suites in parallel failed one agentic test, pages.agentic.spec.tsx:1221; it then passed 6 of 6 full runs and 12 of 12 runs of that file. The test reads the profile name without waiting for it; omega-web is not in this phase
+- planner at Gate D: url went back to 0.10.3 and querystring to 0.2.0. url 0.11.4 adds 19 packages, among them get-intrinsic and function-bind, which create functions from strings; Mozilla's web-ext lint counted 23 such places against 17 now. No advisory affects 0.10.3 here

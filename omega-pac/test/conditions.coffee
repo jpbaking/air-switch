@@ -265,6 +265,17 @@ describe 'Conditions', ->
       Conditions.match(cond, request).should.be.true
       compiled = Conditions.compile(cond).print_to_string()
       compiled.should.contain('isInNet(host,"192.168.1.1","255.255.0.0")')
+    it 'should accept leading zeros in a saved IPv4 address', ->
+      cond =
+        conditionType: "IpCondition"
+        ip: '010.0.0.1'
+        prefixLength: 8
+      inside = Conditions.requestFromUrl('http://10.9.9.9/')
+      outside = Conditions.requestFromUrl('http://8.9.9.9/')
+      Conditions.match(cond, inside).should.be.true
+      Conditions.match(cond, outside).should.be.false
+      compiled = Conditions.compile(cond).print_to_string()
+      compiled.should.contain('isInNet(host,"10.0.0.1","255.0.0.0")')
     it 'should support IPv6 subnet', ->
       cond =
         conditionType: "IpCondition"

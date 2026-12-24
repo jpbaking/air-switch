@@ -31,9 +31,9 @@
 - [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0004 done
-- Next role: planner
-- Next action: review phase-0004 and continue
+- Current position: phase-0005 delegated
+- Next role: executor
+- Next action: execute phase-0005
 - Last verified evidence: phase-0004 Verify block exits 0; golden.json unchanged
 - Blockers: none
 
@@ -60,3 +60,6 @@
 - planner found, not fixed: tokens.css uses color-mix(), which needs Chrome 111, but the manifest allows Chrome 88 (same in v2.0.1); left for the user
 - delegated phase-0004
 - executor completed phase-0004
+- planner verified phase-0004: diff read; golden.json unchanged; accepted the extra updates and the leading-zero handling, which gives the same result as v2.0.1 for 010.0.0.1; added a unit test for it and made a flaky agentic test wait for its data
+- to be named to the user: the newer public suffix list changes suggested base domains (for example a.pages.dev), and an IP condition with two prefixes (::1/64/8) is no longer accepted
+- delegated phase-0005

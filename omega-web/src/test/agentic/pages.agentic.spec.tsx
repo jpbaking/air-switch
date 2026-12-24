@@ -1218,7 +1218,7 @@ describe('IoPage', () => {
     const target = makeTarget();
     await target.state('currentProfileName', 'work');
     renderOptions(target, '/io');
-    expect(await screen.findByTestId('io-active-profile')).toHaveTextContent('work');
+    await waitFor(() => expect(screen.getByTestId('io-active-profile')).toHaveTextContent('work'));
     const exportButton = screen.getByRole('button', { name: /options_exportPacFile/ });
     expect(exportButton).not.toBeDisabled();
     // without OmegaPac the export resolves without downloading

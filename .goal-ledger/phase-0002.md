@@ -1,6 +1,6 @@
 # phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
 
-- Status: todo
+- Status: ongoing
 - Owner: executor
 - Depends on: phase-0001
 - Goal: `npm ci && npm run build` at the repo root produces the same extension, and Grunt, Browserify, and Bower are gone.
@@ -27,7 +27,7 @@ Facts that are easy to miss:
 - Out: omega-*/src/, omega-*/index.coffee, omega-*/test/ (except the one it.skip), omega-target-chromium-extension/overlay/, tests/bundle/golden.json, .github/, README.md, docs/
 
 ## Sub-tasks
-1. [todo] Vendor lib/zero-dependencies from the published chromium zip into omega-web/vendor/zero-dependencies/ byte for byte, with a short README.md there naming the source and the date — done when: `diff -r` against the unpacked zip shows only that README.md
+1. [ongoing] Vendor lib/zero-dependencies from the published chromium zip into omega-web/vendor/zero-dependencies/ byte for byte, with a short README.md there naming the source and the date — done when: `diff -r` against the unpacked zip shows only that README.md
 2. [todo] Write scripts/build.mjs with `build` and `release` commands covering: the three global bundles, omega_webext_proxy_script.min.js, the one-to-one CoffeeScript files, the locale conversion (use gettext-parser instead of po2json), the Vite build, copying overlay, img, popup, themes, vendored and npm library files, COPYING and AUTHORS, and the two release zips with the same manifest handling as today (drop the "downloads" permission) — done when: `npm run build && npm run release` exits 0
 3. [todo] Take bootstrap, jquery, and script.js (npm package scriptjs) from npm at exactly the versions in the published zip, copied to the same paths — done when: those files are byte-identical to the zip, or Evidence explains the difference
 4. [todo] Move the CoffeeScript unit tests and lint to root scripts: `npm test` runs mocha for omega-pac (with TZ=Europe/London) and omega-web's vitest suites, `npm run lint` runs coffeelint with the rules from grunt/coffeelint.coffee — done when: the number of passing tests is not lower than on the baseline

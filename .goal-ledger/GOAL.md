@@ -25,15 +25,15 @@
 
 ## Phases
 - [done] phase-0001 — Lock today's behaviour with bundle and browser tests
-- [todo] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
+- [ongoing] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
 - [todo] phase-0003 — Update the options and popup UI toolchain
 - [todo] phase-0004 — Update the libraries that ship in the extension
 - [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0002 delegated
+- Current position: phase-0002 executing
 - Next role: executor
-- Next action: execute phase-0002
+- Next action: finish phase-0002
 - Last verified evidence: behaviour tests pass on the reference build and the published v2.0.1
 - Blockers: none
 

@@ -1,6 +1,6 @@
 # phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
-- Status: todo
+- Status: ongoing
 - Owner: executor
 - Depends on: phase-0004
 - Goal: CI and releases use the new build on Node.js 26 with current actions, and the docs describe it.
@@ -16,7 +16,7 @@ four files as today, under the same names. The README's build section is the onl
 - Out: every omega-* folder, scripts/, tests/, other docs
 
 ## Sub-tasks
-1. [todo] Rewrite ci.yml: actions/checkout@v7, actions/setup-node@v7 with Node.js 26 and the npm cache, `npm ci`, lint, typecheck, build, unit tests, the 90 percent agentic coverage gate, bundle tests, `npx playwright install --with-deps chromium`, browser tests — done when: actionlint passes
+1. [ongoing] Rewrite ci.yml: actions/checkout@v7, actions/setup-node@v7 with Node.js 26 and the npm cache, `npm ci`, lint, typecheck, build, unit tests, the 90 percent agentic coverage gate, bundle tests, `npx playwright install --with-deps chromium`, browser tests — done when: actionlint passes
 2. [todo] Rewrite release.yml the same way, ending with `npm run release` and softprops/action-gh-release@v3 with the same file list and options as today — done when: actionlint passes and the uploaded file names are unchanged
 3. [todo] Update the README's build section to the new commands and Node.js 26, and point docs/tools at the root playwright dependency — done when: following the README from a fresh clone works
 

@@ -28,12 +28,12 @@
 - [done] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
 - [done] phase-0003 — Update the options and popup UI toolchain
 - [done] phase-0004 — Update the libraries that ship in the extension
-- [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
+- [ongoing] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0005 delegated
+- Current position: phase-0005 executing
 - Next role: executor
-- Next action: execute phase-0005
+- Next action: finish phase-0005
 - Last verified evidence: phase-0004 Verify block exits 0; golden.json unchanged
 - Blockers: none
 

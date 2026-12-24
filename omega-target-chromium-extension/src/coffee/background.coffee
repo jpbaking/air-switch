@@ -26,37 +26,9 @@ chrome.contextMenus?.onClicked.addListener((info, tab) ->
   )
 )
 
-upgradeMigrateFn = (details) ->
-  if details.reason is 'install'
-    options.ready.then( ->
-      console.log('fresh install:', details)
-    )
-  if details.reason is 'update'
-    manifest = chrome.runtime.getManifest()
-    currentVersion = manifest.version
-    previousVersion = details.previousVersion
-    if compareVersions.compare currentVersion, previousVersion, '>'
-      if compareVersions.compare '3.3.0', currentVersion, '>'
-        options.ready.then( ->
-          chrome.storage.local.clear()
-          idbKeyval.clear()
-        )
-      else
-        switch currentVersion
-          when '3.3.10'
-            options.ready.then( ->
-              # TODO check
-              true
-            )
-          when '3.3.11'
-            options.ready.then( ->
-              # TODO clear all disabled syncOptions
-              true
-            )
+# Updates must never clear storage: it holds the user's profiles and rules.
 chrome.runtime.onInstalled.addListener( (details) ->
-  setTimeout(->
-    upgradeMigrateFn(details)
-  , 2)
+  console.log('installed:', details) if details.reason in ['install', 'update']
 )
 
 dispName = (name) -> chrome.i18n.getMessage('profile_' + name) || name
@@ -418,11 +390,16 @@ zeroBackground = (zeroStorage, opts) ->
         promise.then refreshActivePageIfEnabled
       return if request.noReply
 
-      promise.then (result) ->
+      promise.then((result) ->
         respond(result: result)
-
-      promise.catch (error) ->
-        Log.error(request.method + ' ==>', error)
+      ).catch (error) ->
+        # A file that is not a backup is the user's mistake, not a failure here.
+        {InvalidOptionsError, NoOptionsError} = OmegaTargetCurrent.Options
+        if error instanceof InvalidOptionsError or
+            error instanceof NoOptionsError
+          Log.log(request.method + ' ==> not valid options')
+        else
+          Log.error(request.method + ' ==>', error)
         respond(error: encodeError(error))
 
     # Wait for my response!

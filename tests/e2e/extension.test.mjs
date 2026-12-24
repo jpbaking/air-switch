@@ -8,6 +8,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { SECRET, readState } from './in-page.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const extensionDir = path.resolve(
@@ -58,6 +59,7 @@ before(async () => {
     args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`],
   });
   worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
+  worker.on('console', (m) => m.type() === 'error' && problems.push(`worker: ${m.text()}`));
   base = `chrome-extension://${new URL(worker.url()).host}`;
   options = await context.newPage();
   watch(options, 'options');
@@ -126,4 +128,36 @@ test('options can be exported and restored', async () => {
   assert.deepEqual(await send('getAll'), saved);
 });
 
-test('no page reported an error', () => assert.deepEqual(problems, []));
+const restoreFile = async (name, content) => {
+  await options.goto(`${base}/options.html#/io`);
+  await options.getByTestId('restore-local-file')
+    .setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(content) });
+};
+const readLog = async () => {
+  await new Promise((r) => setTimeout(r, 500)); // The log is written in the background.
+  return (await options.evaluate(`(async () => {${readState}})()`)).log;
+};
+
+test('restoring a backup keeps its contents out of the log', async () => {
+  const backup = await send('getAll');
+  backup['+proxy'].auth = { fallbackProxy: { username: 'me', password: SECRET } };
+  await restoreFile('backup.bak', JSON.stringify(backup));
+  await options.getByText('Options imported.').first().waitFor();
+  assert.equal((await send('getAll'))['+proxy'].auth.fallbackProxy.password, SECRET);
+  const log = await readLog();
+  assert.match(log, /Options#reset/);
+  assert.ok(!log.includes(SECRET), 'the password is in the log');
+});
+
+test('a file that is not a backup is refused without changing anything', async () => {
+  const before = await send('getAll');
+  for (const content of [`<!DOCTYPE NETSCAPE-Bookmark-file-1>${SECRET}`, `{"name":"${SECRET}"}`, '']) {
+    await restoreFile('bookmarks.html', content);
+    await options.getByText('Invalid backup file!').first().waitFor();
+    assert.deepEqual(await send('getAll'), before);
+    await options.reload(); // Dismisses the message.
+  }
+  assert.ok(!(await readLog()).includes(SECRET), 'the file is in the log');
+});
+
+test('no page and no background script reported an error', () => assert.deepEqual(problems, []));

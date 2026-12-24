@@ -79,6 +79,11 @@ class Options
     class NoOptionsError extends Error
       constructor: -> super
 
+  @InvalidOptionsError: class InvalidOptionsError extends Error
+    constructor: ->
+      @name = 'InvalidOptionsError'
+      @message = 'Invalid options!'
+
   constructor: (@_storage, @_state, @log, @sync, @proxyImpl) ->
     @_options = {}
     @_tempProfileRules = {}
@@ -264,7 +269,7 @@ class Options
           options = null
       options = try JSON.parse(options)
     if not options
-      return throw new Error('Invalid options!')
+      throw new InvalidOptionsError()
 
     return options
 
@@ -274,7 +279,9 @@ class Options
   # @returns {Promise<OmegaOptions>} The options just applied
   ###
   reset: (options) ->
-    @log.method('Options#reset', this, arguments)
+    # The options may be the text of a restored file, with passwords in it. The
+    # log can only hide those in objects, so never log the arguments.
+    @log.method('Options#reset', this, [])
     options ?= @getDefaultOptions()
     _options = @parseOptions(options)
     @upgrade(_options).then ([opt]) =>

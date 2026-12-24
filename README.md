@@ -110,7 +110,7 @@ npm run typecheck --workspace omega-web       # TypeScript
 npm test                                      # Unit tests (needs a build)
 npm run test:bundle                           # Proxy decisions of the built bundles
 npx playwright install chromium               # Once, for the browser tests
-npm run test:e2e                              # The built extension in Chromium
+npm run test:e2e                              # The built extension in Chromium and Firefox
 ```
 
 `npm run release` packs the build into `dist/chromium-release.zip` and `dist/firefox-release.zip` (needs the `zip` command).
@@ -123,7 +123,7 @@ npm run test:e2e                              # The built extension in Chromium
 - `omega-target-chromium-extension` — Manifest V3 WebExtension target (Chromium & Firefox).
 - `omega-locales` — Gettext `.po` translation catalogs compiled to `_locales/*/messages.json`.
 - `scripts` — Build and release script, and the lint and unit test setup.
-- `tests` — Tests of the built extension: bundles (`tests/bundle`) and Chromium (`tests/e2e`).
+- `tests` — Tests of the built extension: bundles (`tests/bundle`), Chromium and Firefox (`tests/e2e`).
 - `docs` — GitHub Pages site and quickstart guide (`docs/tools` regenerates screenshots).
 
 ## Credits & License

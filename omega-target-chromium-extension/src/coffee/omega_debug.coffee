@@ -18,7 +18,7 @@ window.OmegaDebug =
       zip = new JSZip()
       zipFolder = zip.folder('AirSwitch')
       entries.forEach((entry) ->
-        if entry[0] != 'lastError'
+        if entry[1]?.date
           zipFolder.file(entry[1].date + '.log', entry[1].val)
       )
       return zip.generateAsync({

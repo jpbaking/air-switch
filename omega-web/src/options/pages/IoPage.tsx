@@ -246,6 +246,7 @@ export const IoPage: React.FC = () => {
               id="restore-local-file"
               data-testid="restore-local-file"
               type="file"
+              accept=".bak"
               hidden
               onChange={(e) => void onFileChange(e)}
             />

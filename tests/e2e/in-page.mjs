@@ -23,7 +23,10 @@ export const setUp = `${send}${store}
   all['+work'] = { ...all['+proxy'], name: 'work' };
   await send('reset', all);
   await send('applyProfile', 'work');
-  await logStore('readwrite', (s) => s.put({ date: '2026-01-01', val: '${SECRET}' }, 'zerolog-old'));`;
+  await logStore('readwrite', (s) => {
+    s.delete('format');
+    return s.put({ date: '2026-01-01', val: '${SECRET}' }, 'zerolog-old');
+  });`;
 
 export const readState = `${send}${store}
   const all = await send('getAll');

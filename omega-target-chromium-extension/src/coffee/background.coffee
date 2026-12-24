@@ -27,18 +27,8 @@ chrome.contextMenus?.onClicked.addListener((info, tab) ->
 )
 
 # Updates must never clear storage: it holds the user's profiles and rules.
-upgradeMigrateFn = (details) ->
-  if details.reason is 'install'
-    console.log('fresh install:', details)
-  if details.reason is 'update'
-    # Before 2.0.3, the log kept the full text of restored backups.
-    if compareVersions.compare(details.previousVersion, '2.0.3', '<')
-      globalThis.clearSavedLog()
-
 chrome.runtime.onInstalled.addListener( (details) ->
-  setTimeout(->
-    upgradeMigrateFn(details)
-  , 2)
+  console.log('installed:', details) if details.reason in ['install', 'update']
 )
 
 dispName = (name) -> chrome.i18n.getMessage('profile_' + name) || name

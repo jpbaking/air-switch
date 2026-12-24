@@ -3,7 +3,10 @@ const ZeroLogFactory = ()=>{
 
   const logSequence = []
   let isRunning = false
-  let clearRequested = false
+  // Logs from before 2.0.3 may hold the text of restored backups, passwords included.
+  // They have no format number, and are cleared before the first write.
+  const LOG_FORMAT = 2
+  let formatChecked = false
   let splitStr = '\n----A-i-r-S-w-i-t-c-h--------------\n'
 
   const originConsoleLog = console.log
@@ -17,12 +20,14 @@ const ZeroLogFactory = ()=>{
     const dayOfWeek = _moment.format('E') // Day of Week (ISO),  keep logs max 7 day
     const monthNum = _moment.format('DD')
     const logKey = 'zerolog-' + dayOfWeek
-    while (clearRequested || logSequence.length > 0) {
-      if (clearRequested) {
-        clearRequested = false
+    if (!formatChecked) {
+      if (await idbKeyval.get('format', logStore) !== LOG_FORMAT) {
         await idbKeyval.clear(logStore)
-        continue
+        await idbKeyval.set('format', LOG_FORMAT, logStore)
       }
+      formatChecked = true
+    }
+    while (logSequence.length > 0) {
       const str = logSequence.join('\n');
       logSequence.length = 0;
       let logInfo = await idbKeyval.get(logKey, logStore)
@@ -112,12 +117,6 @@ const ZeroLogFactory = ()=>{
     originConsoleError.apply(null, arguments)
     ZeroLog.apply(null, ['[ERROR]', ...arguments])
     lastErrorLogFn.apply(null, arguments)
-  }
-
-  // Clears in the write loop, so a write in progress can't bring old lines back.
-  globalThis.clearSavedLog = function(){
-    clearRequested = true
-    _logFn()
   }
 
   console.log = ZeroLogInfo

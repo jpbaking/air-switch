@@ -177,3 +177,7 @@ The following production findings were fixed on `goal/20261213-omega-web-fix-tes
 - `components/ui/ProfileIcon.tsx`: className joins cleanly without double spaces.
 - `options/modals/shared.tsx` & `RenameProfileModal.tsx`: `_`-prefixed names return `'reserved'`; dead hidden-name hint removed; unchanged rename submit disabled.
 - `options/OptionsContext.tsx`, `AboutPage.tsx`, `IoPage.tsx`: toast timeout calls `hideAlert(true)`; unreachable dead rethrow arms removed (raising overall agent-only coverage to 99.96% lines / 97.90% branches / 100% functions).
+
+## Behavior updates 2026-12-25
+- omega-web/src/options/profiles/FixedProfileEditor.tsx — `urlSchemes` and `proxyProperties`: `ftp` → `proxyForFtp` replaced by `ws` → `proxyForWs` — confirmed
+- omega-web/src/options/profiles/FixedProfileEditor.tsx — a saved `proxyForFtp` no longer has a row and is kept as it is; the `ws://, wss://` row can be cleared instead — confirmed

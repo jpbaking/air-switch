@@ -185,19 +185,19 @@ describe('FixedProfileEditor', () => {
 
   it('removes a per-scheme proxy when set back to the default', async () => {
     const options = baseOptions();
-    (options['+work'] as Record<string, unknown>).proxyForFtp = {
+    (options['+work'] as Record<string, unknown>).proxyForWs = {
       scheme: 'socks4',
-      host: 'ftp.proxy',
+      host: 'ws.proxy',
       port: 1080,
     };
     const target = makeTarget(options);
     renderOptions(target, '/profile/work');
 
-    const select = await screen.findByLabelText('options_proxy_protocol ftp://');
+    const select = await screen.findByLabelText('options_proxy_protocol ws://, wss://');
     fireEvent.change(select, { target: { value: '' } });
     const patch = await applyAndGetPatch(target);
-    expect(patch['+work'].proxyForFtp).toEqual([
-      { scheme: 'socks4', host: 'ftp.proxy', port: 1080 },
+    expect(patch['+work'].proxyForWs).toEqual([
+      { scheme: 'socks4', host: 'ws.proxy', port: 1080 },
       0,
       0,
     ]);

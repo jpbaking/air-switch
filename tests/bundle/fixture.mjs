@@ -52,6 +52,9 @@ export const options = {
     proxyForHttp: { scheme: 'socks4', host: 's4.proxy.test', port: 1081 },
     bypassList: [conditions.bypassLocal, conditions.bypassPort, conditions.bypassCidr],
   }),
+  '+sockets': fixed('sockets', 3129, {
+    proxyForWs: { scheme: 'socks5', host: 'ws.proxy.test', port: 1082 },
+  }),
   '+pac': {
     name: 'pac', profileType: 'PacProfile', color: '#ccc', revision: '1', pacUrl: '',
     pacScript: 'function FindProxyForURL(u,h){return h==="viapac.test"?"PROXY inner:1":"DIRECT"}',
@@ -97,4 +100,5 @@ export const urls = [
   'http://ur.test/z', 'http://172.20.0.1/', 'http://blocked.test/', 'http://allowed.blocked.test/',
   'https://exact.test/start/x', 'https://exact.test/other', 'http://rx7.test/', 'http://keywordish.test/some',
   'http://viapac.test/', 'ftp://files.test/', 'wss://socket.example.com/chat',
+  'ws://socket.example.com/chat',
 ];

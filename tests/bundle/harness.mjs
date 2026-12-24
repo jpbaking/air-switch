@@ -62,7 +62,7 @@ function runWebextScript(extensionDir) {
   const file = path.join(extensionDir, 'js/omega_webext_proxy_script.min.js');
   vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename: file });
   const results = {};
-  for (const name of ['mixed', 'beta']) {
+  for (const name of ['mixed', 'beta', 'sockets']) {
     deliver({ event: 'proxyScriptStateChanged', options: clone(options), state: { currentProfileName: name } });
     results[name] = Object.fromEntries(urls.map((url) => {
       const { hostname } = new URL(url.replace(/^(wss?|ftp):/, 'http:'));

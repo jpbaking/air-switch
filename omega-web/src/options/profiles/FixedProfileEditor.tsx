@@ -6,23 +6,23 @@ import type { FixedProfile, OmegaCondition, ProxyAuth, ProxyServer } from '../..
 import { FixedAuthModal } from './FixedAuthModal';
 import type { ProfileEditorProps } from './shared';
 
-type UrlScheme = '' | 'http' | 'https' | 'ftp';
-type ProxyProp = 'fallbackProxy' | 'proxyForHttp' | 'proxyForHttps' | 'proxyForFtp';
+type UrlScheme = '' | 'http' | 'https' | 'ws';
+type ProxyProp = 'fallbackProxy' | 'proxyForHttp' | 'proxyForHttps' | 'proxyForWs';
 
-export const urlSchemes: UrlScheme[] = ['', 'http', 'https', 'ftp'];
+export const urlSchemes: UrlScheme[] = ['', 'http', 'https', 'ws'];
 
 export const proxyProperties: Record<UrlScheme, ProxyProp> = {
   '': 'fallbackProxy',
   http: 'proxyForHttp',
   https: 'proxyForHttps',
-  ftp: 'proxyForFtp',
+  ws: 'proxyForWs',
 };
 
 const schemeDisp: Record<UrlScheme, string | null> = {
   '': null,
   http: 'http://',
   https: 'https://',
-  ftp: 'ftp://',
+  ws: 'ws://, wss://',
 };
 
 const defaultPort: Record<ProxyServer['scheme'], number> = {

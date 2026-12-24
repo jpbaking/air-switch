@@ -110,7 +110,8 @@
     "http://keywordish.test/some",
     "http://viapac.test/",
     "ftp://files.test/",
-    "wss://socket.example.com/chat"
+    "wss://socket.example.com/chat",
+    "ws://socket.example.com/chat"
    ]
   },
   "+c_false": {
@@ -144,7 +145,8 @@
     "http://h1.example.com/",
     "http://a.b.example.com/",
     "http://example.com/",
-    "wss://socket.example.com/chat"
+    "wss://socket.example.com/chat",
+    "ws://socket.example.com/chat"
    ]
   },
   "+c_hostWildcardStrict": {
@@ -249,7 +251,8 @@
    "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
    "http://viapac.test/": "PROXY alpha.proxy.test:3128",
    "ftp://files.test/": "PROXY alpha.proxy.test:3128",
-   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128",
+   "ws://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
   },
   "beta": {
    "http://re.test/a1": "SOCKS s4.proxy.test:1081",
@@ -292,7 +295,52 @@
    "http://keywordish.test/some": "SOCKS s4.proxy.test:1081",
    "http://viapac.test/": "SOCKS s4.proxy.test:1081",
    "ftp://files.test/": "SOCKS5 beta.proxy.test:1080",
-   "wss://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080"
+   "wss://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080",
+   "ws://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080"
+  },
+  "sockets": {
+   "http://re.test/a1": "PROXY sockets.proxy.test:3129",
+   "https://re.test/b22": "PROXY sockets.proxy.test:3129",
+   "http://re.test/c1": "PROXY sockets.proxy.test:3129",
+   "https://x.wild.test/path/1": "PROXY sockets.proxy.test:3129",
+   "https://wild.test/path/1": "PROXY sockets.proxy.test:3129",
+   "http://alt.test/anything": "PROXY sockets.proxy.test:3129",
+   "http://h1.example.com/": "PROXY sockets.proxy.test:3129",
+   "http://h2.example.org/": "PROXY sockets.proxy.test:3129",
+   "http://a.b.example.com/": "PROXY sockets.proxy.test:3129",
+   "http://example.com/": "PROXY sockets.proxy.test:3129",
+   "http://example.org/": "PROXY sockets.proxy.test:3129",
+   "http://sub.example.org/": "PROXY sockets.proxy.test:3129",
+   "http://plain.test/": "PROXY sockets.proxy.test:3129",
+   "http://localhost/": "PROXY sockets.proxy.test:3129",
+   "http://intranet/": "PROXY sockets.proxy.test:3129",
+   "http://bypass.test:8080/": "PROXY sockets.proxy.test:3129",
+   "http://bypass.test/": "PROXY sockets.proxy.test:3129",
+   "http://10.1.2.3/": "PROXY sockets.proxy.test:3129",
+   "http://11.1.2.3/": "PROXY sockets.proxy.test:3129",
+   "http://needle.test/": "PROXY sockets.proxy.test:3129",
+   "http://host.test/needle": "PROXY sockets.proxy.test:3129",
+   "https://host.test/needle": "PROXY sockets.proxy.test:3129",
+   "http://192.168.1.77/": "PROXY sockets.proxy.test:3129",
+   "http://192.168.2.77/": "PROXY sockets.proxy.test:3129",
+   "http://[2001:db8::1]/": "PROXY sockets.proxy.test:3129",
+   "http://[2001:db9::1]/": "PROXY sockets.proxy.test:3129",
+   "http://one.test/": "PROXY sockets.proxy.test:3129",
+   "http://a.b.c.d.e.test/": "PROXY sockets.proxy.test:3129",
+   "http://x.listed.test/": "PROXY sockets.proxy.test:3129",
+   "http://x.kw.test/": "PROXY sockets.proxy.test:3129",
+   "http://ur.test/z": "PROXY sockets.proxy.test:3129",
+   "http://172.20.0.1/": "PROXY sockets.proxy.test:3129",
+   "http://blocked.test/": "PROXY sockets.proxy.test:3129",
+   "http://allowed.blocked.test/": "PROXY sockets.proxy.test:3129",
+   "https://exact.test/start/x": "PROXY sockets.proxy.test:3129",
+   "https://exact.test/other": "PROXY sockets.proxy.test:3129",
+   "http://rx7.test/": "PROXY sockets.proxy.test:3129",
+   "http://keywordish.test/some": "PROXY sockets.proxy.test:3129",
+   "http://viapac.test/": "PROXY sockets.proxy.test:3129",
+   "ftp://files.test/": "PROXY sockets.proxy.test:3129",
+   "wss://socket.example.com/chat": "SOCKS5 ws.proxy.test:1082",
+   "ws://socket.example.com/chat": "SOCKS5 ws.proxy.test:1082"
   },
   "pac": {
    "http://re.test/a1": "DIRECT",
@@ -335,7 +383,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "PROXY inner:1",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "virtual": {
    "http://re.test/a1": "SOCKS s4.proxy.test:1081",
@@ -378,7 +427,8 @@
    "http://keywordish.test/some": "SOCKS s4.proxy.test:1081",
    "http://viapac.test/": "SOCKS s4.proxy.test:1081",
    "ftp://files.test/": "SOCKS5 beta.proxy.test:1080",
-   "wss://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080"
+   "wss://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080",
+   "ws://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080"
   },
   "switchy": {
    "http://re.test/a1": "DIRECT",
@@ -421,7 +471,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "autoproxy": {
    "http://re.test/a1": "DIRECT",
@@ -464,7 +515,8 @@
    "http://keywordish.test/some": "SOCKS s4.proxy.test:1081",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "mixed": {
    "http://re.test/a1": "PROXY alpha.proxy.test:3128",
@@ -507,7 +559,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_true": {
    "http://re.test/a1": "PROXY alpha.proxy.test:3128",
@@ -550,7 +603,8 @@
    "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
    "http://viapac.test/": "PROXY alpha.proxy.test:3128",
    "ftp://files.test/": "PROXY alpha.proxy.test:3128",
-   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128",
+   "ws://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
   },
   "c_false": {
    "http://re.test/a1": "DIRECT",
@@ -593,7 +647,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_urlRegex": {
    "http://re.test/a1": "PROXY alpha.proxy.test:3128",
@@ -636,7 +691,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_urlWildcard": {
    "http://re.test/a1": "DIRECT",
@@ -679,7 +735,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_hostRegex": {
    "http://re.test/a1": "DIRECT",
@@ -722,7 +779,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_hostWildcard": {
    "http://re.test/a1": "DIRECT",
@@ -765,7 +823,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128",
+   "ws://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
   },
   "c_hostWildcardStrict": {
    "http://re.test/a1": "DIRECT",
@@ -808,7 +867,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_bypassLocal": {
    "http://re.test/a1": "DIRECT",
@@ -851,7 +911,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_bypassPort": {
    "http://re.test/a1": "DIRECT",
@@ -894,7 +955,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_bypassCidr": {
    "http://re.test/a1": "DIRECT",
@@ -937,7 +999,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_keyword": {
    "http://re.test/a1": "DIRECT",
@@ -980,7 +1043,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_ip4": {
    "http://re.test/a1": "DIRECT",
@@ -1023,7 +1087,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_ip6": {
    "http://re.test/a1": "DIRECT",
@@ -1066,7 +1131,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_levels": {
    "http://re.test/a1": "DIRECT",
@@ -1109,7 +1175,8 @@
    "http://keywordish.test/some": "DIRECT",
    "http://viapac.test/": "DIRECT",
    "ftp://files.test/": "DIRECT",
-   "wss://socket.example.com/chat": "DIRECT"
+   "wss://socket.example.com/chat": "DIRECT",
+   "ws://socket.example.com/chat": "DIRECT"
   },
   "c_weekday": {
    "http://re.test/a1": "PROXY alpha.proxy.test:3128",
@@ -1152,7 +1219,8 @@
    "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
    "http://viapac.test/": "PROXY alpha.proxy.test:3128",
    "ftp://files.test/": "PROXY alpha.proxy.test:3128",
-   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128",
+   "ws://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
   },
   "c_time": {
    "http://re.test/a1": "PROXY alpha.proxy.test:3128",
@@ -1195,7 +1263,8 @@
    "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
    "http://viapac.test/": "PROXY alpha.proxy.test:3128",
    "ftp://files.test/": "PROXY alpha.proxy.test:3128",
-   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128",
+   "ws://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
   }
  },
  "webext": {
@@ -1320,7 +1389,8 @@
     "http://keywordish.test/some": "DIRECT",
     "http://viapac.test/": "DIRECT",
     "ftp://files.test/": "DIRECT",
-    "wss://socket.example.com/chat": "DIRECT"
+    "wss://socket.example.com/chat": "DIRECT",
+    "ws://socket.example.com/chat": "DIRECT"
    },
    "beta": {
     "http://re.test/a1": [
@@ -1597,6 +1667,312 @@
       "type": "socks",
       "host": "beta.proxy.test",
       "port": 1080,
+      "proxyDNS": true
+     }
+    ],
+    "ws://socket.example.com/chat": [
+     {
+      "type": "socks",
+      "host": "beta.proxy.test",
+      "port": 1080,
+      "proxyDNS": true
+     }
+    ]
+   },
+   "sockets": {
+    "http://re.test/a1": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "https://re.test/b22": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://re.test/c1": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "https://x.wild.test/path/1": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "https://wild.test/path/1": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://alt.test/anything": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://h1.example.com/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://h2.example.org/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://a.b.example.com/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://example.com/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://example.org/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://sub.example.org/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://plain.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://localhost/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://intranet/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://bypass.test:8080/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://bypass.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://10.1.2.3/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://11.1.2.3/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://needle.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://host.test/needle": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "https://host.test/needle": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://192.168.1.77/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://192.168.2.77/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://[2001:db8::1]/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://[2001:db9::1]/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://one.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://a.b.c.d.e.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://x.listed.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://x.kw.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://ur.test/z": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://172.20.0.1/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://blocked.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://allowed.blocked.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "https://exact.test/start/x": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "https://exact.test/other": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://rx7.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://keywordish.test/some": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "http://viapac.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "ftp://files.test/": [
+     {
+      "type": "http",
+      "host": "sockets.proxy.test",
+      "port": 3129
+     }
+    ],
+    "wss://socket.example.com/chat": [
+     {
+      "type": "socks",
+      "host": "ws.proxy.test",
+      "port": 1082,
+      "proxyDNS": true
+     }
+    ],
+    "ws://socket.example.com/chat": [
+     {
+      "type": "socks",
+      "host": "ws.proxy.test",
+      "port": 1082,
       "proxyDNS": true
      }
     ]

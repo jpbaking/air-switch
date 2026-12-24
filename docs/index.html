@@ -105,6 +105,10 @@ layout: default
           <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt="A Proxy Profile with protocol HTTP, server proxy.example.com and port 8080 highlighted, profile header actions (Export PAC, Clone, Rename, Delete), a bypass list for local addresses, and the Apply changes button highlighted."></div>
           <figcaption><strong>A proxy in three fields.</strong> Protocol, server, and port, plus optional sign-in, per-scheme servers, one-click profile cloning, and a bypass list. Nothing is saved until you click <strong>Apply changes</strong>.</figcaption>
         </figure>
+        <figure class="shot" role="tabpanel" id="spanel-ws" aria-labelledby="stab-ws">
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/08-websocket-proxy.png" width="1280" height="800" loading="lazy" alt="A Proxy Profile with its advanced rows open: http:// and https:// use the default HTTP proxy, and the highlighted ws://, wss:// row has its own SOCKS5 proxy."></div>
+          <figcaption><strong>A proxy per kind of traffic.</strong> Under <strong>Show Advanced</strong>, give <code>http://</code>, <code>https://</code> or WebSocket (<code>ws://</code>, <code>wss://</code>) addresses their own proxy. The rest follow the default row.</figcaption>
+        </figure>
         <figure class="shot" role="tabpanel" id="spanel-new" aria-labelledby="stab-new">
           <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/02-new-profile.png" width="1280" height="800" loading="lazy" alt="The New Profile dialog offering Proxy, Switch, PAC and Virtual profiles."></div>
           <figcaption><strong>Four kinds of profile.</strong> A Proxy Profile for one server, a Switch Profile for rules, a PAC Profile for a script you already have, and a Virtual Profile that stands in for another.</figcaption>
@@ -116,6 +120,7 @@ layout: default
         <div class="thumbs" role="tablist" aria-label="Screenshots">
           <button type="button" role="tab" class="thumb" id="stab-rules" aria-controls="spanel-rules" aria-selected="true"><img src="images/04-auto-switch.png" width="1280" height="800" loading="lazy" alt=""><span>Auto switch rules</span></button>
           <button type="button" role="tab" class="thumb" id="stab-proxy" aria-controls="spanel-proxy" aria-selected="false"><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt=""><span>Proxy profile</span></button>
+          <button type="button" role="tab" class="thumb" id="stab-ws" aria-controls="spanel-ws" aria-selected="false"><img src="images/08-websocket-proxy.png" width="1280" height="800" loading="lazy" alt=""><span>WebSocket proxy</span></button>
           <button type="button" role="tab" class="thumb" id="stab-new" aria-controls="spanel-new" aria-selected="false"><img src="images/02-new-profile.png" width="1280" height="800" loading="lazy" alt=""><span>Profile types</span></button>
           <button type="button" role="tab" class="thumb" id="stab-backup" aria-controls="spanel-backup" aria-selected="false"><img src="images/06-import-export.png" width="1280" height="800" loading="lazy" alt=""><span>Backup and restore</span></button>
         </div>
@@ -175,7 +180,7 @@ layout: default
           <li class="feature">
             <span class="tile">SOCKS5</span>
             <h3>Every common proxy type</h3>
-            <p>HTTP, HTTPS, SOCKS4 and SOCKS5, with optional username and password, per-scheme servers, a bypass list, and PAC export for other browsers.</p>
+            <p>HTTP, HTTPS, SOCKS4 and SOCKS5, with optional username and password, separate servers for http, https and WebSocket, a bypass list, and PAC export for other browsers.</p>
           </li>
           <li class="feature">
             <span class="tile">IMPORT</span>

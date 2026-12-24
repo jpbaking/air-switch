@@ -29,17 +29,34 @@ class SettingsProxyImpl extends ProxyImpl
           mandatory: true
     else if profile.profileType == 'FixedProfile'
       config = @_fixedProfileConfig(profile)
+      if @_needsPacForWebSocket(profile, config.rules)
+        config = @_pacConfig(profile, meta, options)
     else
-      config['mode'] = 'pac_script'
-      config['pacScript'] =
-        mandatory: true
-        data: @getProfilePacScript(profile, meta, options)
+      config = @_pacConfig(profile, meta, options)
     return @setProxyAuth(profile, options).then(->
       return chromeApiPromisify(chrome.proxy.settings, 'set')({value: config})
     ).then(=>
       chrome.proxy.settings.get {}, @_proxyChangeListener
       return
     )
+  _pacConfig: (profile, meta, options) ->
+    mode: 'pac_script'
+    pacScript:
+      mandatory: true
+      data: @getProfilePacScript(profile, meta, options)
+  # Fixed rules have no field for WebSocket (ws:// and wss://). Chromium picks
+  # the first of the proxies below, so any other choice needs a PAC script.
+  _needsPacForWebSocket: (profile, rules = {}) ->
+    wanted = profile.proxyForWs
+    # Chromium never sends localhost to a proxy when it uses a PAC script. Keep
+    # the fixed rules for a profile which asks for that, unless it has its own
+    # WebSocket proxy.
+    unless profile.bypassList?.some((c) -> c.pattern == '<-loopback>')
+      wanted ?= profile.fallbackProxy
+    return false unless wanted
+    actual = rules.fallbackProxy ? rules.singleProxy ? rules.proxyForHttps ?
+      rules.proxyForHttp
+    OmegaPac.Profiles.pacResult(actual) != OmegaPac.Profiles.pacResult(wanted)
   _fixedProfileConfig: (profile) ->
     config = {}
     config['mode'] = 'fixed_servers'
@@ -170,10 +187,11 @@ class SettingsProxyImpl extends ProxyImpl
           for condition in p.bypassList
             return unless bypassSet[condition.pattern]
           rules = @_fixedProfileConfig(p).rules
+          return unless rules?
+          return if @_needsPacForWebSocket(p, rules)
           if rules['singleProxy']
             rules['fallbackProxy'] = rules['singleProxy']
             delete rules['singleProxy']
-          return unless rules?
           for prop in props when rules[prop] or proxies[prop]
             if OmegaPac.Profiles.pacResult(rules[prop]) != proxies[prop]
               return

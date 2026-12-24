@@ -8,6 +8,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   test-and-coverage:
     name: Typecheck, Tests & Coverage Gate (>=90%)
@@ -15,45 +18,47 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
+          cache: npm
 
-      - name: Build omega-pac bundle
-        run: |
-          (cd omega-build && npm install)
-          (cd omega-pac && npm install && ../omega-build/node_modules/.bin/grunt)
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Install omega-web dependencies
-        working-directory: 'omega-web'
-        run: npm install
+      - name: Lint
+        run: npm run lint
 
       - name: Typecheck omega-web
-        working-directory: 'omega-web'
-        run: npm run typecheck
+        run: npm run typecheck --workspace omega-web
 
-      - name: Run user unit tests
-        working-directory: 'omega-web'
+      - name: Build the extension
+        run: npm run build
+
+      - name: Run unit tests
         run: npm test
 
       - name: Run agentic unit tests with coverage gate (>=90% lines/branches/functions)
-        working-directory: 'omega-web'
-        run: |
-          npx vitest run --config vitest.agentic.config.ts --coverage
-          node -e "
-            const s = require('./tmp/coverage/coverage-summary.json').total;
-            const summary = { lines: s.lines.pct, branches: s.branches.pct, functions: s.functions.pct };
-            console.log('Agentic coverage:', JSON.stringify(summary));
-            const failed = Object.entries(summary).filter(([, pct]) => pct < 90);
-            if (failed.length) {
-              console.error('Coverage gate failed (<90%):', failed.map(([k, v]) => k + '=' + v + '%').join(', '));
-              process.exit(1);
-            }
-          "
+        run: >
+          npm run test:agentic --workspace omega-web -- --coverage
+          --coverage.thresholds.lines=90
+          --coverage.thresholds.branches=90
+          --coverage.thresholds.functions=90
 
-      - name: Build omega-web
-        working-directory: 'omega-web'
-        run: npm run build
+      - name: Run bundle tests
+        run: npm run test:bundle
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: npm run test:e2e
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: Package release
+        run: npm run release

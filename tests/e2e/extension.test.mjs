@@ -1,0 +1,129 @@
+// Loads the built extension in Chromium and sends real requests through a local proxy.
+//   npx playwright install chromium && node --test tests/e2e/   (EXTENSION_DIR overrides the build)
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const extensionDir = path.resolve(
+  process.env.EXTENSION_DIR ?? path.join(here, '../../omega-target-chromium-extension/build'));
+
+let context, worker, base, options, proxy, proxyPort, profileDir;
+const proxied = [];
+const problems = [];
+
+// An HTTP proxy that answers every request itself, so no test host has to exist.
+const startProxy = () => new Promise((resolve) => {
+  proxy = http.createServer((req, res) => {
+    proxied.push(req.url);
+    res.writeHead(200, { 'content-type': 'text/html' });
+    res.end(`<title>proxied</title><p id="url">${req.url}</p>`);
+  }).listen(0, '127.0.0.1', () => resolve(proxy.address().port));
+});
+
+const send = (method, ...args) => options.evaluate(
+  ([method, args]) => new Promise((resolve, reject) => {
+    chrome.runtime.sendMessage({ method, args }, (reply) =>
+      reply?.error ? reject(new Error(JSON.stringify(reply.error))) : resolve(reply?.result));
+  }), [method, args]);
+const proxySettings = () => worker.evaluate(
+  () => new Promise((resolve) => chrome.proxy.settings.get({}, (d) => resolve(d.value))));
+const watch = (page, name) => {
+  page.on('pageerror', (e) => problems.push(`${name}: ${e.message}`));
+  page.on('console', (m) => m.type() === 'error' && problems.push(`${name}: ${m.text()}`));
+};
+const visit = async (url) => {
+  const page = await context.newPage();
+  try {
+    await page.goto(url, { timeout: 8000 });
+    return await page.title();
+  } catch (e) {
+    return e.message.match(/net::\w+/)?.[0] ?? e.message;
+  } finally {
+    await page.close();
+  }
+};
+
+before(async () => {
+  proxyPort = await startProxy();
+  profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'airswitch-e2e-'));
+  // Branded Chrome ignores --load-extension, so this needs Playwright's Chromium.
+  context = await chromium.launchPersistentContext(profileDir, {
+    channel: 'chromium',
+    args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`],
+  });
+  worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
+  base = `chrome-extension://${new URL(worker.url()).host}`;
+  options = await context.newPage();
+  watch(options, 'options');
+  await options.goto(`${base}/options.html`);
+  await options.waitForSelector('text=Welcome to AirSwitch');
+  await options.getByRole('button', { name: /skip guide/i }).click();
+});
+
+after(async () => {
+  await context?.close();
+  proxy?.close();
+  if (profileDir) fs.rmSync(profileDir, { recursive: true, force: true });
+});
+
+test('the options page saves a proxy server', async () => {
+  await options.goto(`${base}/options.html#/profile/proxy`);
+  const row = options.locator('tr[data-testid="proxy-row-default"]');
+  await row.locator('select').first().selectOption({ label: 'HTTP' });
+  await row.locator('input[type="text"]').first().fill('127.0.0.1');
+  await row.locator('input[type="number"]').first().fill(String(proxyPort));
+  await options.getByRole('button', { name: /apply changes/i }).click();
+  await assert.doesNotReject(options.waitForFunction(async (port) => {
+    const all = await new Promise((r) => chrome.runtime.sendMessage({ method: 'getAll', args: [] }, r));
+    return all.result['+proxy'].fallbackProxy.port === port;
+  }, proxyPort, { timeout: 5000 }));
+});
+
+test('a fixed profile sends traffic through the proxy', async () => {
+  await send('applyProfile', 'proxy');
+  assert.equal((await proxySettings()).mode, 'fixed_servers');
+  assert.equal(await visit('http://anything.test/fixed'), 'proxied');
+  assert.ok(proxied.includes('http://anything.test/fixed'));
+});
+
+test('a switch profile routes by rule', async () => {
+  await send('applyProfile', 'auto switch');
+  const settings = await proxySettings();
+  assert.equal(settings.mode, 'pac_script');
+  assert.match(settings.pacScript.data, /FindProxyForURL/);
+  assert.equal(await visit('http://www.example.com/by-rule'), 'proxied');
+  assert.match(await visit('http://unlisted.test/direct'), /ERR_NAME_NOT_RESOLVED/);
+  assert.ok(!proxied.some((url) => url.includes('unlisted.test')));
+});
+
+test('the popup lists the profiles and switches between them', async () => {
+  const popup = await context.newPage();
+  watch(popup, 'popup');
+  await popup.goto(`${base}/popup.html`);
+  for (const name of [/proxy/i, /auto switch/i, /direct/i]) {
+    await popup.getByText(name).first().waitFor({ timeout: 5000 });
+  }
+  await popup.getByText(/^\W*\[?direct\]?\W*$/i).first().click();
+  await assert.doesNotReject(async () => {
+    for (let i = 0; i < 25; i += 1) {
+      if ((await proxySettings()).mode === 'direct') return;
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    throw new Error(`still ${(await proxySettings()).mode}`);
+  });
+  if (!popup.isClosed()) await popup.close();
+});
+
+test('options can be exported and restored', async () => {
+  const saved = await send('getAll');
+  await send('reset', saved);
+  assert.deepEqual(await send('getAll'), saved);
+});
+
+test('no page reported an error', () => assert.deepEqual(problems, []));

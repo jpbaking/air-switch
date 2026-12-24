@@ -953,7 +953,7 @@ describe('PopupMenuView — menu rendering', () => {
       defaultChoices: { nodefault: [direct, work] },
     });
     renderView(<PopupMenuView {...makeMenuProps({ data })} />, target);
-    const splitButton = screen.getByRole('button', { name: /nodefault \[\]/ });
+    const splitButton = screen.getByRole('button', { name: /nodefault\[\]/ });
     // The meta chip falls back to the empty display name.
     expect(splitButton.textContent).toContain('[]');
   });

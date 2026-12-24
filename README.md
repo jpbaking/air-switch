@@ -93,16 +93,27 @@ The full user guide and privacy documentation live at **[airswitch.lazyway.io](h
 
 ## Building from source
 
-Most people should install from the stores above. Build from source only for development (requires Node.js 20+ and npm):
+Most people should install from the stores above. Build from source only for development (requires Node.js 26 LTS and npm). Run everything from the repository root:
 
 ```sh
-cd omega-build
-npm run deps     # Install dependencies in every module
-npm run dev      # Link local modules for development
-npm run build    # Build all modules -> omega-target-chromium-extension/build
+npm ci           # Install the exact dependency versions from package-lock.json
+npm run build    # Build the extension -> omega-target-chromium-extension/build
 ```
 
 Load `omega-target-chromium-extension/build` via **Load unpacked** in `chrome://extensions` or `brave://extensions` (with **Developer mode** enabled).
+
+Before you open a pull request, run the checks that CI runs:
+
+```sh
+npm run lint                                  # CoffeeScript lint
+npm run typecheck --workspace omega-web       # TypeScript
+npm test                                      # Unit tests (needs a build)
+npm run test:bundle                           # Proxy decisions of the built bundles
+npx playwright install chromium               # Once, for the browser tests
+npm run test:e2e                              # The built extension in Chromium
+```
+
+`npm run release` packs the build into `dist/chromium-release.zip` and `dist/firefox-release.zip` (needs the `zip` command).
 
 ### Project structure
 
@@ -111,6 +122,8 @@ Load `omega-target-chromium-extension/build` via **Load unpacked** in `chrome://
 - `omega-web` — React 19 + TypeScript + Vite options and popup UI (with Vitest unit test suite).
 - `omega-target-chromium-extension` — Manifest V3 WebExtension target (Chromium & Firefox).
 - `omega-locales` — Gettext `.po` translation catalogs compiled to `_locales/*/messages.json`.
+- `scripts` — Build and release script, and the lint and unit test setup.
+- `tests` — Tests of the built extension: bundles (`tests/bundle`) and Chromium (`tests/e2e`).
 - `docs` — GitHub Pages site and quickstart guide (`docs/tools` regenerates screenshots).
 
 ## Credits & License

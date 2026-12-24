@@ -13,39 +13,49 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
+          cache: npm
 
-      - name: Install dependencies and build
-        working-directory: 'omega-build'
-        run: |
-          npm run deps
-          npm run dev
-          npm run build
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Typecheck, unit tests & coverage gate (>=90% lines/branches/functions)
-        working-directory: 'omega-web'
-        run: |
-          npm run typecheck
-          npm test
-          npx vitest run --config vitest.agentic.config.ts --coverage
-          node -e "
-            const s = require('./tmp/coverage/coverage-summary.json').total;
-            const summary = { lines: s.lines.pct, branches: s.branches.pct, functions: s.functions.pct };
-            console.log('Agentic coverage:', JSON.stringify(summary));
-            const failed = Object.entries(summary).filter(([, pct]) => pct < 90);
-            if (failed.length) {
-              console.error('Coverage gate failed (<90%):', failed.map(([k, v]) => k + '=' + v + '%').join(', '));
-              process.exit(1);
-            }
-          "
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck omega-web
+        run: npm run typecheck --workspace omega-web
+
+      - name: Build the extension
+        run: npm run build
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run agentic unit tests with coverage gate (>=90% lines/branches/functions)
+        run: >
+          npm run test:agentic --workspace omega-web -- --coverage
+          --coverage.thresholds.lines=90
+          --coverage.thresholds.branches=90
+          --coverage.thresholds.functions=90
+
+      - name: Run bundle tests
+        run: npm run test:bundle
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: npm run test:e2e
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
 
       - name: Package release
-        working-directory: 'omega-build'
         run: npm run release
 
       - name: Generate SHA-256 checksum
@@ -54,7 +64,7 @@ jobs:
           sha256sum dist/firefox-release.zip > dist/firefox-release.zip.sha256
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             dist/chromium-release.zip

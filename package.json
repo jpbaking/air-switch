@@ -1,0 +1,47 @@
+{
+  "name": "air-switch",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0",
+  "workspaces": [
+    "omega-web"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs build",
+    "release": "node scripts/build.mjs release",
+    "lint": "coffeelint -f scripts/coffeelint.json omega-pac/src omega-pac/test omega-target/src omega-target-chromium-extension/index.coffee omega-target-chromium-extension/src",
+    "test": "npm run test:pac && npm run test:web",
+    "test:pac": "TZ=Europe/London mocha --require coffeescript/register --require ./scripts/test-setup.mjs \"omega-pac/test/**/*.coffee\"",
+    "test:web": "npm test --workspace omega-web && npm run test:agentic --workspace omega-web",
+    "test:bundle": "node --test tests/bundle/",
+    "test:e2e": "node --test tests/e2e/"
+  },
+  "dependencies": {
+    "bluebird": "3.7.2",
+    "bootstrap": "3.4.1",
+    "buffer": "6.0.3",
+    "heap": "0.2.7",
+    "ip-address": "10.7.8",
+    "jquery": "3.8.0",
+    "jsondiffpatch": "0.7.7",
+    "querystring": "0.2.0",
+    "scriptjs": "2.5.9",
+    "tldjs": "2.3.2",
+    "url": "0.10.3"
+  },
+  "devDependencies": {
+    "chai": "1.9.2",
+    "coffeelint": "1.16.2",
+    "coffeescript": "1.12.7",
+    "esbuild": "0.28.2",
+    "gettext-parser": "10.0.4",
+    "lolex": "1.6.0",
+    "mocha": "12.0.3",
+    "playwright": "1.66.1"
+  },
+  "overrides": {
+    "optimist": {
+      "minimist": "1.2.8"
+    }
+  }
+}

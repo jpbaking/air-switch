@@ -12,10 +12,11 @@ if (!extDir || !outDir) {
 }
 fs.mkdirSync(outDir, { recursive: true });
 
-// Branded Google Chrome ignores --load-extension, so use Playwright's Chromium
-// (or CHROMIUM_PATH if set).
+// Branded Google Chrome ignores --load-extension, and Playwright's default headless
+// browser has no extensions, so use its full Chromium (or CHROMIUM_PATH if set).
 const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'airswitch-profile-'));
 const ctx = await chromium.launchPersistentContext(userDataDir, {
+  channel: process.env.CHROMIUM_PATH ? undefined : 'chromium',
   executablePath: process.env.CHROMIUM_PATH || undefined,
   headless: true,
   viewport: { width: 1280, height: 800 },

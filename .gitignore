@@ -1,6 +1,5 @@
 node_modules
-bower_components
-package-lock.json
+/omega-*/package-lock.json
 *-release.zip
 *.swp
 .DS_Store

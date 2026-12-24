@@ -167,7 +167,7 @@ class Options
           else
             @applyProfile(st['currentProfileName'] || @fallbackProfileName)
     ).catch((err) =>
-      if not err instanceof ProfileNotExistError
+      if err not instanceof ProfileNotExistError
         @log.error(err)
       @applyProfile(@fallbackProfileName)
     ).catch((err) =>

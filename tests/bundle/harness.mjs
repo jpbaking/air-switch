@@ -15,7 +15,7 @@ function fixedDate() {
   };
 }
 
-function load(extensionDir, files) {
+export function load(extensionDir, files) {
   const sandbox = { console, setTimeout, clearTimeout, setInterval, clearInterval, URL, atob, btoa };
   sandbox.self = sandbox.window = sandbox.global = sandbox;
   sandbox.globalThis = sandbox;

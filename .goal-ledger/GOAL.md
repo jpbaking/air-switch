@@ -6,7 +6,7 @@
 - Done when: the Full verification command exits 0, and the built extension contains the same files as v2.0.1 apart from hashed asset names and the library files phase-0004 updates.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0003
+- Last completed phase: phase-0004
 
 ## Execution
 - Execution mode: delegated
@@ -27,14 +27,14 @@
 - [done] phase-0001 — Lock today's behaviour with bundle and browser tests
 - [done] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
 - [done] phase-0003 — Update the options and popup UI toolchain
-- [ongoing] phase-0004 — Update the libraries that ship in the extension
+- [done] phase-0004 — Update the libraries that ship in the extension
 - [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0004 executing
-- Next role: executor
-- Next action: finish phase-0004
-- Last verified evidence: phase-0003 checks all pass, run by the planner
+- Current position: phase-0004 done
+- Next role: planner
+- Next action: review phase-0004 and continue
+- Last verified evidence: phase-0004 Verify block exits 0; golden.json unchanged
 - Blockers: none
 
 ## Review
@@ -59,3 +59,4 @@
 - planner closed phase-0003 after changing two test expectations tied to jsdom, not to the app
 - planner found, not fixed: tokens.css uses color-mix(), which needs Chrome 111, but the manifest allows Chrome 88 (same in v2.0.1); left for the user
 - delegated phase-0004
+- executor completed phase-0004

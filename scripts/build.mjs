@@ -40,28 +40,20 @@ const coffee = {
   },
 };
 
-// jsondiffpatch looks for its optional text diff library at run time. The extension has never shipped
-// it, and esbuild would add its code without making it loadable.
-const noTextDiff = {
-  name: 'no-text-diff',
-  setup(build) {
-    build.onLoad({ filter: /[\\/]diff_match_patch_uncompressed\.js$/ }, () => ({
-      contents: 'throw new Error("diff_match_patch is not part of the extension");',
-    }));
-  },
-};
-
-const bundle = (options) => esbuild.build({
+const common = {
   bundle: true,
   format: 'iife',
   platform: 'browser',
+  // The minimum versions in overlay/manifest.json and overlay/manifest-firefox.json.
+  target: ['chrome88', 'firefox140'],
   absWorkingDir: root,
   resolveExtensions: ['.coffee', '.js', '.json'],
   define: { global: 'globalThis' },
-  plugins: [coffee, noTextDiff],
+  alias: { util: from('scripts/util-shim.cjs') },
+  plugins: [coffee],
   logLevel: 'warning',
-  ...options,
-});
+};
+const bundle = (options) => esbuild.build({ ...common, ...options });
 
 // The service worker imports these for their side effects, so the global is assigned explicitly.
 // Node.js (the omega-web tests) gets the same object from require().
@@ -81,7 +73,7 @@ async function buildBundles() {
     bundle({
       entryPoints: [from(extension, 'src/js/omega_webext_proxy_script.js')],
       outfile: out('js/omega_webext_proxy_script.min.js'),
-      alias: { 'omega-pac': from('omega-pac/index.coffee') },
+      alias: { ...common.alias, 'omega-pac': from('omega-pac/index.coffee') },
     }),
   ]);
   copy(pac, out('js/omega_pac.min.js'));

@@ -17,17 +17,17 @@
     "test:e2e": "node --test tests/e2e/"
   },
   "dependencies": {
-    "bluebird": "2.11.0",
-    "bootstrap": "3.3.7",
-    "buffer": "3.6.2",
+    "bluebird": "3.7.2",
+    "bootstrap": "3.4.1",
+    "buffer": "6.0.3",
     "heap": "0.2.7",
-    "ip-address": "4.2.0",
+    "ip-address": "10.7.8",
     "jquery": "3.8.0",
-    "jsondiffpatch": "0.1.43",
-    "querystring": "0.2.0",
-    "scriptjs": "2.5.8",
-    "tldjs": "1.8.0",
-    "url": "0.10.3"
+    "jsondiffpatch": "0.7.7",
+    "querystring": "0.2.1",
+    "scriptjs": "2.5.9",
+    "tldjs": "2.3.2",
+    "url": "0.11.4"
   },
   "devDependencies": {
     "chai": "1.9.2",
@@ -38,5 +38,10 @@
     "lolex": "1.6.0",
     "mocha": "12.0.3",
     "playwright": "1.66.1"
+  },
+  "overrides": {
+    "optimist": {
+      "minimist": "1.2.8"
+    }
   }
 }

@@ -31,10 +31,10 @@
 - [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0002 done
-- Next role: planner
-- Next action: review phase-0002 and continue
-- Last verified evidence: phase-0002 Verify block exits 0; same 299 files as v2.0.1, 7 differ with known causes
+- Current position: phase-0003 delegated
+- Next role: executor
+- Next action: execute phase-0003
+- Last verified evidence: from a fresh clone: build, 864 unit tests, 7 bundle and 6 browser tests pass; the zips hold the same 299 files as v2.0.1
 - Blockers: none
 
 ## Review
@@ -52,3 +52,6 @@
 - planner completed phase-0001
 - delegated phase-0002
 - executor completed phase-0002
+- planner verified phase-0002 from a fresh clone and accepted its extra choices (test-setup.mjs, module.exports in the bundle footer, noTextDiff)
+- planner found, not fixed: omega-target/src/options.coffee:272 tests `!err instanceof ProfileNotExistError`, which is always false; an existing bug, left for the user
+- delegated phase-0003

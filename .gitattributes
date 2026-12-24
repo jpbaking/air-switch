@@ -1,0 +1,2 @@
+# Vendored files must stay byte for byte as published.
+omega-web/vendor/** linguist-vendored -text

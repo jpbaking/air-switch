@@ -6,7 +6,7 @@
 - Done when: the Full verification command exits 0, and the built extension contains the same files as v2.0.1 apart from hashed asset names and the library files phase-0004 updates.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0001
+- Last completed phase: phase-0002
 
 ## Execution
 - Execution mode: delegated
@@ -25,16 +25,16 @@
 
 ## Phases
 - [done] phase-0001 — Lock today's behaviour with bundle and browser tests
-- [ongoing] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
+- [done] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
 - [todo] phase-0003 — Update the options and popup UI toolchain
 - [todo] phase-0004 — Update the libraries that ship in the extension
 - [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0002 executing
-- Next role: executor
-- Next action: finish phase-0002
-- Last verified evidence: behaviour tests pass on the reference build and the published v2.0.1
+- Current position: phase-0002 done
+- Next role: planner
+- Next action: review phase-0002 and continue
+- Last verified evidence: phase-0002 Verify block exits 0; same 299 files as v2.0.1, 7 differ with known causes
 - Blockers: none
 
 ## Review
@@ -51,3 +51,4 @@
 - planner decision: package-lock.json is committed from now on; until now every build resolved its own versions
 - planner completed phase-0001
 - delegated phase-0002
+- executor completed phase-0002

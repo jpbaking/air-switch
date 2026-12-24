@@ -26,16 +26,16 @@
 ## Phases
 - [done] phase-0001 — Lock today's behaviour with bundle and browser tests
 - [done] phase-0002 — Replace Grunt, Browserify, and Bower with one esbuild script
-- [ongoing] phase-0003 — Update the options and popup UI toolchain
+- [needs-human — reason: with jsdom 31.3.0 (latest) two agentic UI tests need a new expected value; may they change, or should jsdom stay at ^26.1.0? popup.agentic.spec.tsx:956 button name was "nodefault " plus empty brackets, now without the space; modals.agentic.spec.tsx:233 color was var(--as-danger), now rgb(0, 0, 0)] phase-0003 — Update the options and popup UI toolchain
 - [todo] phase-0004 — Update the libraries that ship in the extension
 - [todo] phase-0005 — Update the workflows and docs for Node.js 26 LTS
 
 ## Handoff
-- Current position: phase-0003 executing
-- Next role: executor
-- Next action: finish phase-0003
+- Current position: phase-0003 blocked
+- Next role: planner
+- Next action: resolve phase-0003 blocker
 - Last verified evidence: from a fresh clone: build, 864 unit tests, 7 bundle and 6 browser tests pass; the zips hold the same 299 files as v2.0.1
-- Blockers: none
+- Blockers: with jsdom 31.3.0 (latest) two agentic UI tests need a new expected value; may they change, or should jsdom stay at ^26.1.0? popup.agentic.spec.tsx:956 button name was "nodefault " plus empty brackets, now without the space; modals.agentic.spec.tsx:233 color was var(--as-danger), now rgb(0, 0, 0)
 
 ## Review
 - Reviewed by: none
@@ -55,3 +55,4 @@
 - planner verified phase-0002 from a fresh clone and accepted its extra choices (test-setup.mjs, module.exports in the bundle footer, noTextDiff)
 - planner found, not fixed: omega-target/src/options.coffee:272 tests `!err instanceof ProfileNotExistError`, which is always false; an existing bug, left for the user
 - delegated phase-0003
+- executor blocked on phase-0003: jsdom 31 changes two expected test values

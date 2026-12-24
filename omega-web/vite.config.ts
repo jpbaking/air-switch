@@ -9,6 +9,9 @@ export default defineConfig({
     outDir: 'build',
     emptyOutDir: false,
     sourcemap: false,
+    // The minimum versions in omega-target-chromium-extension/overlay: minimum_chrome_version in
+    // manifest.json and strict_min_version in manifest-firefox.json.
+    target: ['chrome88', 'firefox140'],
     rollupOptions: {
       input: {
         options: resolve(__dirname, 'options.html'),

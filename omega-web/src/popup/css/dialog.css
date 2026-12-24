@@ -29,6 +29,17 @@
   --as-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Chromium before 111 has no color-mix(). Greys, because the theme may be light or dark. */
+@supports not (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --as-bg-hover: rgba(127, 127, 127, 0.16);
+    --as-border: rgba(127, 127, 127, 0.28);
+    --as-border-strong: rgba(127, 127, 127, 0.45);
+    --as-accent-hover: var(--primaryColor, #0e7490);
+    --as-ring: 0 0 0 3px rgba(127, 127, 127, 0.45);
+  }
+}
+
 /* Dialog */
 
 body, html {

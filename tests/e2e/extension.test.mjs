@@ -9,6 +9,7 @@ import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { SECRET, readState } from './in-page.mjs';
+import { openSockets, startTunnel } from './tunnel.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const extensionDir = path.resolve(
@@ -126,6 +127,45 @@ test('options can be exported and restored', async () => {
   const saved = await send('getAll');
   await send('reset', saved);
   assert.deepEqual(await send('getAll'), saved);
+});
+
+test('WebSockets use the proxy the profile shows', async (t) => {
+  const [main, https, ws] = await Promise.all(['default', 'https', 'ws'].map(startTunnel));
+  t.after(() => [main, https, ws].forEach((tunnel) => tunnel.close()));
+  const saved = await send('getAll');
+  const page = await context.newPage();
+  const route = async (extra) => {
+    const profile = {
+      ...saved['+proxy'], name: 'sockets', bypassList: [], fallbackProxy: main.proxy, ...extra,
+    };
+    await send('reset', { ...saved, '+sockets': profile });
+    await send('applyProfile', 'sockets');
+    // Saving starts another check of the browser's settings, which must recognise the profile.
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal((await send('getState', 'currentProfileName')).currentProfileName, 'sockets');
+    [main, https, ws].forEach((tunnel) => { tunnel.seen.length = 0; });
+    await page.evaluate(openSockets);
+    const used = Object.fromEntries([main, https, ws].flatMap(
+      ({ name, seen }) => seen.map((host) => [host, name])));
+    return { mode: (await proxySettings()).mode, ...used };
+  };
+  const all = (name) => ({ 'https.test:443': name, 'ws.test:80': name, 'wss.test:443': name });
+
+  assert.deepEqual(await route({}), { mode: 'fixed_servers', ...all('default') });
+  assert.deepEqual(await route({ proxyForHttps: main.proxy }), { mode: 'fixed_servers', ...all('default') });
+  // Chromium's own rules would send WebSockets to the https:// proxy here.
+  assert.deepEqual(await route({ proxyForHttps: https.proxy }),
+    { mode: 'pac_script', ...all('default'), 'https.test:443': 'https' });
+  assert.deepEqual(await route({ proxyForWs: ws.proxy }),
+    { mode: 'pac_script', ...all('ws'), 'https.test:443': 'default' });
+  assert.deepEqual(await route({ proxyForHttps: https.proxy, proxyForWs: https.proxy }),
+    { mode: 'fixed_servers', ...all('https') });
+  // Only fixed rules can send localhost to a proxy.
+  const bypassList = [{ conditionType: 'BypassCondition', pattern: '<-loopback>' }];
+  assert.equal((await route({ proxyForHttps: https.proxy, bypassList })).mode, 'fixed_servers');
+
+  await page.close();
+  await send('reset', saved);
 });
 
 const restoreFile = async (name, content) => {

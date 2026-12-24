@@ -30,7 +30,7 @@ telemetry.
 - 🌐 **First-class IP / CIDR routing**: `10.0.0.0/8`, `192.168.1.1`, and `fc00::/7` are built into the default basic condition types, with bare IPs automatically treated as `/32` or `/128`
 - 🎨 **Modern React UI & themes**: rebuilt options and popup interface with **Auto** (follows OS light/dark mode), **Dark**, **Light**, dozens of bundled **Base16 presets**, and **Custom CSS**
 - 📋 **Profile productivity**: one-click **Clone**, **Rename**, **Delete**, color picker, **Export PAC**, and customizable `[Direct]` / `[System Proxy]` built-in colors
-- 🔌 **Every common proxy protocol**: HTTP, HTTPS, SOCKS4, and SOCKS5 with optional authentication, per-scheme servers, and a bypass list
+- 🔌 **Every common proxy protocol**: HTTP, HTTPS, SOCKS4, and SOCKS5 with optional authentication, separate servers for `http://`, `https://` and WebSocket, and a bypass list
 - 💾 **Graceful legacy `.bak` restore**: import local backups from SwitchyOmega or ZeroOmega — legacy sync and remote URL fields are stripped automatically
 - 🌍 **Clean multi-language support**: refined English (`en_US`) copy plus full Korean (`ko_KR`) and 25+ bundled locales
 

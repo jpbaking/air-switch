@@ -5,15 +5,16 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { SECRET, readState, setUp } from './in-page.mjs';
+import { SECRET, readState, send, setUp } from './in-page.mjs';
 import { firefoxPath, launchFirefox } from './marionette.mjs';
 import { install } from './old-version.mjs';
+import { openSockets, startTunnel } from './tunnel.mjs';
 
 const ID = 'air-switch@jpbaking.github.io';
 // Without Firefox the test is skipped on a developer's machine, but never in CI.
 const skip = !firefoxPath && !process.env.CI && 'Firefox is not installed';
 
-test('an update in Firefox keeps the settings and clears old logs', { skip, timeout: 90000 }, async (t) => {
+async function start(t) {
   assert.ok(firefoxPath, 'Firefox is not installed');
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'airswitch-firefox-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true, maxRetries: 5 }));
@@ -41,7 +42,11 @@ test('an update in Firefox keeps the settings and clears old logs', { skip, time
     await command('WebDriver:SwitchToWindow', { handle: handles.at(-1) });
     return run('content', body);
   };
+  return { command, run, dir, load, inOptions };
+}
 
+test('an update in Firefox keeps the settings and clears old logs', { skip, timeout: 90000 }, async (t) => {
+  const { command, dir, load, inOptions } = await start(t);
   install(dir, { manifest: 'manifest-firefox.json', version: '2.0.1' });
   await load();
   await inOptions(setUp);
@@ -55,4 +60,24 @@ test('an update in Firefox keeps the settings and clears old logs', { skip, time
   const { log, ...state } = await inOptions(readState);
   assert.deepEqual(state, { version, host: 'my.proxy.test', ownProfile: true, current: 'work' });
   assert.ok(!log.includes(SECRET), 'the old log is still there');
+});
+
+test('Firefox sends WebSockets to their own proxy', { skip, timeout: 90000 }, async (t) => {
+  const [main, ws] = await Promise.all(['default', 'ws'].map(startTunnel));
+  t.after(() => [main, ws].forEach((tunnel) => tunnel.close()));
+  const { command, run, dir, load, inOptions } = await start(t);
+  install(dir, { manifest: 'manifest-firefox.json' });
+  await load();
+  await inOptions(`${send}
+    const all = await send('getAll');
+    all['+sockets'] = { ...all['+proxy'], name: 'sockets', bypassList: [],
+      fallbackProxy: ${JSON.stringify(main.proxy)}, proxyForWs: ${JSON.stringify(ws.proxy)} };
+    await send('reset', all);
+    await send('applyProfile', 'sockets');`);
+  // Not from the options page: Firefox turns ws:// into wss:// on extension pages.
+  await command('WebDriver:Navigate', { url: 'about:blank' });
+  await run('content', `await (${openSockets})();`);
+  assert.deepEqual([...new Set(ws.seen)].sort(), ['ws.test:80', 'wss.test:443']);
+  assert.ok(main.seen.includes('https.test:443'));
+  assert.ok(!main.seen.some((host) => host.startsWith('ws')), String(main.seen));
 });

@@ -502,12 +502,12 @@ describe('FixedProfileEditor', () => {
   }
 
   it('exposes the scheme/property mapping constants', () => {
-    expect(urlSchemes).toEqual(['', 'http', 'https', 'ftp']);
+    expect(urlSchemes).toEqual(['', 'http', 'https', 'ws']);
     expect(proxyProperties).toEqual({
       '': 'fallbackProxy',
       http: 'proxyForHttp',
       https: 'proxyForHttps',
-      ftp: 'proxyForFtp',
+      ws: 'proxyForWs',
     });
   });
 
@@ -620,21 +620,41 @@ describe('FixedProfileEditor', () => {
 
   it('removes a per-scheme proxy and the fallback when set back to the default', async () => {
     const base = workOptions({
-      proxyForFtp: { scheme: 'socks4', host: 'ftp.proxy', port: 1080 },
+      proxyForWs: { scheme: 'socks4', host: 'ws.proxy', port: 1080 },
     });
     const target = makeTarget(base);
     renderOptions(target, '/profile/work');
 
-    const ftpSelect = await screen.findByLabelText('options_proxy_protocol ftp://');
-    fireEvent.change(ftpSelect, { target: { value: '' } });
+    const wsSelect = await screen.findByLabelText('options_proxy_protocol ws://, wss://');
+    fireEvent.change(wsSelect, { target: { value: '' } });
     fireEvent.change(screen.getByLabelText('options_proxy_protocol options_scheme_default'), {
       target: { value: '' },
     });
 
     const applied = applyPatchTo(base, await applyAndGetPatch(target));
     const work = applied['+work'] as Record<string, unknown>;
-    expect(work.proxyForFtp).toBeUndefined();
+    expect(work.proxyForWs).toBeUndefined();
     expect(work.fallbackProxy).toBeUndefined();
+  });
+
+  it('hides a saved FTP proxy but keeps it when other fields change', async () => {
+    const proxyForFtp = { scheme: 'socks4', host: 'ftp.proxy', port: 1080 };
+    const base = workOptions({ proxyForFtp });
+    const target = makeTarget(base);
+    renderOptions(target, '/profile/work');
+
+    // An FTP proxy alone does not open the per-scheme rows.
+    fireEvent.click(await screen.findByRole('button', { name: /options_proxy_expand/ }));
+    expect(screen.getByTestId('proxy-row-ws')).toBeInTheDocument();
+    expect(screen.queryByTestId('proxy-row-ftp')).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('options_proxy_server options_scheme_default'), {
+      target: { value: 'proxy.local' },
+    });
+
+    const applied = applyPatchTo(base, await applyAndGetPatch(target));
+    const work = applied['+work'] as Record<string, unknown>;
+    expect(work.fallbackProxy).toEqual({ scheme: 'http', host: 'proxy.local', port: 8080 });
+    expect(work.proxyForFtp).toEqual(proxyForFtp);
   });
 
   it('creates a fallback proxy from defaults when none exists', async () => {

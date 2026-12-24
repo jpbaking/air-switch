@@ -57,6 +57,9 @@ export interface FixedProfile extends BaseProfile {
   fallbackProxy?: ProxyServer;
   proxyForHttp?: ProxyServer;
   proxyForHttps?: ProxyServer;
+  /** Used for both ws:// and wss://. */
+  proxyForWs?: ProxyServer;
+  /** Only in older profiles and backups: browsers no longer support FTP. */
   proxyForFtp?: ProxyServer;
   bypassList: OmegaCondition[];
   auth?: Record<string, ProxyAuth | undefined>;

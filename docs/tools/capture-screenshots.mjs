@@ -135,6 +135,22 @@ await page
 await shot(page, '03-proxy-profile');
 await clearHighlights(page);
 
+// A proxy of its own for WebSockets. Put back afterwards, so the other shots stay simple.
+await page.getByRole('button', { name: /show advanced/i }).click();
+const wsRow = page.locator('tr[data-testid="proxy-row-ws"]');
+await wsRow.locator('select').first().selectOption({ label: 'SOCKS5' });
+await wsRow.locator('input[type="text"]').first().fill('sockets.example.com');
+await wsRow.locator('input[type="number"]').first().fill('1080');
+await page.evaluate(() => document.activeElement?.blur());
+await highlight(
+  page,
+  'tr[data-testid="proxy-row-ws"] select, tr[data-testid="proxy-row-ws"] input'
+);
+await page.mouse.move(0, 0); // Don't leave a table row in its hover state.
+await shot(page, '08-websocket-proxy');
+await clearHighlights(page);
+await wsRow.locator('select').first().selectOption({ label: '(use default)' });
+
 // New profile dialog.
 await page.locator('button[data-tour="nav-new-profile"]').click();
 const dialog = page.getByRole('dialog');

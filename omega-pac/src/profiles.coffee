@@ -46,6 +46,9 @@ module.exports = exports =
   schemes: [
     {scheme: 'http', prop: 'proxyForHttp'}
     {scheme: 'https', prop: 'proxyForHttps'}
+    {scheme: 'ws', aliases: ['wss'], prop: 'proxyForWs'}
+    # Browsers dropped FTP, so the options page no longer offers it. It stays
+    # here for profiles and backups which still have it.
     {scheme: 'ftp', prop: 'proxyForFtp'}
     {scheme: '', prop: 'fallbackProxy'}
   ]
@@ -282,7 +285,9 @@ module.exports = exports =
           for cond in profile.bypassList
             if Conditions.match(cond, request)
               return [@pacResult(), cond, {scheme: 'direct'}, undefined]
-        for s in @schemes when s.scheme == request.scheme and profile[s.prop]
+        for s in @schemes when profile[s.prop]
+          continue unless s.scheme == request.scheme or
+            request.scheme in (s.aliases ? [])
           return [
             @pacResult(profile[s.prop]),
             s.scheme,
@@ -296,9 +301,9 @@ module.exports = exports =
           profile.auth?.fallbackProxy ? profile.auth?['all']
         ]
       compile: (profile) ->
+        hasSchemeProxy = @schemes.some (s) -> s.scheme and profile[s.prop]
         if ((not profile.bypassList or not profile.fallbackProxy) and
-            not profile.proxyForHttp and not profile.proxyForHttps and
-            not profile.proxyForFtp)
+            not hasSchemeProxy)
           return new U2.AST_String value:
             @pacResult profile.fallbackProxy
         body = [
@@ -320,24 +325,31 @@ module.exports = exports =
             condition: conditions
             body: new U2.AST_Return value: new U2.AST_String value: @pacResult()
           )
-        if (not profile.proxyForHttp and not profile.proxyForHttps and
-            not profile.proxyForFtp)
+        if not hasSchemeProxy
           body.push new U2.AST_Return value:
             new U2.AST_String value: @pacResult profile.fallbackProxy
         else
+          branches = []
+          for s in @schemes when not s.scheme or profile[s.prop]
+            ret = [new U2.AST_Return value:
+              new U2.AST_String value: @pacResult profile[s.prop]
+            ]
+            if s.scheme
+              # An alias is an empty case which falls through to the scheme.
+              for alias in s.aliases ? []
+                branches.push new U2.AST_Case(
+                  expression: new U2.AST_String value: alias
+                  body: []
+                )
+              branches.push new U2.AST_Case(
+                expression: new U2.AST_String value: s.scheme
+                body: ret
+              )
+            else
+              branches.push new U2.AST_Default body: ret
           body.push new U2.AST_Switch(
             expression: new U2.AST_SymbolRef name: 'scheme'
-            body: for s in @schemes when not s.scheme or profile[s.prop]
-              ret = [new U2.AST_Return value:
-                new U2.AST_String value: @pacResult profile[s.prop]
-              ]
-              if s.scheme
-                new U2.AST_Case(
-                  expression: new U2.AST_String value: s.scheme
-                  body: ret
-                )
-              else
-                new U2.AST_Default body: ret
+            body: branches
           )
         new U2.AST_Function(
           argnames: [

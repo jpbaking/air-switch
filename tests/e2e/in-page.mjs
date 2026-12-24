@@ -1,7 +1,7 @@
 // Functions the update tests run inside the extension's options page, in either browser.
 export const SECRET = 'e2e-secret-password';
 
-const send = `const send = (method, ...args) => new Promise((resolve, reject) =>
+export const send = `const send = (method, ...args) => new Promise((resolve, reject) =>
   chrome.runtime.sendMessage({ method, args }, (reply) =>
     reply?.error ? reject(new Error(JSON.stringify(reply.error))) : resolve(reply?.result)));`;
 const store = `const logStore = (mode, run) => new Promise((resolve, reject) => {

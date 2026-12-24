@@ -25,6 +25,14 @@ Select **IP / CIDR** in the Auto Switch condition dropdown:
 ## Full URL matching on `https://`
 Since Chrome 52, Chromium strips the path and query string from `https://` URLs before passing them to PAC scripts (for example, `https://example.com/api/v1` is passed as `https://example.com/`). Because of this browser security policy, path-based **URL wildcard** and **URL regex** rules only match full paths on `http://` URLs. For `https://`, use **Host wildcard**, **Host regex** (an advanced condition type), or **IP / CIDR**.
 
+## Which proxy do WebSockets use?
+WebSocket addresses (`ws://` and `wss://`) use their own row in a Proxy Profile, under **Show Advanced**. If you leave it on **(use default)**, they use the **(default)** row, not the `http://` or `https://` row.
+
+- In Chromium-based browsers, if **(default)** has no proxy but `https://` or `http://` does, WebSockets use that proxy. Set the WebSocket row to choose another one.
+- Chromium's own proxy settings have no field for WebSockets, so AirSwitch uses a PAC script when they need a different proxy from the one Chromium would pick. With a PAC script, Chromium always connects to `localhost` directly, even if your bypass list has `<-loopback>`. To keep that entry working, a profile that has it uses the PAC script only if you set the WebSocket row; otherwise its WebSockets may use the `https://` or `http://` proxy.
+
+There is no `ftp://` row because browsers no longer support FTP. A proxy you saved for it earlier stays in your settings and backups.
+
 ## How do I back up and restore my settings?
 Go to **Import/Export**:
 - Click **Make backup** to download a local `.bak` file.

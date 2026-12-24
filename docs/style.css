@@ -492,7 +492,7 @@ h1, h2, h3 {
 }
 .shot figcaption { color: var(--muted); max-width: 82ch; margin: 16px 0 0; font-size: 15.5px; }
 .shot figcaption strong { color: var(--text); }
-.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 22px; }
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 22px; }
 .thumb {
   display: flex; flex-direction: column; gap: 8px;
   padding: 8px 8px 10px;

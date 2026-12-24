@@ -36,6 +36,10 @@ Open your Proxy Profile and fill in the **(default)** row:
 
 ![Proxy profile with protocol, server, and port filled in](images/03-proxy-profile.png)
 
+To use a different proxy for some kinds of traffic, click **Show Advanced**. It adds a row each for `http://`, `https://` and WebSocket (`ws://` and `wss://`) addresses. A row left on **(use default)** follows the **(default)** row.
+
+![The advanced rows, with a separate SOCKS5 proxy for WebSocket addresses](images/08-websocket-proxy.png)
+
 The **Bypass List** lists hosts that always connect directly, one per line. Local addresses (`127.0.0.1`, `::1`, `localhost`) are there by default. Use the header action bar at the top right of any profile to **Export PAC**, **Clone**, **Rename**, or **Delete** it, or click the color swatch next to the title to change its color.
 
 ## 3. Switch profiles from the toolbar

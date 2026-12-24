@@ -126,6 +126,34 @@ describe 'Profiles', ->
     it 'should not use any proxy for requests matching the bypassList', ->
       testProfile profile, 'ftp://localhost/',
         ['DIRECT', profile.bypassList[0], {scheme: 'direct'}, undefined]
+    it 'should use the default proxy for WebSocket without its own proxy', ->
+      for url in ['ws://www.example.com/', 'wss://www.example.com/']
+        testProfile(profile, url,
+          ['SOCKS 127.0.0.1:3456', '', profile.fallbackProxy, undefined])
+    it 'should use the WebSocket proxy for both ws:// and wss://', ->
+      p =
+        profileType: 'FixedProfile'
+        bypassList: []
+        proxyForWs:
+          scheme: 'http'
+          host: '127.0.0.1'
+          port: 4567
+        auth:
+          proxyForWs:
+            username: 'test'
+            password: 'cheesecake'
+      for url in ['ws://www.example.com/', 'wss://www.example.com/']
+        testProfile(p, url,
+          ['PROXY 127.0.0.1:4567', 'ws', p.proxyForWs, p.auth.proxyForWs])
+      testProfile(p, 'https://www.example.com/',
+        ['DIRECT', '', undefined, undefined])
+    it 'should keep using the FTP proxy of an older profile', ->
+      p =
+        profileType: 'FixedProfile'
+        bypassList: []
+        proxyForFtp: profile.proxyForHttp
+      testProfile(p, 'ftp://www.example.com/',
+        ['SOCKS 127.0.0.1:1234', 'ftp', p.proxyForFtp, undefined])
   describe 'PacProfile', ->
     profile = Profiles.create('test', 'PacProfile')
     profile.pacScript = '''

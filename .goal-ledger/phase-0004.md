@@ -1,6 +1,6 @@
 # phase-0004 — Update the libraries that ship in the extension
 
-- Status: todo
+- Status: ongoing
 - Owner: executor
 - Depends on: phase-0003
 - Goal: Every library bundled or copied into the extension is current, or Evidence says why it stays.
@@ -20,7 +20,7 @@ jsondiffpatch patches can be stored in users' synced data, so old and new format
 - Out: omega-pac/src/pac_generator.coffee, omega-pac/uglifyjs.js, omega-web/vendor/, tests/ except as stated in Context
 
 ## Sub-tasks
-1. [todo] Update ip-address to 10, tldjs to 2, bluebird to 3, and jsondiffpatch to 0.7, one commit-free step at a time, adapting only the call sites — done when: the bundle and browser tests pass after each
+1. [ongoing] Update ip-address to 10, tldjs to 2, bluebird to 3, and jsondiffpatch to 0.7, one commit-free step at a time, adapting only the call sites — done when: the bundle and browser tests pass after each
 2. [todo] Update bootstrap to 3.4.1 and keep jquery on its newest 3.x (3.8.0 on 2026-12-24; Bootstrap 3 does not support jQuery 4) — done when: the popup's network and temp_rules pages open in Chromium without a console error
 3. [todo] Remove runtime dependencies nothing imports (check limiter) — done when: every dependency in package.json is imported somewhere
 4. [todo] Record `npm audit` before and after, and for each remaining finding whether the vulnerable code ships in the extension — done when: Evidence lists them

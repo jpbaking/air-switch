@@ -616,25 +616,25 @@
 
 .as-alert-info {
   background-color: var(--as-info-soft);
-  border-color: color-mix(in srgb, var(--as-info) 30%, transparent);
+  border-color: var(--as-info-border);
   color: var(--as-text-strong);
 }
 
 .as-alert-warning {
   background-color: var(--as-warning-soft);
-  border-color: color-mix(in srgb, var(--as-warning) 35%, transparent);
+  border-color: var(--as-warning-border);
   color: var(--as-text-strong);
 }
 
 .as-alert-danger {
   background-color: var(--as-danger-soft);
-  border-color: color-mix(in srgb, var(--as-danger) 35%, transparent);
+  border-color: var(--as-danger-border);
   color: var(--as-danger);
 }
 
 .as-alert-success {
   background-color: var(--as-success-soft);
-  border-color: color-mix(in srgb, var(--as-success) 35%, transparent);
+  border-color: var(--as-success-border);
   color: var(--as-success);
 }
 
@@ -1042,7 +1042,7 @@
   position: fixed;
   border-radius: var(--as-radius-sm);
   border: 2px solid var(--as-accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--as-accent) 24%, transparent);
+  box-shadow: var(--as-spotlight-ring);
   pointer-events: none;
   z-index: 1;
   transition: top 180ms ease, left 180ms ease, width 180ms ease, height 180ms ease;

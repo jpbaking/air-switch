@@ -45,7 +45,7 @@ const common = {
   format: 'iife',
   platform: 'browser',
   // The minimum versions in overlay/manifest.json and overlay/manifest-firefox.json.
-  target: ['chrome88', 'firefox140'],
+  target: ['chrome108', 'firefox140'],
   absWorkingDir: root,
   resolveExtensions: ['.coffee', '.js', '.json'],
   define: { global: 'globalThis' },

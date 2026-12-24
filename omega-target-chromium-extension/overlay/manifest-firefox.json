@@ -27,7 +27,7 @@
     "scripts": ["x-background.js"],
     "type": "module"
   },
-  "minimum_chrome_version": "88",
+  "minimum_chrome_version": "108",
   "options_ui": {
     "page": "options.html",
     "browser_style": false,

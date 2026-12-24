@@ -1,0 +1,13 @@
+{
+  "name": "air-switch",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0",
+  "scripts": {
+    "test:bundle": "node --test tests/bundle/",
+    "test:e2e": "node --test tests/e2e/"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

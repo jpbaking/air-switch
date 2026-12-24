@@ -1,0 +1,1606 @@
+{
+ "api": {
+  "OmegaPac": [
+   "AttachedCache",
+   "Conditions",
+   "PacGenerator",
+   "Profiles",
+   "Revision",
+   "RuleList",
+   "ShexpUtils",
+   "getBaseDomain",
+   "getSubdomain",
+   "isIp",
+   "wildcardForDomain",
+   "wildcardForUrl"
+  ],
+  "OmegaTarget": [
+   "BrowserStorage",
+   "ContentTypeRejectedError",
+   "HttpError",
+   "HttpNotFoundError",
+   "HttpServerError",
+   "Log",
+   "NetworkError",
+   "OmegaPac",
+   "Options",
+   "Promise",
+   "Storage"
+  ]
+ },
+ "baseDomains": {
+  "a.b.example.co.uk": "example.co.uk",
+  "www.example.com": "example.com",
+  "x.github.io": "x.github.io",
+  "192.168.1.1": "192.168.1.1",
+  "localhost": "localhost"
+ },
+ "composed": "[SwitchyOmega Conditions]\r\n\r\n!Disabled: disabled\r\nUrlRegex: ^https?://re\\.test/(a|b)\\d+$\r\nUrlWildcard: *://*.wild.test/path/*|http://alt.test/*\r\nKeyword: needle\r\n*blocked.test\r\nIp: 192.168.1.0/24\r\nIp: 2001:db8::/32\r\n",
+ "reparsed": [
+  [
+   "FalseCondition",
+   "direct"
+  ],
+  [
+   "UrlRegexCondition",
+   "alpha"
+  ],
+  [
+   "UrlWildcardCondition",
+   "alpha"
+  ],
+  [
+   "KeywordCondition",
+   "alpha"
+  ],
+  [
+   "HostWildcardCondition",
+   "alpha"
+  ],
+  [
+   "IpCondition",
+   "alpha"
+  ],
+  [
+   "IpCondition",
+   "alpha"
+  ]
+ ],
+ "direct": {
+  "+c_true": {
+   "text": "True:",
+   "matches": [
+    "http://re.test/a1",
+    "https://re.test/b22",
+    "http://re.test/c1",
+    "https://x.wild.test/path/1",
+    "https://wild.test/path/1",
+    "http://alt.test/anything",
+    "http://h1.example.com/",
+    "http://h2.example.org/",
+    "http://a.b.example.com/",
+    "http://example.com/",
+    "http://example.org/",
+    "http://sub.example.org/",
+    "http://plain.test/",
+    "http://localhost/",
+    "http://intranet/",
+    "http://bypass.test:8080/",
+    "http://bypass.test/",
+    "http://10.1.2.3/",
+    "http://11.1.2.3/",
+    "http://needle.test/",
+    "http://host.test/needle",
+    "https://host.test/needle",
+    "http://192.168.1.77/",
+    "http://192.168.2.77/",
+    "http://[2001:db8::1]/",
+    "http://[2001:db9::1]/",
+    "http://one.test/",
+    "http://a.b.c.d.e.test/",
+    "http://x.listed.test/",
+    "http://x.kw.test/",
+    "http://ur.test/z",
+    "http://172.20.0.1/",
+    "http://blocked.test/",
+    "http://allowed.blocked.test/",
+    "https://exact.test/start/x",
+    "https://exact.test/other",
+    "http://rx7.test/",
+    "http://keywordish.test/some",
+    "http://viapac.test/",
+    "ftp://files.test/",
+    "wss://socket.example.com/chat"
+   ]
+  },
+  "+c_false": {
+   "text": "Disabled: disabled",
+   "matches": []
+  },
+  "+c_urlRegex": {
+   "text": "UrlRegex: ^https?://re\\.test/(a|b)\\d+$",
+   "matches": [
+    "http://re.test/a1",
+    "https://re.test/b22"
+   ]
+  },
+  "+c_urlWildcard": {
+   "text": "UrlWildcard: *://*.wild.test/path/*|http://alt.test/*",
+   "matches": [
+    "https://x.wild.test/path/1",
+    "http://alt.test/anything"
+   ]
+  },
+  "+c_hostRegex": {
+   "text": "HostRegex: ^h\\d+\\.example\\.(com|org)$",
+   "matches": [
+    "http://h1.example.com/",
+    "http://h2.example.org/"
+   ]
+  },
+  "+c_hostWildcard": {
+   "text": "*.example.com",
+   "matches": [
+    "http://h1.example.com/",
+    "http://a.b.example.com/",
+    "http://example.com/",
+    "wss://socket.example.com/chat"
+   ]
+  },
+  "+c_hostWildcardStrict": {
+   "text": "**.example.org|plain.test",
+   "matches": [
+    "http://h2.example.org/",
+    "http://sub.example.org/",
+    "http://plain.test/"
+   ]
+  },
+  "+c_bypassLocal": {
+   "text": "Bypass: <local>",
+   "matches": [
+    "http://localhost/",
+    "http://intranet/",
+    "http://[2001:db8::1]/",
+    "http://[2001:db9::1]/"
+   ]
+  },
+  "+c_bypassPort": {
+   "text": "Bypass: bypass.test:8080",
+   "matches": [
+    "http://bypass.test:8080/"
+   ]
+  },
+  "+c_bypassCidr": {
+   "text": "Bypass: 10.0.0.0/8",
+   "matches": [
+    "http://10.1.2.3/"
+   ]
+  },
+  "+c_keyword": {
+   "text": "Keyword: needle",
+   "matches": [
+    "http://needle.test/",
+    "http://host.test/needle"
+   ]
+  },
+  "+c_ip4": {
+   "text": "Ip: 192.168.1.0/24",
+   "matches": [
+    "http://192.168.1.77/"
+   ]
+  },
+  "+c_ip6": {
+   "text": "Ip: 2001:db8::/32",
+   "matches": [
+    "http://[2001:db8::1]/"
+   ]
+  },
+  "+c_levels": {
+   "text": "HostLevels: 3~4",
+   "matches": [
+    "http://a.b.example.com/",
+    "http://10.1.2.3/",
+    "http://11.1.2.3/",
+    "http://192.168.1.77/",
+    "http://192.168.2.77/",
+    "http://172.20.0.1/"
+   ]
+  }
+ },
+ "pac": {
+  "alpha": {
+   "http://re.test/a1": "PROXY alpha.proxy.test:3128",
+   "https://re.test/b22": "PROXY alpha.proxy.test:3128",
+   "http://re.test/c1": "PROXY alpha.proxy.test:3128",
+   "https://x.wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "https://wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "http://alt.test/anything": "PROXY alpha.proxy.test:3128",
+   "http://h1.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://h2.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.org/": "PROXY alpha.proxy.test:3128",
+   "http://sub.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://plain.test/": "PROXY alpha.proxy.test:3128",
+   "http://localhost/": "PROXY alpha.proxy.test:3128",
+   "http://intranet/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test:8080/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test/": "PROXY alpha.proxy.test:3128",
+   "http://10.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://11.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://needle.test/": "PROXY alpha.proxy.test:3128",
+   "http://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "https://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "http://192.168.1.77/": "PROXY alpha.proxy.test:3128",
+   "http://192.168.2.77/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db8::1]/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db9::1]/": "PROXY alpha.proxy.test:3128",
+   "http://one.test/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.c.d.e.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.listed.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.kw.test/": "PROXY alpha.proxy.test:3128",
+   "http://ur.test/z": "PROXY alpha.proxy.test:3128",
+   "http://172.20.0.1/": "PROXY alpha.proxy.test:3128",
+   "http://blocked.test/": "PROXY alpha.proxy.test:3128",
+   "http://allowed.blocked.test/": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/start/x": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/other": "PROXY alpha.proxy.test:3128",
+   "http://rx7.test/": "PROXY alpha.proxy.test:3128",
+   "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
+   "http://viapac.test/": "PROXY alpha.proxy.test:3128",
+   "ftp://files.test/": "PROXY alpha.proxy.test:3128",
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+  },
+  "beta": {
+   "http://re.test/a1": "SOCKS s4.proxy.test:1081",
+   "https://re.test/b22": "HTTPS tls.proxy.test:443",
+   "http://re.test/c1": "SOCKS s4.proxy.test:1081",
+   "https://x.wild.test/path/1": "HTTPS tls.proxy.test:443",
+   "https://wild.test/path/1": "HTTPS tls.proxy.test:443",
+   "http://alt.test/anything": "SOCKS s4.proxy.test:1081",
+   "http://h1.example.com/": "SOCKS s4.proxy.test:1081",
+   "http://h2.example.org/": "SOCKS s4.proxy.test:1081",
+   "http://a.b.example.com/": "SOCKS s4.proxy.test:1081",
+   "http://example.com/": "SOCKS s4.proxy.test:1081",
+   "http://example.org/": "SOCKS s4.proxy.test:1081",
+   "http://sub.example.org/": "SOCKS s4.proxy.test:1081",
+   "http://plain.test/": "SOCKS s4.proxy.test:1081",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "SOCKS s4.proxy.test:1081",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "SOCKS s4.proxy.test:1081",
+   "http://needle.test/": "SOCKS s4.proxy.test:1081",
+   "http://host.test/needle": "SOCKS s4.proxy.test:1081",
+   "https://host.test/needle": "HTTPS tls.proxy.test:443",
+   "http://192.168.1.77/": "SOCKS s4.proxy.test:1081",
+   "http://192.168.2.77/": "SOCKS s4.proxy.test:1081",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "SOCKS s4.proxy.test:1081",
+   "http://a.b.c.d.e.test/": "SOCKS s4.proxy.test:1081",
+   "http://x.listed.test/": "SOCKS s4.proxy.test:1081",
+   "http://x.kw.test/": "SOCKS s4.proxy.test:1081",
+   "http://ur.test/z": "SOCKS s4.proxy.test:1081",
+   "http://172.20.0.1/": "SOCKS s4.proxy.test:1081",
+   "http://blocked.test/": "SOCKS s4.proxy.test:1081",
+   "http://allowed.blocked.test/": "SOCKS s4.proxy.test:1081",
+   "https://exact.test/start/x": "HTTPS tls.proxy.test:443",
+   "https://exact.test/other": "HTTPS tls.proxy.test:443",
+   "http://rx7.test/": "SOCKS s4.proxy.test:1081",
+   "http://keywordish.test/some": "SOCKS s4.proxy.test:1081",
+   "http://viapac.test/": "SOCKS s4.proxy.test:1081",
+   "ftp://files.test/": "SOCKS5 beta.proxy.test:1080",
+   "wss://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080"
+  },
+  "pac": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "PROXY inner:1",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "virtual": {
+   "http://re.test/a1": "SOCKS s4.proxy.test:1081",
+   "https://re.test/b22": "HTTPS tls.proxy.test:443",
+   "http://re.test/c1": "SOCKS s4.proxy.test:1081",
+   "https://x.wild.test/path/1": "HTTPS tls.proxy.test:443",
+   "https://wild.test/path/1": "HTTPS tls.proxy.test:443",
+   "http://alt.test/anything": "SOCKS s4.proxy.test:1081",
+   "http://h1.example.com/": "SOCKS s4.proxy.test:1081",
+   "http://h2.example.org/": "SOCKS s4.proxy.test:1081",
+   "http://a.b.example.com/": "SOCKS s4.proxy.test:1081",
+   "http://example.com/": "SOCKS s4.proxy.test:1081",
+   "http://example.org/": "SOCKS s4.proxy.test:1081",
+   "http://sub.example.org/": "SOCKS s4.proxy.test:1081",
+   "http://plain.test/": "SOCKS s4.proxy.test:1081",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "SOCKS s4.proxy.test:1081",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "SOCKS s4.proxy.test:1081",
+   "http://needle.test/": "SOCKS s4.proxy.test:1081",
+   "http://host.test/needle": "SOCKS s4.proxy.test:1081",
+   "https://host.test/needle": "HTTPS tls.proxy.test:443",
+   "http://192.168.1.77/": "SOCKS s4.proxy.test:1081",
+   "http://192.168.2.77/": "SOCKS s4.proxy.test:1081",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "SOCKS s4.proxy.test:1081",
+   "http://a.b.c.d.e.test/": "SOCKS s4.proxy.test:1081",
+   "http://x.listed.test/": "SOCKS s4.proxy.test:1081",
+   "http://x.kw.test/": "SOCKS s4.proxy.test:1081",
+   "http://ur.test/z": "SOCKS s4.proxy.test:1081",
+   "http://172.20.0.1/": "SOCKS s4.proxy.test:1081",
+   "http://blocked.test/": "SOCKS s4.proxy.test:1081",
+   "http://allowed.blocked.test/": "SOCKS s4.proxy.test:1081",
+   "https://exact.test/start/x": "HTTPS tls.proxy.test:443",
+   "https://exact.test/other": "HTTPS tls.proxy.test:443",
+   "http://rx7.test/": "SOCKS s4.proxy.test:1081",
+   "http://keywordish.test/some": "SOCKS s4.proxy.test:1081",
+   "http://viapac.test/": "SOCKS s4.proxy.test:1081",
+   "ftp://files.test/": "SOCKS5 beta.proxy.test:1080",
+   "wss://socket.example.com/chat": "SOCKS5 beta.proxy.test:1080"
+  },
+  "switchy": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.kw.test/": "SOCKS s4.proxy.test:1081",
+   "http://ur.test/z": "PROXY alpha.proxy.test:3128",
+   "http://172.20.0.1/": "SOCKS s4.proxy.test:1081",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "autoproxy": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "SOCKS s4.proxy.test:1081",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "HTTPS tls.proxy.test:443",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "SOCKS s4.proxy.test:1081",
+   "http://keywordish.test/some": "SOCKS s4.proxy.test:1081",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "mixed": {
+   "http://re.test/a1": "PROXY alpha.proxy.test:3128",
+   "https://re.test/b22": "PROXY alpha.proxy.test:3128",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "HTTPS tls.proxy.test:443",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "SOCKS s4.proxy.test:1081",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "SOCKS s4.proxy.test:1081",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.kw.test/": "SOCKS s4.proxy.test:1081",
+   "http://ur.test/z": "PROXY alpha.proxy.test:3128",
+   "http://172.20.0.1/": "SOCKS s4.proxy.test:1081",
+   "http://blocked.test/": "SOCKS s4.proxy.test:1081",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_true": {
+   "http://re.test/a1": "PROXY alpha.proxy.test:3128",
+   "https://re.test/b22": "PROXY alpha.proxy.test:3128",
+   "http://re.test/c1": "PROXY alpha.proxy.test:3128",
+   "https://x.wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "https://wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "http://alt.test/anything": "PROXY alpha.proxy.test:3128",
+   "http://h1.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://h2.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.org/": "PROXY alpha.proxy.test:3128",
+   "http://sub.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://plain.test/": "PROXY alpha.proxy.test:3128",
+   "http://localhost/": "PROXY alpha.proxy.test:3128",
+   "http://intranet/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test:8080/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test/": "PROXY alpha.proxy.test:3128",
+   "http://10.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://11.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://needle.test/": "PROXY alpha.proxy.test:3128",
+   "http://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "https://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "http://192.168.1.77/": "PROXY alpha.proxy.test:3128",
+   "http://192.168.2.77/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db8::1]/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db9::1]/": "PROXY alpha.proxy.test:3128",
+   "http://one.test/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.c.d.e.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.listed.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.kw.test/": "PROXY alpha.proxy.test:3128",
+   "http://ur.test/z": "PROXY alpha.proxy.test:3128",
+   "http://172.20.0.1/": "PROXY alpha.proxy.test:3128",
+   "http://blocked.test/": "PROXY alpha.proxy.test:3128",
+   "http://allowed.blocked.test/": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/start/x": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/other": "PROXY alpha.proxy.test:3128",
+   "http://rx7.test/": "PROXY alpha.proxy.test:3128",
+   "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
+   "http://viapac.test/": "PROXY alpha.proxy.test:3128",
+   "ftp://files.test/": "PROXY alpha.proxy.test:3128",
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+  },
+  "c_false": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_urlRegex": {
+   "http://re.test/a1": "PROXY alpha.proxy.test:3128",
+   "https://re.test/b22": "PROXY alpha.proxy.test:3128",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_urlWildcard": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "PROXY alpha.proxy.test:3128",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_hostRegex": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://h2.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_hostWildcard": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+  },
+  "c_hostWildcardStrict": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://plain.test/": "PROXY alpha.proxy.test:3128",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_bypassLocal": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "PROXY alpha.proxy.test:3128",
+   "http://intranet/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db9::1]/": "PROXY alpha.proxy.test:3128",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_bypassPort": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_bypassCidr": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_keyword": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "PROXY alpha.proxy.test:3128",
+   "http://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_ip4": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "PROXY alpha.proxy.test:3128",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_ip6": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "DIRECT",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "DIRECT",
+   "http://11.1.2.3/": "DIRECT",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "DIRECT",
+   "http://192.168.2.77/": "DIRECT",
+   "http://[2001:db8::1]/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "DIRECT",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_levels": {
+   "http://re.test/a1": "DIRECT",
+   "https://re.test/b22": "DIRECT",
+   "http://re.test/c1": "DIRECT",
+   "https://x.wild.test/path/1": "DIRECT",
+   "https://wild.test/path/1": "DIRECT",
+   "http://alt.test/anything": "DIRECT",
+   "http://h1.example.com/": "DIRECT",
+   "http://h2.example.org/": "DIRECT",
+   "http://a.b.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.com/": "DIRECT",
+   "http://example.org/": "DIRECT",
+   "http://sub.example.org/": "DIRECT",
+   "http://plain.test/": "DIRECT",
+   "http://localhost/": "DIRECT",
+   "http://intranet/": "DIRECT",
+   "http://bypass.test:8080/": "DIRECT",
+   "http://bypass.test/": "DIRECT",
+   "http://10.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://11.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://needle.test/": "DIRECT",
+   "http://host.test/needle": "DIRECT",
+   "https://host.test/needle": "DIRECT",
+   "http://192.168.1.77/": "PROXY alpha.proxy.test:3128",
+   "http://192.168.2.77/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db8::1]/": "DIRECT",
+   "http://[2001:db9::1]/": "DIRECT",
+   "http://one.test/": "DIRECT",
+   "http://a.b.c.d.e.test/": "DIRECT",
+   "http://x.listed.test/": "DIRECT",
+   "http://x.kw.test/": "DIRECT",
+   "http://ur.test/z": "DIRECT",
+   "http://172.20.0.1/": "PROXY alpha.proxy.test:3128",
+   "http://blocked.test/": "DIRECT",
+   "http://allowed.blocked.test/": "DIRECT",
+   "https://exact.test/start/x": "DIRECT",
+   "https://exact.test/other": "DIRECT",
+   "http://rx7.test/": "DIRECT",
+   "http://keywordish.test/some": "DIRECT",
+   "http://viapac.test/": "DIRECT",
+   "ftp://files.test/": "DIRECT",
+   "wss://socket.example.com/chat": "DIRECT"
+  },
+  "c_weekday": {
+   "http://re.test/a1": "PROXY alpha.proxy.test:3128",
+   "https://re.test/b22": "PROXY alpha.proxy.test:3128",
+   "http://re.test/c1": "PROXY alpha.proxy.test:3128",
+   "https://x.wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "https://wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "http://alt.test/anything": "PROXY alpha.proxy.test:3128",
+   "http://h1.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://h2.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.org/": "PROXY alpha.proxy.test:3128",
+   "http://sub.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://plain.test/": "PROXY alpha.proxy.test:3128",
+   "http://localhost/": "PROXY alpha.proxy.test:3128",
+   "http://intranet/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test:8080/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test/": "PROXY alpha.proxy.test:3128",
+   "http://10.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://11.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://needle.test/": "PROXY alpha.proxy.test:3128",
+   "http://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "https://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "http://192.168.1.77/": "PROXY alpha.proxy.test:3128",
+   "http://192.168.2.77/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db8::1]/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db9::1]/": "PROXY alpha.proxy.test:3128",
+   "http://one.test/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.c.d.e.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.listed.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.kw.test/": "PROXY alpha.proxy.test:3128",
+   "http://ur.test/z": "PROXY alpha.proxy.test:3128",
+   "http://172.20.0.1/": "PROXY alpha.proxy.test:3128",
+   "http://blocked.test/": "PROXY alpha.proxy.test:3128",
+   "http://allowed.blocked.test/": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/start/x": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/other": "PROXY alpha.proxy.test:3128",
+   "http://rx7.test/": "PROXY alpha.proxy.test:3128",
+   "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
+   "http://viapac.test/": "PROXY alpha.proxy.test:3128",
+   "ftp://files.test/": "PROXY alpha.proxy.test:3128",
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+  },
+  "c_time": {
+   "http://re.test/a1": "PROXY alpha.proxy.test:3128",
+   "https://re.test/b22": "PROXY alpha.proxy.test:3128",
+   "http://re.test/c1": "PROXY alpha.proxy.test:3128",
+   "https://x.wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "https://wild.test/path/1": "PROXY alpha.proxy.test:3128",
+   "http://alt.test/anything": "PROXY alpha.proxy.test:3128",
+   "http://h1.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://h2.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.com/": "PROXY alpha.proxy.test:3128",
+   "http://example.org/": "PROXY alpha.proxy.test:3128",
+   "http://sub.example.org/": "PROXY alpha.proxy.test:3128",
+   "http://plain.test/": "PROXY alpha.proxy.test:3128",
+   "http://localhost/": "PROXY alpha.proxy.test:3128",
+   "http://intranet/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test:8080/": "PROXY alpha.proxy.test:3128",
+   "http://bypass.test/": "PROXY alpha.proxy.test:3128",
+   "http://10.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://11.1.2.3/": "PROXY alpha.proxy.test:3128",
+   "http://needle.test/": "PROXY alpha.proxy.test:3128",
+   "http://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "https://host.test/needle": "PROXY alpha.proxy.test:3128",
+   "http://192.168.1.77/": "PROXY alpha.proxy.test:3128",
+   "http://192.168.2.77/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db8::1]/": "PROXY alpha.proxy.test:3128",
+   "http://[2001:db9::1]/": "PROXY alpha.proxy.test:3128",
+   "http://one.test/": "PROXY alpha.proxy.test:3128",
+   "http://a.b.c.d.e.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.listed.test/": "PROXY alpha.proxy.test:3128",
+   "http://x.kw.test/": "PROXY alpha.proxy.test:3128",
+   "http://ur.test/z": "PROXY alpha.proxy.test:3128",
+   "http://172.20.0.1/": "PROXY alpha.proxy.test:3128",
+   "http://blocked.test/": "PROXY alpha.proxy.test:3128",
+   "http://allowed.blocked.test/": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/start/x": "PROXY alpha.proxy.test:3128",
+   "https://exact.test/other": "PROXY alpha.proxy.test:3128",
+   "http://rx7.test/": "PROXY alpha.proxy.test:3128",
+   "http://keywordish.test/some": "PROXY alpha.proxy.test:3128",
+   "http://viapac.test/": "PROXY alpha.proxy.test:3128",
+   "ftp://files.test/": "PROXY alpha.proxy.test:3128",
+   "wss://socket.example.com/chat": "PROXY alpha.proxy.test:3128"
+  }
+ },
+ "webext": {
+  "sent": [
+   {
+    "event": "proxyScriptLoaded"
+   },
+   {
+    "event": "proxyScriptLog",
+    "message": "Warning: Unsupported profile: PacProfile",
+    "level": "warn"
+   },
+   {
+    "event": "proxyScriptLog",
+    "message": "Warning: Unsupported profile: PacProfile",
+    "level": "warn"
+   }
+  ],
+  "results": {
+   "mixed": {
+    "http://re.test/a1": [
+     {
+      "type": "http",
+      "host": "alpha.proxy.test",
+      "port": 3128
+     }
+    ],
+    "https://re.test/b22": [
+     {
+      "type": "http",
+      "host": "alpha.proxy.test",
+      "port": 3128
+     }
+    ],
+    "http://re.test/c1": "DIRECT",
+    "https://x.wild.test/path/1": [
+     {
+      "type": "https",
+      "host": "tls.proxy.test",
+      "port": 443
+     }
+    ],
+    "https://wild.test/path/1": "DIRECT",
+    "http://alt.test/anything": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://h1.example.com/": "DIRECT",
+    "http://h2.example.org/": "DIRECT",
+    "http://a.b.example.com/": "DIRECT",
+    "http://example.com/": "DIRECT",
+    "http://example.org/": "DIRECT",
+    "http://sub.example.org/": "DIRECT",
+    "http://plain.test/": "DIRECT",
+    "http://localhost/": "DIRECT",
+    "http://intranet/": "DIRECT",
+    "http://bypass.test:8080/": "DIRECT",
+    "http://bypass.test/": "DIRECT",
+    "http://10.1.2.3/": "DIRECT",
+    "http://11.1.2.3/": "DIRECT",
+    "http://needle.test/": "DIRECT",
+    "http://host.test/needle": "DIRECT",
+    "https://host.test/needle": "DIRECT",
+    "http://192.168.1.77/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://192.168.2.77/": "DIRECT",
+    "http://[2001:db8::1]/": [
+     {
+      "type": "direct"
+     }
+    ],
+    "http://[2001:db9::1]/": "DIRECT",
+    "http://one.test/": "DIRECT",
+    "http://a.b.c.d.e.test/": "DIRECT",
+    "http://x.listed.test/": [
+     {
+      "type": "http",
+      "host": "alpha.proxy.test",
+      "port": 3128
+     }
+    ],
+    "http://x.kw.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://ur.test/z": [
+     {
+      "type": "http",
+      "host": "alpha.proxy.test",
+      "port": 3128
+     }
+    ],
+    "http://172.20.0.1/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://blocked.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://allowed.blocked.test/": "DIRECT",
+    "https://exact.test/start/x": "DIRECT",
+    "https://exact.test/other": "DIRECT",
+    "http://rx7.test/": "DIRECT",
+    "http://keywordish.test/some": "DIRECT",
+    "http://viapac.test/": "DIRECT",
+    "ftp://files.test/": "DIRECT",
+    "wss://socket.example.com/chat": "DIRECT"
+   },
+   "beta": {
+    "http://re.test/a1": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "https://re.test/b22": [
+     {
+      "type": "https",
+      "host": "tls.proxy.test",
+      "port": 443
+     }
+    ],
+    "http://re.test/c1": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "https://x.wild.test/path/1": [
+     {
+      "type": "https",
+      "host": "tls.proxy.test",
+      "port": 443
+     }
+    ],
+    "https://wild.test/path/1": [
+     {
+      "type": "https",
+      "host": "tls.proxy.test",
+      "port": 443
+     }
+    ],
+    "http://alt.test/anything": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://h1.example.com/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://h2.example.org/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://a.b.example.com/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://example.com/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://example.org/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://sub.example.org/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://plain.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://localhost/": [
+     {
+      "type": "direct"
+     }
+    ],
+    "http://intranet/": [
+     {
+      "type": "direct"
+     }
+    ],
+    "http://bypass.test:8080/": [
+     {
+      "type": "direct"
+     }
+    ],
+    "http://bypass.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://10.1.2.3/": [
+     {
+      "type": "direct"
+     }
+    ],
+    "http://11.1.2.3/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://needle.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://host.test/needle": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "https://host.test/needle": [
+     {
+      "type": "https",
+      "host": "tls.proxy.test",
+      "port": 443
+     }
+    ],
+    "http://192.168.1.77/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://192.168.2.77/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://[2001:db8::1]/": [
+     {
+      "type": "direct"
+     }
+    ],
+    "http://[2001:db9::1]/": [
+     {
+      "type": "direct"
+     }
+    ],
+    "http://one.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://a.b.c.d.e.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://x.listed.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://x.kw.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://ur.test/z": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://172.20.0.1/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://blocked.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://allowed.blocked.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "https://exact.test/start/x": [
+     {
+      "type": "https",
+      "host": "tls.proxy.test",
+      "port": 443
+     }
+    ],
+    "https://exact.test/other": [
+     {
+      "type": "https",
+      "host": "tls.proxy.test",
+      "port": 443
+     }
+    ],
+    "http://rx7.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://keywordish.test/some": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "http://viapac.test/": [
+     {
+      "type": "socks4",
+      "host": "s4.proxy.test",
+      "port": 1081
+     }
+    ],
+    "ftp://files.test/": [
+     {
+      "type": "socks",
+      "host": "beta.proxy.test",
+      "port": 1080,
+      "proxyDNS": true
+     }
+    ],
+    "wss://socket.example.com/chat": [
+     {
+      "type": "socks",
+      "host": "beta.proxy.test",
+      "port": 1080,
+      "proxyDNS": true
+     }
+    ]
+   }
+  }
+ }
+}

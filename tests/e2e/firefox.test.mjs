@@ -108,15 +108,19 @@ test('custom CSS cannot make a page load anything in Firefox', { skip, timeout: 
 
 for (const allowed of [true, false]) {
   const shows = allowed ? 'the profiles' : 'what to allow';
+  const wanted = allowed ? /auto switch/i : /private browsing/i;
   test(`the popup in Firefox shows ${shows}`, { skip, timeout: 30000 }, async (t) => {
     const { dir, load, inPage } = await start(t);
     install(dir, { manifest: 'manifest-firefox.json' });
     await load(allowed);
+    // Right after installing, the popup may have to wait for the background script and ask again.
     const seen = await inPage('popup.html', `
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      for (let i = 0; i < 150 && !/${wanted.source}/i.test(document.body.innerText); i += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
       return { popup: await browser.action.getPopup({}), text: document.body.innerText };`,
     allowed ? 'popup.html' : 'popup/grant_permissions.html');
     assert.match(seen.popup, /\/popup\.html$/);
-    assert.match(seen.text, allowed ? /auto switch/i : /private browsing/i);
+    assert.match(seen.text, wanted);
   });
 }

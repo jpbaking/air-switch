@@ -4,7 +4,7 @@
 - Goal ID: 20261229-airswitch-2-2
 - Outcome: AirSwitch 2.2.0 contains every fix, feature and cleanup from the 2026-12-29 review and is ready to release.
 - Done when: every phase is done, the full verification passes, and both manifests say 2.2.0.
-- Goal status: awaiting-acceptance
+- Goal status: completed
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
 - Last completed phase: phase-0007
 
@@ -33,9 +33,9 @@
 - [done] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: all phases done, review passed
-- Next role: planner
-- Next action: owner reviews the pull request; merge, tag and store release only when the owner asks
+- Current position: completed
+- Next role: none
+- Next action: none
 - Last verified evidence: phase-0007: both manifests 2.2.0; 10 screenshots retaken and looked at; update from the released 2.1.0 keeps all 16 settings incl. passwords and custom CSS in Chromium and Firefox; found and fixed a crash of the options page when a rule changes its condition type (phase 4 code) and texts promising removed online features; full verification exit 0: 147 pac, 134 web, 635 agentic (98.7% lines, 94.4% branches), 19 bundle, 15 chromium, 5 firefox, 1 update, audit, release
 - Blockers: none
 
@@ -64,3 +64,4 @@
 - phase-0007 started
 - phase-0007 done
 - Gate D review passed after one fix
+- owner accepted the result and asked for the release; branch is published, so commits are kept and squash-merged

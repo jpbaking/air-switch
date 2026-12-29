@@ -944,27 +944,22 @@ msgid "options_profileTypePacProfile"
 msgstr "PAC Profil"
 
 msgid "options_profileDescPacProfile"
-msgstr "Volba proxy pomocí skriptu PAC online nebo místní."
+msgstr "Volba proxy pomocí skriptu PAC."
 
 msgid "options_profileDescMorePacProfile"
-msgstr ""
-"Budete potřebovat pouze to máte PAC skript nebo URL k němu. Nesnažte se "
-"vytvořit jeden, pokud nemáte znalosti o PAC."
+msgstr "Budete potřebovat pouze to máte PAC skript. Nesnažte se vytvořit jeden, pokud nemáte znalosti o PAC."
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "Přepnout profil"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"Použití různých profilů automaticky na různých podmínkách domén nebo vzory.\n"
-" Můžete také importovat pravidla zveřejněny online pro snadnější přepínání. ("
-"Nahrazuje automatické přepínání režimu + seznam pravidlo.)"
+msgstr "Použití různých profilů automaticky na různých podmínkách domén nebo vzory.\n (Nahrazuje automatické přepínání režimu + seznam pravidlo.)"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "Pravidla seznamu profilu"
 
 msgid "options_profileDescRuleListProfile"
-msgstr "Opětovné použití on-line sbírku podmínek vydané ostatní."
+msgstr "Použití seznamu podmínek, který vložíte jako text."
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "Virtuální profil"

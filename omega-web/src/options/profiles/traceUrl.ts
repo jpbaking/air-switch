@@ -1,6 +1,7 @@
 import { getOmegaPac } from '../../lib/pac';
 import type { OmegaCondition, OmegaOptions, OmegaProfile, OmegaRule, SwitchProfile } from '../../lib/types';
 import { deepClone } from '../helpers';
+import { conditionText } from './hiddenRules';
 
 export interface TraceStep {
   profileName: string;
@@ -55,6 +56,12 @@ export function traceUrl(
   while (profile && !visited.has(profile.name)) {
     visited.add(profile.name);
     if (profile.profileType === 'DirectProfile') return { ...trace, result: 'DIRECT' };
+    // A rule without a value can't match yet, and OmegaPac can't read it.
+    for (const rule of (profile as SwitchProfile).rules ?? []) {
+      if (conditionText(rule.condition) === undefined) {
+        rule.condition = { conditionType: 'FalseCondition' };
+      }
+    }
     const match = pac.Profiles.match(profile, request) as MatchResult;
     if (!match) return trace;
     if (!Array.isArray(match)) {

@@ -6,7 +6,7 @@
 - Done when: every phase is done, the full verification passes, and both manifests say 2.2.0.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0006
+- Last completed phase: phase-0007
 
 ## Execution
 - Execution mode: solo
@@ -30,13 +30,13 @@
 - [done] phase-0004 — Add the rule tester, search and warnings
 - [done] phase-0005 — Add profile shortcuts and trim what ships
 - [done] phase-0006 — Ship Spanish and Ukrainian and correct the docs
-- [ongoing] phase-0007 — Prepare release 2.2.0
+- [done] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0007 ongoing
+- Current position: phase-0007 done
 - Next role: planner
-- Next action: finish phase-0007
-- Last verified evidence: phase-0006: es and uk complete with the same placeholders, tags and links as English, broken markup in shipped languages is tested; README names the 8 languages; all links and anchors answer; GitHub Issues enabled; features, shortcuts, passwords and CSP documented; all suites pass (19 bundle, 14 chromium, 5 firefox, 1 update, 134 web, 631 agentic, 147 pac)
+- Next action: Gate D review
+- Last verified evidence: phase-0007: both manifests 2.2.0; 10 screenshots retaken and looked at; update from the released 2.1.0 keeps all 16 settings incl. passwords and custom CSS in Chromium and Firefox; found and fixed a crash of the options page when a rule changes its condition type (phase 4 code) and texts promising removed online features; full verification exit 0: 147 pac, 134 web, 635 agentic (98.7% lines, 94.4% branches), 19 bundle, 15 chromium, 5 firefox, 1 update, audit, release
 - Blockers: none
 
 ## Review
@@ -62,3 +62,4 @@
 - phase-0006 started
 - phase-0006 done
 - phase-0007 started
+- phase-0007 done

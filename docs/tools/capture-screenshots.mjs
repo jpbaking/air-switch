@@ -24,6 +24,8 @@ const ctx = await chromium.launchPersistentContext(userDataDir, {
   args: [`--disable-extensions-except=${extDir}`, `--load-extension=${extDir}`],
 });
 
+ctx.setDefaultTimeout(10000);
+
 let [sw] = ctx.serviceWorkers();
 if (!sw) sw = await ctx.waitForEvent('serviceworker');
 const id = new URL(sw.url()).host;
@@ -174,7 +176,7 @@ const extraRules = [
 for (const rule of extraRules) {
   await page.getByRole('button', { name: /add condition/i }).click();
   await wait(150);
-  const rows = page.locator('tr[data-testid^="switch-rule-"]');
+  const rows = page.locator('tr[data-testid^="switch-rule-"]').filter({ has: page.locator('select') });
   const lastRow = rows.last();
   await lastRow.locator('select').first().selectOption({ label: rule.type });
   await wait(100);
@@ -190,11 +192,23 @@ for (const rule of extraRules) {
 }
 await page.evaluate(() => document.activeElement?.blur());
 await highlight(page, 'table[data-testid="switch-rules"]');
+await page.mouse.move(0, 0);
+await page.evaluate(() => {
+  // Below the rule tester, so that every rule and the Default row are in the picture.
+  const rules = document.querySelector('table[data-testid="switch-rules"]').closest('.as-card');
+  window.scrollBy(0, rules.getBoundingClientRect().top - 24);
+});
 await shot(page, '04-auto-switch');
 await clearHighlights(page);
 
 // Apply all changes so the popup and other pages reflect the saved profiles.
 await applyChanges();
+
+// Try a URL: the row that matches is marked.
+await page.getByLabel('URL to try').fill('https://wiki.example.com/start');
+await page.evaluate(() => document.activeElement?.blur());
+await page.evaluate(() => window.scrollTo(0, 0));
+await shot(page, '09-try-a-url');
 
 // Import / Export.
 await go('io');
@@ -210,6 +224,20 @@ for (const label of [/make backup/i, /restore from file/i]) {
 }
 await shot(page, '06-import-export');
 await clearHighlights(page);
+
+// What a backup holds, before it replaces the settings.
+const backup = await page.evaluate(
+  () => new Promise((done) => chrome.runtime.sendMessage({ method: 'getAll', args: [] }, done))
+);
+await page.getByTestId('restore-local-file').setInputFiles({
+  name: 'AirSwitchOptions.bak',
+  mimeType: 'text/plain',
+  buffer: Buffer.from(JSON.stringify(backup.result)),
+});
+await dialog.waitFor({ state: 'visible' });
+await page.mouse.move(0, 0);
+await shot(page, '10-restore');
+await page.keyboard.press('Escape');
 
 // Interface settings.
 await go('ui');

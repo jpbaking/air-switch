@@ -963,28 +963,22 @@ msgid "options_profileTypePacProfile"
 msgstr "Perfil PAC"
 
 msgid "options_profileDescPacProfile"
-msgstr "Elegir proxies usando un script PAC en línea/local."
+msgstr "Elegir proxies usando un script PAC."
 
 msgid "options_profileDescMorePacProfile"
-msgstr ""
-"Solo necesitarás esto si tienes un script PAC o una URL hacia uno. No "
-"intentes crear uno a menos que tengas conocimiento sobre PAC."
+msgstr "Solo necesitarás esto si tienes un script PAC. No intentes crear uno a menos que tengas conocimiento sobre PAC."
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "Perfil Conmutador"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"Aplicando distintos perfiles automáticamente en diversas condiciones tales "
-"como dominios o patrones.\n"
-" También puedes importar reglas publicadas en línea para un cambio más "
-"fácil. (Reemplaza el modo AutoSwitch + Lista de Reglas.)"
+msgstr "Aplicando distintos perfiles automáticamente en diversas condiciones tales como dominios o patrones.\n (Reemplaza el modo AutoSwitch + Lista de Reglas.)"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "Perfil de Lista de Reglas"
 
 msgid "options_profileDescRuleListProfile"
-msgstr "Reusando una colección en línea de condiciones publicadas por otros."
+msgstr "Reutilizar una lista de condiciones que pegas como texto."
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "Perfil Virtual"

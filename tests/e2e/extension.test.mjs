@@ -59,6 +59,7 @@ before(async () => {
     channel: 'chromium',
     args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`],
   });
+  context.setDefaultTimeout(10000);
   worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
   worker.on('console', (m) => m.type() === 'error' && problems.push(`worker: ${m.text()}`));
   base = `chrome-extension://${new URL(worker.url()).host}`;
@@ -86,6 +87,19 @@ test('the options page saves a proxy server', async () => {
     const all = await new Promise((r) => chrome.runtime.sendMessage({ method: 'getAll', args: [] }, r));
     return all.result['+proxy'].fallbackProxy.port === port;
   }, proxyPort, { timeout: 5000 }));
+});
+
+test('a new rule can change its condition type', async () => {
+  await send('setState', { 'web.switchGuide': 'shown' });
+  await options.goto(`${base}/options.html#/profile/auto%20switch`);
+  await options.getByLabel('URL to try').fill('http://www.example.com/');
+  await options.getByRole('button', { name: /add condition/i }).click();
+  const row = options.locator('tr[data-testid^="switch-rule-"]').last();
+  for (const label of ['IP / CIDR', 'Host wildcard', 'IP / CIDR', 'URL regex']) {
+    await row.locator('select').first().selectOption({ label });
+  }
+  await row.locator('input[type="text"]').first().fill('^http://new\\.test/', { timeout: 5000 });
+  await options.getByRole('button', { name: /discard changes/i }).click();
 });
 
 test('a fixed profile sends traffic through the proxy', async () => {

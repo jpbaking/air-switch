@@ -843,28 +843,22 @@ msgid "options_profileTypePacProfile"
 msgstr "PAC Profile"
 
 msgid "options_profileDescPacProfile"
-msgstr "Choosing proxies using an online/local PAC script."
+msgstr "Choosing proxies using a PAC script."
 
 msgid "options_profileDescMorePacProfile"
-msgstr ""
-"You will only need this if you have a PAC script or a URL to it. Don't "
-"create one unless you are familiar with PAC scripts."
+msgstr "You will only need this if you have a PAC script. Don't create one unless you are familiar with PAC scripts."
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "Switch Profile"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"Applying different profiles automatically on various conditions such as "
-"domains or patterns.\n"
-" You can also import rules published online for easier switching. (Replaces "
-"AutoSwitch mode + Rule List.)"
+msgstr "Applying different profiles automatically on various conditions such as domains or patterns.\n (Replaces AutoSwitch mode + Rule List.)"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "Rule List Profile"
 
 msgid "options_profileDescRuleListProfile"
-msgstr "Reusing an online collection of conditions published by others."
+msgstr "Reusing a list of conditions that you paste as text."
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "Virtual Profile"

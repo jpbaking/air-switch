@@ -885,26 +885,22 @@ msgid "options_profileTypePacProfile"
 msgstr "PAC профіль"
 
 msgid "options_profileDescPacProfile"
-msgstr "Вибирає проксі за допомогою онлайн- або локального PAC-скрипту."
+msgstr "Вибирає проксі за допомогою PAC-скрипту."
 
 msgid "options_profileDescMorePacProfile"
-msgstr "Це потрібно лише тоді, коли у вас є PAC-скрипт або його URL-адреса. Не створюйте такий профіль, якщо не знайомі з PAC-скриптами."
+msgstr "Це потрібно лише тоді, коли у вас є PAC-скрипт. Не створюйте такий профіль, якщо не знайомі з PAC-скриптами."
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "Профіль перемикання"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"Автоматичне застосування різних профілів в різних умовах, таких як домени "
-"або шаблони.\n"
-"Ви також можете імпортувати опубліковані в онлайн правила для зручнішого "
-"перемикання. (Замінює саморушнє перемикання + список правил.)"
+msgstr "Автоматичне застосування різних профілів в різних умовах, таких як домени або шаблони.\n(Замінює саморушнє перемикання + список правил.)"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "Профіль списку правил"
 
 msgid "options_profileDescRuleListProfile"
-msgstr "Використовує онлайн-набір умов, опублікований іншими."
+msgstr "Використання списку умов, який ви вставляєте як текст."
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "Віртуальний профіль"

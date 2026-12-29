@@ -90,6 +90,8 @@ Type an address under **Try a URL** to see which rule matches it and which proxy
 
 A rule marked **Never used** can't match, because a rule above it already covers it. In a long list, **Search rules** shows only the rules that contain a text.
 
+![A URL typed under Try a URL, with the rule that matches it marked in the list](images/09-try-a-url.png)
+
 Tips:
 
 - **IP / CIDR** accepts `10.0.0.0/8`, `192.168.1.1` or `fc00::/7`. It matches URLs that use a literal IP address, not domain names.
@@ -102,6 +104,8 @@ Under **Import/Export**, click **Make backup** to save a `.bak` file to your com
 
 - A backup holds your proxy passwords, and anyone who opens the file can read them. Clear **Include proxy passwords** to leave them out.
 - A restore replaces all your settings, so AirSwitch shows what the backup holds and asks first. If you change your mind, click **Undo last restore**.
+
+![The question before a restore, with the number of profiles and rules in the backup](images/10-restore.png)
 
 ![Import/Export page with backup and restore buttons](images/06-import-export.png)
 

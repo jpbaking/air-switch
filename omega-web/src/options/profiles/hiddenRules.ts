@@ -10,10 +10,19 @@ function hostPatterns(condition: OmegaCondition): string[] {
     .map((pattern) => (pattern.startsWith('.') ? '*' + pattern : pattern));
 }
 
-/** A new rule has no value yet, and its text would equal that of the next new rule. */
-function isComplete(condition: OmegaCondition, text: string): boolean {
-  if ('pattern' in condition && !condition.pattern) return false;
-  return !/undefined|NaN/.test(text) || !!condition.pattern;
+const NEEDS_PATTERN = /^(HostWildcard|HostRegex|UrlWildcard|UrlRegex|Keyword|Bypass)Condition$/;
+
+/**
+ * The condition as text, or undefined while a value is missing: a new rule has none yet, nor has one
+ * whose type was just changed. OmegaPac expects complete conditions and can throw on others.
+ */
+export function conditionText(condition: OmegaCondition): string | undefined {
+  // The other types can still hold the pattern of the type the rule had before.
+  const needsPattern = NEEDS_PATTERN.test(condition.conditionType);
+  if (needsPattern && !condition.pattern) return undefined;
+  const text = getOmegaPac()?.Conditions.str(condition);
+  // Like "HostLevels: undefined~undefined".
+  return !needsPattern && /undefined|NaN/.test(text ?? '') ? undefined : text;
 }
 
 /** Remembers the host patterns of earlier rules, to find those that include a later pattern. */
@@ -68,8 +77,8 @@ export function findHiddenRules(rules: OmegaRule[]): Map<number, number> {
   rules.forEach(({ condition }, index) => {
     const { conditionType } = condition;
     if (conditionType === 'FalseCondition' || conditionType === 'NeverCondition') return;
-    const text = conditions.str(condition);
-    if (!isComplete(condition, text)) return;
+    const text = conditionText(condition);
+    if (text === undefined) return;
     const candidates = [matchesAll, texts.get(text)];
     const isHost = conditionType === 'HostWildcardCondition';
     const patterns = isHost ? hostPatterns(condition) : [];

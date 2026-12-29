@@ -19,7 +19,7 @@ import { useOptions } from '../OptionsContext';
 import { deepClone, profileByName } from '../helpers';
 import { RuleRemoveConfirmModal } from '../modals/RuleRemoveConfirmModal';
 import { RuleResetConfirmModal } from '../modals/RuleResetConfirmModal';
-import { findHiddenRules } from './hiddenRules';
+import { conditionText, findHiddenRules } from './hiddenRules';
 import { RuleTester } from './RuleTester';
 import {
   getSwitchyRuleList,
@@ -68,7 +68,7 @@ export function newRuleFor(rules: OmegaRule[], defaultProfileName: string): Omeg
 function ruleText(rule: OmegaRule): string {
   const { _savedCondition, note } = rule as RuleWithNote & { _savedCondition?: OmegaRule['condition'] };
   const condition = _savedCondition ?? rule.condition;
-  const text = condition.pattern ?? getOmegaPac()?.Conditions.str(condition) ?? '';
+  const text = condition.pattern ?? conditionText(condition) ?? '';
   return [text, dispName(rule.profileName), note ?? ''].join('\n').toLowerCase();
 }
 

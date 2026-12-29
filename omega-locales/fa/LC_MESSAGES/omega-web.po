@@ -946,28 +946,22 @@ msgid "options_profileTypePacProfile"
 msgstr "پرفایل PAC"
 
 msgid "options_profileDescPacProfile"
-msgstr "انتخاب پروکسی ها از طریق اسکریپ PAC آنلاین/محلی ."
+msgstr "انتخاب پروکسی ها از طریق اسکریپت PAC ."
 
 msgid "options_profileDescMorePacProfile"
-msgstr ""
-"شما در صورتی که یک اسکریپت PAC یا آدرس مرجوعه به آن را دارید نیازمند این "
-"میشوید .درصورت عدم آشنایی با PAC تلاش برای ساخت یک نمونه نکنید ."
+msgstr "شما در صورتی که یک اسکریپت PAC دارید نیازمند این میشوید .درصورت عدم آشنایی با PAC تلاش برای ساخت یک نمونه نکنید ."
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "پروفایل متغیر"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"اعمال پروفایل های مختلف به صورت خودکار بر روی شروط گوناگون از جمله دامنه یا "
-"الگو ها .\n"
-" شما میتوانید از قوانین منتظر شده ی آنلاین برای جا به جایی راحتر بین پروفایل "
-"نیز استفاده کنید ( جایگزین مود AutoSwitch + لیست قوانین .)"
+msgstr "اعمال پروفایل های مختلف به صورت خودکار بر روی شروط گوناگون از جمله دامنه یا الگو ها .\n ( جایگزین مود AutoSwitch + لیست قوانین .)"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "پروفایل لیست پروفایل"
 
 msgid "options_profileDescRuleListProfile"
-msgstr "استفاده ی مجدد از مجموعه ی قوانین آنلاین منتشر شده توسط دیگران ."
+msgstr "استفاده از لیستی از شروط که به صورت متن وارد می کنید."
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "پروفایل مجازی"

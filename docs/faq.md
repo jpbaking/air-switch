@@ -49,7 +49,7 @@ Go to **Import/Export**:
 A restore replaces **all** your current profiles, rules and settings. AirSwitch first shows how many profiles and rules the backup holds and asks you to confirm. It also keeps a copy of the settings you had, on this device only. To go back to them, click **Undo last restore**.
 
 ## Are my proxy passwords in the backup file?
-Yes, unless you turn them off. Anyone who opens the file can read them, so clear **Include proxy passwords** before you click **Make backup** if you want to share the file or store it somewhere others can reach. After you restore a backup without passwords, enter them again in each profile.
+Yes, unless you turn them off. Anyone who opens the file can read them. If you want to share the file or keep it where others can reach it, clear **Include proxy passwords** before you click **Make backup**. The checkbox appears once a profile has a password. After you restore a backup without passwords, enter them again in each profile.
 
 ## How do themes work?
 By default, AirSwitch starts in **Auto** mode and follows your operating system's light or dark theme automatically. Under **Options → Theme**, you can switch between **Auto**, **Dark**, **Light**, dozens of bundled **Base16 presets**, or **Custom** CSS (applied to both the options page and the toolbar popup).

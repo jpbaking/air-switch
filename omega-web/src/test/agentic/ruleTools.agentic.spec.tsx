@@ -3,6 +3,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type { OmegaPacGlobal } from '../../lib/pac';
 import type { OmegaCondition, OmegaOptions, OmegaRule, SwitchProfile } from '../../lib/types';
 import { findHiddenRules } from '../../options/profiles/hiddenRules';
+import { advancedConditionTypes } from '../../options/profiles/SwitchRuleRow';
 import { parseTestUrl, traceUrl } from '../../options/profiles/traceUrl';
 import { baseOptions, makeTarget, renderOptions, setHash } from '../options/utils';
 
@@ -39,6 +40,21 @@ const rulesFor = (...conditions: OmegaCondition[]): OmegaRule[] =>
   conditions.map((condition) => ({ condition, profileName: 'work' }));
 const hiddenIn = (...conditions: OmegaCondition[]) =>
   Object.fromEntries(findHiddenRules(rulesFor(...conditions)));
+
+// Changing the type of a rule keeps the values of the old type and has none for the new one.
+const complete: OmegaCondition[] = [
+  host('a.test'), ip('10.0.0.0', 8),
+  { conditionType: 'HostLevelsCondition', minValue: 1, maxValue: 2 },
+  { conditionType: 'WeekdayCondition', startDay: 1, endDay: 5 },
+  { conditionType: 'TimeCondition', startHour: 1, endHour: 5 },
+];
+const typeNames = advancedConditionTypes.flatMap((group) => group.types);
+const unfinished = complete.flatMap((condition) =>
+  typeNames
+    .filter((name) => !(name in { [condition.conditionType]: 1 }))
+    .filter((name) => !(condition.pattern && !/Ip|Levels|Weekday|Time/.test(name)))
+    .map((conditionType) => ({ ...condition, conditionType }))
+);
 
 describe('traceUrl', () => {
   it('agrees with the PAC script for every profile and URL of the bundle tests', () => {
@@ -77,6 +93,17 @@ describe('traceUrl', () => {
     ]);
   });
 
+  it('skips a rule whose value is missing', () => {
+    const options = structuredClone(fixture.options);
+    const profile = options['+c_urlRegex'] as SwitchProfile;
+    profile.rules = rulesFor(...unfinished, host('a.test'));
+    profile.rules.at(-1)!.profileName = 'direct';
+    for (const url of ['http://a.test/', 'https://10.1.2.3/x', 'http://[::1]/']) {
+      const [step] = traceUrl(url, 'c_urlRegex', options, true)!.steps;
+      expect(step.ruleIndex, url).toBe(url.includes('a.test') ? unfinished.length : undefined);
+    }
+  });
+
   it('stops at profiles that refer to each other', () => {
     const loop = (name: string, to: string) => ({
       name, profileType: 'SwitchProfile', defaultProfileName: to, rules: [],
@@ -103,6 +130,17 @@ describe('findHiddenRules', () => {
     expect(hiddenIn({ conditionType: 'IpCondition' }, { conditionType: 'IpCondition' })).toEqual({});
     const off = { conditionType: 'FalseCondition', pattern: '*' };
     expect(hiddenIn(off, off, host('a.com'))).toEqual({});
+  });
+
+  it('says nothing about a rule whose type was just changed', () => {
+    expect(unfinished.length).toBeGreaterThan(30);
+    expect(hiddenIn(...unfinished, ...unfinished)).toEqual({});
+  });
+
+  it('ignores the pattern a rule had before its type was changed', () => {
+    const changed = { ...ip('10.0.0.0', 8), pattern: '' };
+    expect(hiddenIn(changed, ip('10.1.0.0', 16))).toEqual({ 1: 0 });
+    expect(hiddenIn(host('undefined.com'), host('undefined.com'))).toEqual({ 1: 0 });
   });
 
   it('finds what a domain or an IP range includes', () => {
@@ -196,6 +234,18 @@ describe('in the editor', () => {
     await openEditor(['fullUrl', 'socks5Auth']);
     tryUrl('https://five.com/path');
     await waitFor(() => expect(screen.queryByText(/options_testerPathHidden/)).toBeNull());
+  });
+
+  it('survives a change of the condition type', async () => {
+    await openEditor();
+    tryUrl('https://five.com/path');
+    search('com');
+    const type = screen.getByLabelText('options_conditionType #1');
+    for (const value of ['IpCondition', 'HostWildcardCondition', 'UrlRegexCondition', 'UrlWildcardCondition']) {
+      fireEvent.change(type, { target: { value: 'IpCondition' } });
+      fireEvent.change(type, { target: { value } });
+      expect(screen.getByTestId('tester-result')).toHaveTextContent('PROXY 127.0.0.1:8080');
+    }
   });
 
   it('says which rule hides another', async () => {

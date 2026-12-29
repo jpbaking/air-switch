@@ -101,6 +101,10 @@ layout: default
           <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/04-auto-switch.png" width="1280" height="800" alt="The auto switch profile showing host wildcard and IPv4/IPv6 CIDR rules with ON/OFF toggles, sort handles and arrows, per-row clone and note actions, an Edit source code button, and the Default row set to Direct."></div>
           <figcaption><strong>Auto switch rules.</strong> Host wildcards, URL patterns, and IPv4/IPv6 CIDR ranges with per-rule ON/OFF toggles, notes, cloning, and source-code editing. Drag or use the arrows to reorder; the first match wins.</figcaption>
         </figure>
+        <figure class="shot" role="tabpanel" id="spanel-try" aria-labelledby="stab-try">
+          <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/09-try-a-url.png" width="1280" height="800" loading="lazy" alt="The address https://wiki.example.com/start typed under Try a URL. The result reads auto switch, rule 2: *.example.com, proxy, PROXY proxy.example.com:8080, and rule 2 is marked in the list below."></div>
+          <figcaption><strong>Try a URL.</strong> See which rule an address matches and which proxy it gets, before you apply your changes. Nothing is opened or sent.</figcaption>
+        </figure>
         <figure class="shot" role="tabpanel" id="spanel-proxy" aria-labelledby="stab-proxy">
           <div class="window"><div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>AirSwitch options</span></div><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt="A Proxy Profile with protocol HTTP, server proxy.example.com and port 8080 highlighted, profile header actions (Export PAC, Clone, Rename, Delete), a bypass list for local addresses, and the Apply changes button highlighted."></div>
           <figcaption><strong>A proxy in three fields.</strong> Protocol, server, and port, plus optional sign-in, per-scheme servers, one-click profile cloning, and a bypass list. Nothing is saved until you click <strong>Apply changes</strong>.</figcaption>
@@ -119,6 +123,7 @@ layout: default
         </figure>
         <div class="thumbs" role="tablist" aria-label="Screenshots">
           <button type="button" role="tab" class="thumb" id="stab-rules" aria-controls="spanel-rules" aria-selected="true"><img src="images/04-auto-switch.png" width="1280" height="800" loading="lazy" alt=""><span>Auto switch rules</span></button>
+          <button type="button" role="tab" class="thumb" id="stab-try" aria-controls="spanel-try" aria-selected="false"><img src="images/09-try-a-url.png" width="1280" height="800" loading="lazy" alt=""><span>Try a URL</span></button>
           <button type="button" role="tab" class="thumb" id="stab-proxy" aria-controls="spanel-proxy" aria-selected="false"><img src="images/03-proxy-profile.png" width="1280" height="800" loading="lazy" alt=""><span>Proxy profile</span></button>
           <button type="button" role="tab" class="thumb" id="stab-ws" aria-controls="spanel-ws" aria-selected="false"><img src="images/08-websocket-proxy.png" width="1280" height="800" loading="lazy" alt=""><span>WebSocket proxy</span></button>
           <button type="button" role="tab" class="thumb" id="stab-new" aria-controls="spanel-new" aria-selected="false"><img src="images/02-new-profile.png" width="1280" height="800" loading="lazy" alt=""><span>Profile types</span></button>

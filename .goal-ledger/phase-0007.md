@@ -1,6 +1,6 @@
 # phase-0007 — Prepare release 2.2.0
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0006
 - Goal: 2.2.0 is versioned, documented with fresh screenshots and passes everything CI runs.
@@ -32,6 +32,7 @@ npm run lint && npm run typecheck --workspace omega-web && npm run build && npm 
 
 ## Log
 - drafted
+- started
 
 ## Evidence
 - none yet

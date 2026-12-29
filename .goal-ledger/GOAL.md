@@ -30,12 +30,12 @@
 - [done] phase-0004 — Add the rule tester, search and warnings
 - [done] phase-0005 — Add profile shortcuts and trim what ships
 - [done] phase-0006 — Ship Spanish and Ukrainian and correct the docs
-- [todo] phase-0007 — Prepare release 2.2.0
+- [ongoing] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0006 done
+- Current position: phase-0007 ongoing
 - Next role: planner
-- Next action: execute phase-0007
+- Next action: finish phase-0007
 - Last verified evidence: phase-0006: es and uk complete with the same placeholders, tags and links as English, broken markup in shipped languages is tested; README names the 8 languages; all links and anchors answer; GitHub Issues enabled; features, shortcuts, passwords and CSP documented; all suites pass (19 bundle, 14 chromium, 5 firefox, 1 update, 134 web, 631 agentic, 147 pac)
 - Blockers: none
 
@@ -61,3 +61,4 @@
 - phase-0005 done
 - phase-0006 started
 - phase-0006 done
+- phase-0007 started

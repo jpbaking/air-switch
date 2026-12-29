@@ -26,16 +26,16 @@
 ## Phases
 - [done] phase-0001 — Close the security gaps and the monitor crash
 - [done] phase-0002 — Protect disabled rules, restores and passwords
-- [todo] phase-0003 — Open the React popup from the toolbar
+- [ongoing] phase-0003 — Open the React popup from the toolbar
 - [todo] phase-0004 — Add the rule tester, search and warnings
 - [todo] phase-0005 — Add profile shortcuts and trim what ships
 - [todo] phase-0006 — Ship Spanish and Ukrainian and correct the docs
 - [todo] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0002 done
+- Current position: phase-0003 ongoing
 - Next role: planner
-- Next action: execute phase-0003
+- Next action: finish phase-0003
 - Last verified evidence: phase-0002: lint, typecheck, 147 PAC, 734 web, 14 bundle and 16 browser tests pass
 - Blockers: none
 
@@ -53,3 +53,4 @@
 - phase-0001 done
 - phase-0002 started
 - phase-0002 done
+- phase-0003 started

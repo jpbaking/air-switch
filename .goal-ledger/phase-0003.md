@@ -1,6 +1,6 @@
 # phase-0003 — Open the React popup from the toolbar
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0002
 - Goal: The toolbar opens popup.html in every supported browser, with nothing the old popup did missing, and the old popup is gone.
@@ -33,6 +33,7 @@ npm run typecheck --workspace omega-web && npm run build && npm test && npm run 
 
 ## Log
 - drafted
+- started
 
 ## Evidence
 - none yet

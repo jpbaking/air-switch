@@ -1,6 +1,6 @@
 # phase-0001 — Close the security gaps and the monitor crash
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: none
 - Goal: No other extension can read settings, no extension page can load remote content, and busy tabs don't crash the monitor.
@@ -31,6 +31,7 @@ npm run lint && npm run build && npm run test:bundle && npm run test:e2e
 
 ## Log
 - drafted
+- started
 
 ## Evidence
 - none yet

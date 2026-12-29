@@ -24,7 +24,7 @@
 - Work upstream at start: none
 
 ## Phases
-- [todo] phase-0001 — Close the security gaps and the monitor crash
+- [ongoing] phase-0001 — Close the security gaps and the monitor crash
 - [todo] phase-0002 — Protect disabled rules, restores and passwords
 - [todo] phase-0003 — Open the React popup from the toolbar
 - [todo] phase-0004 — Add the rule tester, search and warnings
@@ -33,9 +33,9 @@
 - [todo] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: approved
+- Current position: phase-0001 ongoing
 - Next role: planner
-- Next action: execute phase-0001
+- Next action: finish phase-0001
 - Last verified evidence: none
 - Blockers: none
 
@@ -49,3 +49,4 @@
 - created ledger with 7 phases
 - owner approved the plan and the goal branch: do all phases, push the branch and open a pull request; do not merge or tag
 - owner chose to turn GitHub Issues on for jpbaking/air-switch (phase-0006)
+- phase-0001 started

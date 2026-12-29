@@ -25,7 +25,7 @@
 
 ## Phases
 - [done] phase-0001 — Close the security gaps and the monitor crash
-- [todo] phase-0002 — Protect disabled rules, restores and passwords
+- [ongoing] phase-0002 — Protect disabled rules, restores and passwords
 - [todo] phase-0003 — Open the React popup from the toolbar
 - [todo] phase-0004 — Add the rule tester, search and warnings
 - [todo] phase-0005 — Add profile shortcuts and trim what ships
@@ -33,9 +33,9 @@
 - [todo] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0001 done
+- Current position: phase-0002 ongoing
 - Next role: planner
-- Next action: execute phase-0002
+- Next action: finish phase-0002
 - Last verified evidence: phase-0001: lint, 14 bundle tests and 15 browser tests pass; the CSS and monitor tests fail on the 2.1.0 code
 - Blockers: none
 
@@ -51,3 +51,4 @@
 - owner chose to turn GitHub Issues on for jpbaking/air-switch (phase-0006)
 - phase-0001 started
 - phase-0001 done
+- phase-0002 started

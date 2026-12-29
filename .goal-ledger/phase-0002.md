@@ -1,6 +1,6 @@
 # phase-0002 — Protect disabled rules, restores and passwords
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0001
 - Goal: Source mode keeps disabled rules intact, a restore can be cancelled and undone, and a backup can leave passwords out.
@@ -33,6 +33,7 @@ npm run build && npm test && npm run test:bundle && npm run test:e2e
 
 ## Log
 - drafted
+- started
 
 ## Evidence
 - none yet

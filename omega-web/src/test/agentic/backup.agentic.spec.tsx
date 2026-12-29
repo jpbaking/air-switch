@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { hasPasswords, loadRestorePoint, summarizeBackup, withoutPasswords } from '../../options/backup';
 import type { FixedProfile, OmegaOptions } from '../../lib/types';
-import { baseOptions, makeTarget, renderOptions } from './utils';
+import { baseOptions, makeTarget, renderOptions } from '../options/utils';
 
 const { saveAsMock } = vi.hoisted(() => ({ saveAsMock: vi.fn() }));
 vi.mock('file-saver', () => ({ saveAs: saveAsMock }));

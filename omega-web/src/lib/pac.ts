@@ -1,5 +1,11 @@
 import type { OmegaCondition, OmegaOptions, OmegaProfile } from './types';
 
+/** An address of the ip-address package. */
+export interface ParsedIp {
+  v4: boolean;
+  isInSubnet(subnet: ParsedIp): boolean;
+}
+
 export interface OmegaPacGlobal {
   Profiles: {
     builtinProfiles: Record<string, OmegaProfile>;
@@ -20,6 +26,7 @@ export interface OmegaPacGlobal {
       profile: OmegaProfile,
       options: OmegaOptions | null | undefined
     ): OmegaProfile[];
+    match(profile: OmegaProfile, request: unknown): unknown;
     updateRevision(profile: OmegaProfile): void;
     isIncludable(profile: OmegaProfile): boolean;
     isInclusive(profile: OmegaProfile): boolean;
@@ -27,7 +34,8 @@ export interface OmegaPacGlobal {
   Conditions: {
     fromStr(str: string): OmegaCondition | null;
     str(condition: OmegaCondition): string;
-    parseIp(str: string): { ip: string; prefixLength: number } | null;
+    parseIp(str: string): ParsedIp | null;
+    requestFromUrl(url: string): unknown;
   };
   RuleList: Record<
     string,

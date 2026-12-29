@@ -803,6 +803,39 @@ msgstr ""
 "Rule list is obsolete due to URL change. Press the download button above to "
 "update."
 
+msgid "options_group_tester"
+msgstr "Try a URL"
+
+msgid "options_testerUrl"
+msgstr "URL to try"
+
+msgid "options_testerHelp"
+msgstr "See which rule and proxy a URL gets, including changes you have not applied yet."
+
+msgid "options_testerInvalid"
+msgstr "This is not a web address."
+
+msgid "options_testerRule"
+msgstr "rule $NUMBER$: $CONDITION$"
+
+msgid "options_testerDirect"
+msgstr "Direct connection"
+
+msgid "options_testerPac"
+msgstr "Decided by the PAC script of this profile"
+
+msgid "options_testerPathHidden"
+msgstr "Your browser hides the path of encrypted addresses from the rules, so they only see $URL$"
+
+msgid "options_searchRules"
+msgstr "Search rules"
+
+msgid "options_searchRulesCount"
+msgstr "$FOUND$ of $ALL$ rules"
+
+msgid "options_ruleHidden"
+msgstr "Never used: rule $NUMBER$ already covers this."
+
 msgid "options_group_switchRules"
 msgstr "Switch rules"
 

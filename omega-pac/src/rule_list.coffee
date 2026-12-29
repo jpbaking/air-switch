@@ -97,7 +97,15 @@ module.exports = exports =
       for rule in rules
         if rule.note
           ruleList += '@note ' + rule.note + eol
-        line = Conditions.str(rule.condition)
+        condition = rule.condition
+        line =
+          # A rule switched off in the editor. Its condition stays in the text,
+          # and older versions read this as a rule that never matches.
+          if condition.conditionType == 'FalseCondition' and
+              rule._savedCondition
+            'Disabled: ' + Conditions.str(rule._savedCondition)
+          else
+            Conditions.str(condition)
         if useExclusive and rule.profileName == defaultProfileName
           line = '!' + line
         else
@@ -248,6 +256,14 @@ module.exports = exports =
           condition: cond
           profileName: profile
           source: if includeSource then source ? line
+        if cond.conditionType == 'FalseCondition' and cond.pattern
+          saved = Conditions.fromStr(cond.pattern)
+          if saved and saved.conditionType != 'FalseCondition'
+            rule._savedCondition = saved
+            if saved.pattern?
+              cond.pattern = saved.pattern
+            else
+              delete cond.pattern
         if noteForNextRule?
           rule.note = noteForNextRule
           noteForNextRule = null

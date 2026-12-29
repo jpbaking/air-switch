@@ -183,6 +183,7 @@ describe('IoPage', () => {
     const input = (await screen.findByTestId('restore-local-file')) as HTMLInputElement;
     const file = new File(['{"schemaVersion":2}'], 'backup.bak', { type: 'text/plain' });
     fireEvent.change(input, { target: { files: [file] } });
+    fireEvent.click(await screen.findByRole('button', { name: 'options_restoreConfirmButton' }));
     await waitFor(() => expect(target.resetOptions).toHaveBeenCalledWith('{"schemaVersion":2}'));
     expect(await screen.findByText('options_importSuccess')).toBeInTheDocument();
   });
@@ -234,6 +235,7 @@ describe('IoPage', () => {
     const input = (await screen.findByTestId('restore-local-file')) as HTMLInputElement;
     fireEvent.change(input, { target: { files: [file] } });
 
+    fireEvent.click(await screen.findByRole('button', { name: 'options_restoreConfirmButton' }));
     await waitFor(() => expect(target.resetOptions).toHaveBeenCalled());
     const passed = JSON.parse(String(target.resetOptions.mock.calls[0][0]));
     expect(passed['+__ruleListOf_auto']).toBeUndefined();

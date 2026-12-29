@@ -16,6 +16,7 @@ import { getOmegaPac } from '../lib/pac';
 import { getAttachedName, getParentName, profileColors } from '../lib/profiles';
 import { applyCustomCss, buildThemeCss } from '../lib/theme';
 import type { OmegaOptions, OmegaProfile } from '../lib/types';
+import type { BackupSummary } from './backup';
 import {
   deepClone,
   downloadFile,
@@ -44,6 +45,7 @@ export type ModalDescriptor =
   | { kind: 'replaceProfile'; fromName: string; toName: string }
   | { kind: 'applyOptionsConfirm' }
   | { kind: 'resetOptionsConfirm' }
+  | { kind: 'restoreConfirm'; summary: BackupSummary; undoDate?: string }
   | { kind: 'optionsWelcome'; upgrade: boolean };
 
 export interface ActiveModal {

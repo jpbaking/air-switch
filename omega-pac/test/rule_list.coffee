@@ -279,7 +279,39 @@ describe 'RuleList', ->
       list = compose({rules: [rule], defaultProfileName: 'notmatch'})
       result = parse(list, 'match', 'notmatch')
       result.should.have.length(1)
+      rule._savedCondition =
+        conditionType: 'HostWildcardCondition'
+        pattern: '*.example.com'
       result[0].should.eql(rule)
+    it 'should keep the condition of a disabled rule of every type', ->
+      conditions = [
+        {conditionType: 'HostWildcardCondition', pattern: '*.example.com'}
+        {conditionType: 'HostRegexCondition', pattern: '^a b\\.com$'}
+        {conditionType: 'UrlWildcardCondition', pattern: 'http://a.com/*'}
+        {conditionType: 'UrlRegexCondition', pattern: '^http://a\\.com/ +x'}
+        {conditionType: 'KeywordCondition', pattern: 'example'}
+        {conditionType: 'BypassCondition', pattern: '<local>'}
+        {conditionType: 'IpCondition', ip: '10.0.0.0', prefixLength: 8}
+        {conditionType: 'IpCondition', ip: 'fc00::', prefixLength: 7}
+        {conditionType: 'HostLevelsCondition', minValue: 2, maxValue: 4}
+        {conditionType: 'WeekdayCondition', days: '-MTWTF-'}
+        {conditionType: 'TimeCondition', startHour: 9, endHour: 17}
+        {conditionType: 'TrueCondition'}
+      ]
+      rules = conditions.map (saved) ->
+        rule = {condition: {conditionType: 'FalseCondition'}}
+        rule.condition.pattern = saved.pattern if saved.pattern
+        rule.profileName = 'proxy'
+        rule._savedCondition = saved
+        rule
+      text = compose({rules: rules, defaultProfileName: 'direct'},
+        {withResult: true})
+      result = RuleList['Switchy'].parseOmega(text, null, null,
+        {strict: true, source: false})
+      result.should.have.length(rules.length + 1)
+      for rule, i in rules
+        delete result[i].source
+        result[i].should.eql(rule)
     it 'should compose and parse exclusive rules', ->
       rule =
         source: '!*.example.com'

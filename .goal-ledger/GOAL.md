@@ -6,7 +6,7 @@
 - Done when: every phase is done, the full verification passes, and both manifests say 2.2.0.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0001
+- Last completed phase: phase-0002
 
 ## Execution
 - Execution mode: solo
@@ -25,7 +25,7 @@
 
 ## Phases
 - [done] phase-0001 — Close the security gaps and the monitor crash
-- [ongoing] phase-0002 — Protect disabled rules, restores and passwords
+- [done] phase-0002 — Protect disabled rules, restores and passwords
 - [todo] phase-0003 — Open the React popup from the toolbar
 - [todo] phase-0004 — Add the rule tester, search and warnings
 - [todo] phase-0005 — Add profile shortcuts and trim what ships
@@ -33,10 +33,10 @@
 - [todo] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0002 ongoing
+- Current position: phase-0002 done
 - Next role: planner
-- Next action: finish phase-0002
-- Last verified evidence: phase-0001: lint, 14 bundle tests and 15 browser tests pass; the CSS and monitor tests fail on the 2.1.0 code
+- Next action: execute phase-0003
+- Last verified evidence: phase-0002: lint, typecheck, 147 PAC, 734 web, 14 bundle and 16 browser tests pass
 - Blockers: none
 
 ## Review
@@ -52,3 +52,4 @@
 - phase-0001 started
 - phase-0001 done
 - phase-0002 started
+- phase-0002 done

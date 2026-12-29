@@ -182,11 +182,39 @@ test('restoring a backup keeps its contents out of the log', async () => {
   const backup = await send('getAll');
   backup['+proxy'].auth = { fallbackProxy: { username: 'me', password: SECRET } };
   await restoreFile('backup.bak', JSON.stringify(backup));
+  await options.getByRole('button', { name: 'Replace my settings' }).click();
   await options.getByText('Options imported.').first().waitFor();
   assert.equal((await send('getAll'))['+proxy'].auth.fallbackProxy.password, SECRET);
   const log = await readLog();
   assert.match(log, /Options#reset/);
   assert.ok(!log.includes(SECRET), 'the password is in the log');
+});
+
+test('a restore can be cancelled and undone, and a backup can leave out passwords', async () => {
+  await options.reload(); // Dismisses the message of the test before.
+  const original = await send('getAll');
+  const other = structuredClone(original);
+  delete other['+auto switch'];
+  await restoreFile('other.bak', JSON.stringify(other));
+  await options.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+  assert.deepEqual(await send('getAll'), original);
+
+  await restoreFile('other.bak', JSON.stringify(other));
+  await options.getByRole('button', { name: 'Replace my settings' }).click();
+  await options.getByText('Options imported.').first().waitFor();
+  assert.equal((await send('getAll'))['+auto switch'], undefined);
+  await options.reload(); // The copy has to outlive the page.
+  await options.getByRole('button', { name: 'Undo last restore' }).click();
+  await options.getByRole('button', { name: 'Replace my settings' }).click();
+  await options.getByText('Options imported.').first().waitFor();
+  assert.deepEqual(await send('getAll'), original);
+
+  await options.getByText('Include proxy passwords').click();
+  const [download] = await Promise.all([
+    options.waitForEvent('download'), options.getByRole('button', { name: 'Make backup' }).click()]);
+  const backup = fs.readFileSync(await download.path(), 'utf8');
+  assert.ok(!backup.includes(SECRET), 'the password is in the backup');
+  assert.equal(JSON.parse(backup)['+proxy'].auth.fallbackProxy.username, 'me');
 });
 
 test('a file that is not a backup is refused without changing anything', async () => {

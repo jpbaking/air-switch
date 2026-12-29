@@ -43,6 +43,9 @@ window.OmegaDebug =
       # this must after storage and wait 2 seconds
       Promise.all([
         idbKeyval.clear(logStore),
+        # The settings from before the last restore, saved by the options page.
+        idbKeyval.clear(
+          idbKeyval.createStore('restore-store', 'restore-store')),
         waitTimeFn(2000)
       ]).then( ->
         idbKeyval.clear()

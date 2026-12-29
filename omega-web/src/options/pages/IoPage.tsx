@@ -1,9 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, FileCode2, FolderOpen, Info, Save } from 'lucide-react';
+import { AlertTriangle, FileCode2, FolderOpen, Info, Save, Undo2 } from 'lucide-react';
 import { Button, Card, ProfileIcon, Toggle } from '../../components/ui';
 import { dispName, tr } from '../../lib/i18n';
 import { useOmegaTarget } from '../../lib/omegaTarget';
 import { useOptions } from '../OptionsContext';
+import {
+  hasPasswords,
+  loadRestorePoint,
+  saveRestorePoint,
+  summarizeBackup,
+  withoutPasswords,
+  type RestorePoint,
+} from '../backup';
 import { deepClone, downloadFile } from '../helpers';
 import { getParentName } from '../../lib/profiles';
 import { PageHeader, rowStyle, stackStyle } from './PageHeader';
@@ -71,6 +79,11 @@ export function sanitizeBackupForOffline(raw: string): SanitizedBackup {
   };
 }
 
+function downloadBackup(content: string): void {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  downloadFile(blob, `AirSwitchOptions-${new Date().toISOString()}.bak`);
+}
+
 function readFileAsText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -84,6 +97,8 @@ export const IoPage: React.FC = () => {
   const target = useOmegaTarget();
   const {
     options,
+    optionsOld,
+    openModal,
     setOption,
     applyOptionsConfirm,
     resetOptions,
@@ -94,6 +109,12 @@ export const IoPage: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [restoringLocal, setRestoringLocal] = useState(false);
   const [currentProfileName, setCurrentProfileName] = useState<string>('');
+  const [includePasswords, setIncludePasswords] = useState(true);
+  const [restorePoint, setRestorePoint] = useState<RestorePoint>();
+
+  useEffect(() => {
+    void loadRestorePoint().then(setRestorePoint);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -129,13 +150,33 @@ export const IoPage: React.FC = () => {
     } catch {
       return;
     }
-    const content = JSON.stringify(deepClone(options));
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    downloadFile(blob, `AirSwitchOptions-${new Date().toISOString()}.bak`);
+    downloadBackup(JSON.stringify(includePasswords ? deepClone(options) : withoutPasswords(options)));
   };
 
-  const restoreContent = async (rawContent: string) => {
+  /** Keeps the current settings, so that the restore about to happen can be undone. */
+  const keepCurrentSettings = async () => {
+    const point = { date: new Date().toISOString(), content: JSON.stringify(optionsOld ?? options) };
+    try {
+      await saveRestorePoint(point);
+      setRestorePoint(point);
+    } catch {
+      downloadBackup(point.content);
+    }
+  };
+
+  const restoreContent = async (rawContent: string, undoDate?: string) => {
     const { content, strippedOnlineItems } = sanitizeBackupForOffline(rawContent);
+    const summary = summarizeBackup(content);
+    if (!summary) {
+      restoreLocalError();
+      return;
+    }
+    try {
+      await openModal({ kind: 'restoreConfirm', summary, undoDate });
+    } catch {
+      return;
+    }
+    await keepCurrentSettings();
     try {
       await resetOptions(content);
       if (strippedOnlineItems) {
@@ -240,6 +281,16 @@ export const IoPage: React.FC = () => {
             </Button>
             <span className="as-help">{tr('options_makeBackupHelp')}</span>
           </div>
+          {hasPasswords(options) && (
+            <Toggle
+              label={tr('options_backupIncludePasswords')}
+              description={tr(
+                includePasswords ? 'options_backupPasswordsWarning' : 'options_backupPasswordsLeftOut'
+              )}
+              checked={includePasswords}
+              onChange={setIncludePasswords}
+            />
+          )}
           <div style={rowStyle}>
             <input
               ref={fileInputRef}
@@ -259,6 +310,16 @@ export const IoPage: React.FC = () => {
             </Button>
             <span className="as-help">{tr('options_restoreLocalHelp')}</span>
           </div>
+          {restorePoint && (
+            <div style={rowStyle}>
+              <Button onClick={() => void restoreContent(restorePoint.content, restorePoint.date)}>
+                <Undo2 size={15} /> {tr('options_undoRestore')}
+              </Button>
+              <span className="as-help">
+                {tr('options_undoRestoreHelp', [new Date(restorePoint.date).toLocaleString()])}
+              </span>
+            </div>
+          )}
         </div>
       </Card>
     </>

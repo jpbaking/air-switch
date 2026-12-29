@@ -445,6 +445,39 @@ msgstr "Restore from file"
 msgid "options_restoreLocalHelp"
 msgstr "Restore your AirSwitch options from a local file."
 
+msgid "options_backupIncludePasswords"
+msgstr "Include proxy passwords"
+
+msgid "options_backupPasswordsWarning"
+msgstr "Anyone who opens the backup file can read them."
+
+msgid "options_backupPasswordsLeftOut"
+msgstr "After restoring this backup, you must enter the passwords again."
+
+msgid "options_undoRestore"
+msgstr "Undo last restore"
+
+msgid "options_undoRestoreHelp"
+msgstr "Go back to the settings from before the restore on $DATE$."
+
+msgid "options_undoRestoreConfirm"
+msgstr "This brings back the settings from before the restore on $DATE$ and replaces everything you have now."
+
+msgid "options_restoreConfirm"
+msgstr "This replaces all your current profiles, rules and settings."
+
+msgid "options_restoreSummary"
+msgstr "Profiles to restore: $PROFILES$. Rules: $RULES$."
+
+msgid "options_restoreNoPasswords"
+msgstr "Some proxies in this backup have no password. You will have to enter it again."
+
+msgid "options_restoreUndoHint"
+msgstr "Your current settings are kept on this device, so you can undo this."
+
+msgid "options_restoreConfirmButton"
+msgstr "Replace my settings"
+
 msgid "options_restoreOnline"
 msgstr "Restore from online"
 

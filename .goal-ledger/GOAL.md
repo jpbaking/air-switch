@@ -28,14 +28,14 @@
 - [done] phase-0002 — Protect disabled rules, restores and passwords
 - [done] phase-0003 — Open the React popup from the toolbar
 - [done] phase-0004 — Add the rule tester, search and warnings
-- [todo] phase-0005 — Add profile shortcuts and trim what ships
+- [ongoing] phase-0005 — Add profile shortcuts and trim what ships
 - [todo] phase-0006 — Ship Spanish and Ukrainian and correct the docs
 - [todo] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0004 done
+- Current position: phase-0005 ongoing
 - Next role: planner
-- Next action: execute phase-0005
+- Next action: finish phase-0005
 - Last verified evidence: phase-0004: all suites pass; the tester agrees with the PAC scripts for every bundle test URL; coverage 98.7% lines, 94.4% branches
 - Blockers: none
 
@@ -57,3 +57,4 @@
 - phase-0003 done
 - phase-0004 started
 - phase-0004 done
+- phase-0005 started

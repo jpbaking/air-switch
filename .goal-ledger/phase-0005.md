@@ -1,6 +1,6 @@
 # phase-0005 — Add profile shortcuts and trim what ships
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0003
 - Goal: Profiles switch from the keyboard without the popup, the monitor idles when nobody watches, and unused files are gone.
@@ -31,6 +31,7 @@ npm run lint && npm run build && npm test && npm run test:bundle && npm run test
 
 ## Log
 - drafted
+- started
 
 ## Evidence
 - none yet

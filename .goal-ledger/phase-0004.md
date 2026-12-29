@@ -1,6 +1,6 @@
 # phase-0004 — Add the rule tester, search and warnings
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0002
 - Goal: Auto Switch users can see which rule a URL hits, find rules, and spot rules that can never match.
@@ -32,6 +32,7 @@ npm run typecheck --workspace omega-web && npm run build && npm test
 
 ## Log
 - drafted
+- started
 
 ## Evidence
 - none yet

@@ -25,7 +25,7 @@ Select **IP / CIDR** in the Auto Switch condition dropdown:
 ## How do I find out which rule a site uses?
 Open your Switch Profile and type the address under **Try a URL**. AirSwitch shows the rule that matches, each profile it goes through, and the proxy at the end. It uses the rules as you see them on the page, including changes you have not applied yet, and it does not open the address.
 
-If you have many rules, use **Search rules** to show only the ones that contain a text. You can reorder rules again after you clear the search.
+If you have many rules, use **Search rules** to show only the ones that contain a text. Clear the search to drag rules again.
 
 ## Why does a rule say "Never used"?
 Rules are checked from top to bottom and the first match wins. The warning means that an earlier rule already matches everything this rule could match, so this one never gets a turn. Move it above that rule, or delete it. AirSwitch only warns when it is certain, so a rule without a warning can still be covered by others.

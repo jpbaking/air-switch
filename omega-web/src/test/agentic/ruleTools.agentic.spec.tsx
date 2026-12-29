@@ -49,12 +49,12 @@ const complete: OmegaCondition[] = [
   { conditionType: 'TimeCondition', startHour: 1, endHour: 5 },
 ];
 const typeNames = advancedConditionTypes.flatMap((group) => group.types);
-const unfinished = complete.flatMap((condition) =>
+const unfinished = [ip('10.0', 8), ip('', 32), ip('10.0.0.0', 99)].concat(complete.flatMap((condition) =>
   typeNames
     .filter((name) => !(name in { [condition.conditionType]: 1 }))
     .filter((name) => !(condition.pattern && !/Ip|Levels|Weekday|Time/.test(name)))
     .map((conditionType) => ({ ...condition, conditionType }))
-);
+));
 
 describe('traceUrl', () => {
   it('agrees with the PAC script for every profile and URL of the bundle tests', () => {

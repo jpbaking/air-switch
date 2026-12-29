@@ -4,7 +4,7 @@
 - Goal ID: 20261229-airswitch-2-2
 - Outcome: AirSwitch 2.2.0 contains every fix, feature and cleanup from the 2026-12-29 review and is ready to release.
 - Done when: every phase is done, the full verification passes, and both manifests say 2.2.0.
-- Goal status: executing
+- Goal status: awaiting-acceptance
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
 - Last completed phase: phase-0007
 
@@ -33,17 +33,17 @@
 - [done] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0007 done
+- Current position: all phases done, review passed
 - Next role: planner
-- Next action: Gate D review
+- Next action: owner reviews the pull request; merge, tag and store release only when the owner asks
 - Last verified evidence: phase-0007: both manifests 2.2.0; 10 screenshots retaken and looked at; update from the released 2.1.0 keeps all 16 settings incl. passwords and custom CSS in Chromium and Firefox; found and fixed a crash of the options page when a rule changes its condition type (phase 4 code) and texts promising removed online features; full verification exit 0: 147 pac, 134 web, 635 agentic (98.7% lines, 94.4% branches), 19 bundle, 15 chromium, 5 firefox, 1 update, audit, release
 - Blockers: none
 
 ## Review
-- Reviewed by: none
-- Verification result: none
-- Diff reviewed: none
-- Findings: none
+- Reviewed by: Claude Opus 5.6 (planner)
+- Verification result: every command of the full verification exits 0; suites run again after the last fix
+- Diff reviewed: 32fcc90..HEAD, all source, build, test and doc changes read; translations checked by tests/bundle/locales.test.mjs
+- Findings: invalid IP addresses from a hand-made backup could break the rule tester (fixed, tested)
 
 ## Log
 - created ledger with 7 phases
@@ -63,3 +63,4 @@
 - phase-0006 done
 - phase-0007 started
 - phase-0007 done
+- Gate D review passed after one fix

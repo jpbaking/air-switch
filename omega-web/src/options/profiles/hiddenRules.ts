@@ -20,7 +20,12 @@ export function conditionText(condition: OmegaCondition): string | undefined {
   // The other types can still hold the pattern of the type the rule had before.
   const needsPattern = NEEDS_PATTERN.test(condition.conditionType);
   if (needsPattern && !condition.pattern) return undefined;
-  const text = getOmegaPac()?.Conditions.str(condition);
+  const conditions = getOmegaPac()?.Conditions;
+  const text = conditions?.str(condition);
+  // Typed halfway, or from a file made elsewhere.
+  if (condition.conditionType === 'IpCondition' && !conditions?.parseIp(`${condition.ip}/${condition.prefixLength}`)) {
+    return undefined;
+  }
   // Like "HostLevels: undefined~undefined".
   return !needsPattern && /undefined|NaN/.test(text ?? '') ? undefined : text;
 }

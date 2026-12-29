@@ -1,6 +1,6 @@
 # phase-0006 — Ship Spanish and Ukrainian and correct the docs
 
-- Status: todo
+- Status: ongoing
 - Owner: planner
 - Depends on: phase-0004, phase-0005
 - Goal: The build has complete Spanish and Ukrainian, and every public claim and link is true.
@@ -33,6 +33,7 @@ npm run build && npm run test:bundle && npm run test:e2e
 
 ## Log
 - drafted
+- started
 
 ## Evidence
 - none yet

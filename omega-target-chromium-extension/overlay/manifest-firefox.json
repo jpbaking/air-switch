@@ -34,7 +34,20 @@
     "open_in_tab": true
   },
   "commands": {
-    "_execute_action": { "suggested_key": { "default": "Alt+Shift+O" } }
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+O" } },
+    "last-profile": {
+      "suggested_key": { "default": "Alt+Shift+L" },
+      "description": "__MSG_command_lastProfile__"
+    },
+    "profile-1": { "description": "__MSG_command_profile__ 1" },
+    "profile-2": { "description": "__MSG_command_profile__ 2" },
+    "profile-3": { "description": "__MSG_command_profile__ 3" },
+    "profile-4": { "description": "__MSG_command_profile__ 4" },
+    "profile-5": { "description": "__MSG_command_profile__ 5" },
+    "profile-6": { "description": "__MSG_command_profile__ 6" },
+    "profile-7": { "description": "__MSG_command_profile__ 7" },
+    "profile-8": { "description": "__MSG_command_profile__ 8" },
+    "profile-9": { "description": "__MSG_command_profile__ 9" }
   },
   "content_security_policy": {
     "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'"

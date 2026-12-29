@@ -209,6 +209,9 @@ createOmegaTarget = ->
     openManage: ->
       chrome.tabs.create url: 'chrome://extensions/?id=' + chrome.runtime.id
     openShortcutConfig: ->
+      if globalThis.browser?.commands?.openShortcutSettings
+        browser.commands.openShortcutSettings()
+        return
       chrome.tabs.create url: 'chrome://extensions/configureCommands'
     setRequestInfoCallback: (callback) ->
       requestInfoCallback = callback

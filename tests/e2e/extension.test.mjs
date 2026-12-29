@@ -140,6 +140,26 @@ test('the popup keeps every profile within reach', async () => {
   await send('reset', saved);
 });
 
+test('the browser knows the shortcuts, and they switch profiles', async () => {
+  const commands = await worker.evaluate(() => chrome.commands.getAll());
+  assert.deepEqual(commands.map(({ name }) => name).sort(),
+    ['_execute_action', 'last-profile', ...Array.from({ length: 9 }, (_, i) => `profile-${i + 1}`)]);
+  assert.equal(commands.find(({ name }) => name === 'profile-3').description, 'Switch to profile 3');
+  const current = async () => (await send('getState', 'currentProfileName')).currentProfileName;
+  const press = async (name, expected) => {
+    // Key presses that Playwright sends don't reach the browser's own shortcuts.
+    await worker.evaluate((command) => chrome.commands.onCommand.dispatch(command), name);
+    for (let i = 0; i < 25 && await current() !== expected; i += 1) await new Promise((r) => setTimeout(r, 40));
+    assert.equal(await current(), expected);
+  };
+  await send('applyProfile', 'direct');
+  await press('profile-1', 'proxy');
+  await press('profile-2', 'auto switch');
+  await press('last-profile', 'proxy');
+  await press('last-profile', 'auto switch');
+  await press('profile-9', 'auto switch');
+});
+
 test('options can be exported and restored', async () => {
   const saved = await send('getAll');
   await send('reset', saved);

@@ -70,11 +70,6 @@ async function buildBundles() {
     globalBundle('omega-pac', 'OmegaPac', pac),
     globalBundle('omega-target', 'OmegaTarget', out('js/omega_target.min.js')),
     globalBundle(extension, 'OmegaTargetChromium', out('js/omega_target_chromium_extension.min.js')),
-    bundle({
-      entryPoints: [from(extension, 'src/js/omega_webext_proxy_script.js')],
-      outfile: out('js/omega_webext_proxy_script.min.js'),
-      alias: { ...common.alias, 'omega-pac': from('omega-pac/index.coffee') },
-    }),
   ]);
   copy(pac, out('js/omega_pac.min.js'));
 }
@@ -122,7 +117,7 @@ function buildLocales() {
 function copyFiles() {
   copy(from('omega-web/src/js'), out('js'));
   copy(from('omega-web/src/popup'), out('popup'));
-  copy(from('omega-web/img'), out('img'));
+  copy(from('omega-web/img'), out('img'), { skip: [from('omega-web/img/icons/omega-128.svg')] });
   copy(from('omega-web/lib'), out('lib'));
 
   const vendor = from('omega-web/vendor/zero-dependencies');

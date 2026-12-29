@@ -750,3 +750,24 @@ describe('theme helpers', () => {
     });
   });
 });
+describe('profile order', () => {
+  it('is the same in the popup and for keyboard shortcuts', async () => {
+    const nodeModuleId = 'node:module';
+    const { createRequire } = (await import(/* @vite-ignore */ nodeModuleId)) as {
+      createRequire: (url: string) => (id: string) => unknown;
+    };
+    const { Profiles } = createRequire(import.meta.url)('omega-pac/omega_pac.min.js') as {
+      Profiles: { listed(options: OmegaOptions): OmegaProfile[] };
+    };
+    const types = ['RuleListProfile', 'SwitchProfile', 'VirtualProfile', 'PacProfile', 'FixedProfile'];
+    const options: OmegaOptions = {};
+    for (const profileType of types) {
+      for (const name of ['b', 'B', 'a', '_', 'é']) {
+        options[`+${name}${profileType}`] = { name: name + profileType, profileType };
+      }
+    }
+    const names = (profiles: OmegaProfile[]) => profiles.map((p) => p.name);
+    expect(names(Profiles.listed(options))).toEqual(names(getSortedCustomProfiles(options)));
+    expect(Profiles.listed(options)).toHaveLength(20);
+  });
+});

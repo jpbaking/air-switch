@@ -275,6 +275,12 @@ msgstr "Add new conditions from the popup to the bottom of the list."
 msgid "options_showResultProfileOnActionBadgeText"
 msgstr "Show the result profile's name on the action badge text."
 
+msgid "command_lastProfile"
+msgstr "Switch to the last profile"
+
+msgid "command_profile"
+msgstr "Switch to profile"
+
 msgid "options_group_keyboardShortcut"
 msgstr "Keyboard Shortcut"
 
@@ -286,6 +292,12 @@ msgid "options_menuShortcutMore"
 msgstr ""
 "The items in the popup menu can also be accessed using the keyboard. Press ? ("
 "or /) in the menu to learn more."
+
+msgid "options_profileShortcutsHelp"
+msgstr ""
+"Other shortcuts switch without opening the menu: Alt+Shift+L goes back to the "
+"last profile, and you can assign keys to profiles 1 to 9, in the order of the "
+"menu."
 
 msgid "options_menuShortcutConfigure"
 msgstr "Configure shortcut"

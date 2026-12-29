@@ -6,7 +6,7 @@
 - Done when: every phase is done, the full verification passes, and both manifests say 2.2.0.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: phase-0004
+- Last completed phase: phase-0005
 
 ## Execution
 - Execution mode: solo
@@ -28,15 +28,15 @@
 - [done] phase-0002 — Protect disabled rules, restores and passwords
 - [done] phase-0003 — Open the React popup from the toolbar
 - [done] phase-0004 — Add the rule tester, search and warnings
-- [ongoing] phase-0005 — Add profile shortcuts and trim what ships
+- [done] phase-0005 — Add profile shortcuts and trim what ships
 - [todo] phase-0006 — Ship Spanish and Ukrainian and correct the docs
 - [todo] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0005 ongoing
+- Current position: phase-0005 done
 - Next role: planner
-- Next action: finish phase-0005
-- Last verified evidence: phase-0004: all suites pass; the tester agrees with the PAC scripts for every bundle test URL; coverage 98.7% lines, 94.4% branches
+- Next action: execute phase-0006
+- Last verified evidence: phase-0005: all suites pass; package 1.42 MB against 1.63 MB in 2.1.0
 - Blockers: none
 
 ## Review
@@ -58,3 +58,4 @@
 - phase-0004 started
 - phase-0004 done
 - phase-0005 started
+- phase-0005 done

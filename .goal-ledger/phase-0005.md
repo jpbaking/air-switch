@@ -1,6 +1,6 @@
 # phase-0005 — Add profile shortcuts and trim what ships
 
-- Status: ongoing
+- Status: done
 - Owner: planner
 - Depends on: phase-0003
 - Goal: Profiles switch from the keyboard without the popup, the monitor idles when nobody watches, and unused files are gone.
@@ -17,9 +17,9 @@ proxy_impl_script.coffee only serves Firefox before 60; the minimum is 140.
 - Out: proxy_impl_listener.coffee (Firefox for Android), the error badge
 
 ## Sub-tasks
-1. [todo] Add the commands and remember the previous profile — done when: tests switch by number, go back and forth, and ignore a deleted profile
-2. [todo] Match requests to profiles only while the Network Monitor is open — done when: a test counts no matching while it is closed and the page still shows profiles for earlier requests
-3. [todo] Remove the script proxy, its bundle, jQuery UI and any vendored file nothing loads — done when: every file left in the build's lib and js folders is referenced
+1. [done] Add the commands and remember the previous profile — done when: tests switch by number, go back and forth, and ignore a deleted profile
+2. [done] Match requests to profiles only while the Network Monitor is open — done when: a test counts no matching while it is closed and the page still shows profiles for earlier requests
+3. [done] Remove the script proxy, its bundle, jQuery UI and any vendored file nothing loads — done when: every file left in the build's lib and js folders is referenced
 
 ## Verify
 ```sh
@@ -32,6 +32,7 @@ npm run lint && npm run build && npm test && npm run test:bundle && npm run test
 ## Log
 - drafted
 - started
+- completed
 
 ## Evidence
-- none yet
+- all suites pass; package 1.42 MB against 1.63 MB in 2.1.0

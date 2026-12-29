@@ -26,6 +26,11 @@ chrome.contextMenus?.onClicked.addListener((info, tab) ->
   )
 )
 
+runCommand = null
+chrome.commands?.onCommand.addListener((command) ->
+  options?.ready.then(-> runCommand?(command))
+)
+
 # Updates must never clear storage: it holds the user's profiles and rules.
 chrome.runtime.onInstalled.addListener( (details) ->
   console.log('installed:', details) if details.reason in ['install', 'update']
@@ -337,9 +342,15 @@ zeroBackground = (zeroStorage, opts) ->
     else
       obj
 
+  runCommand = (command) ->
+    options.profileForCommand(command).then (name) ->
+      return unless name
+      options.applyProfile(name).then(refreshActivePageIfEnabled)
+
   refreshActivePageIfEnabled = ->
     return if zeroStorage['omega.local.refreshOnProfileChange'] == 'false'
     chrome.tabs.query {active: true, lastFocusedWindow: true}, (tabs) ->
+      return if tabs.length == 0
       url = tabs[0].pendingUrl or tabs[0].url
       return if not url
       return if url.substr(0, 6) == 'chrome'

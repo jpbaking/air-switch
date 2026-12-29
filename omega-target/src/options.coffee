@@ -555,6 +555,8 @@ class Options
     if not profile
       return Promise.reject new ProfileNotExistError(name)
 
+    if @_currentProfileName and @_currentProfileName != profile.name
+      @_state.set({'previousProfileName': @_currentProfileName})
     @_currentProfileName = profile.name
     @_isSystem = options?.system || (profile.profileType == 'SystemProfile')
     @_watchingProfiles = OmegaPac.Profiles.allReferenceSet(profile, @_options,
@@ -704,6 +706,9 @@ class Options
       return Promise.reject new ProfileNotExistError(fromName)
 
     profile.name = toName
+    @_state.get({'previousProfileName': ''}).then ({previousProfileName}) =>
+      if previousProfileName == fromName
+        @_state.set({'previousProfileName': toName})
     changes = {}
     changes[OmegaPac.Profiles.nameAsKey(profile)] = profile
 

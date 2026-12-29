@@ -6,7 +6,7 @@
 - Done when: every phase is done, the full verification passes, and both manifests say 2.2.0.
 - Goal status: executing
 - Goal status meaning: drafting | approved | executing | blocked-on-human | in-review | awaiting-acceptance | completed | abandoned
-- Last completed phase: none
+- Last completed phase: phase-0001
 
 ## Execution
 - Execution mode: solo
@@ -24,7 +24,7 @@
 - Work upstream at start: none
 
 ## Phases
-- [ongoing] phase-0001 — Close the security gaps and the monitor crash
+- [done] phase-0001 — Close the security gaps and the monitor crash
 - [todo] phase-0002 — Protect disabled rules, restores and passwords
 - [todo] phase-0003 — Open the React popup from the toolbar
 - [todo] phase-0004 — Add the rule tester, search and warnings
@@ -33,10 +33,10 @@
 - [todo] phase-0007 — Prepare release 2.2.0
 
 ## Handoff
-- Current position: phase-0001 ongoing
+- Current position: phase-0001 done
 - Next role: planner
-- Next action: finish phase-0001
-- Last verified evidence: none
+- Next action: execute phase-0002
+- Last verified evidence: phase-0001: lint, 14 bundle tests and 15 browser tests pass; the CSS and monitor tests fail on the 2.1.0 code
 - Blockers: none
 
 ## Review
@@ -50,3 +50,4 @@
 - owner approved the plan and the goal branch: do all phases, push the branch and open a pull request; do not merge or tag
 - owner chose to turn GitHub Issues on for jpbaking/air-switch (phase-0006)
 - phase-0001 started
+- phase-0001 done

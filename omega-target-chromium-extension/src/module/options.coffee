@@ -160,7 +160,6 @@ class ChromeOptions extends OmegaTarget.Options
     else
       @_badgeTitle = null
   clearBadge: ->
-    return if @externalApi.disabled
     if @_badgeTitle
       @currentProfileChanged('clearBadge')
     if @_proxyNotControllable

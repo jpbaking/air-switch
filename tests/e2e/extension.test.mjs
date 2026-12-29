@@ -8,7 +8,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { SECRET, readState } from './in-page.mjs';
+import { SECRET, readState, startTracker } from './in-page.mjs';
 import { openSockets, startTunnel } from './tunnel.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -198,6 +198,27 @@ test('a file that is not a backup is refused without changing anything', async (
     await options.reload(); // Dismisses the message.
   }
   assert.ok(!(await readLog()).includes(SECRET), 'the file is in the log');
+});
+
+test('custom CSS cannot make a page load anything from the network', async (t) => {
+  const tracker = await startTracker();
+  t.after(tracker.close);
+  const saved = await send('getAll');
+  await send('reset', { ...saved, '-customCss': tracker.css });
+  const page = await context.newPage();
+  for (const file of ['options.html', 'popup.html', 'popup/temp_rules/index.html', 'popup/network/index.html']) {
+    await page.goto(`${base}/${file}`);
+    await page.waitForFunction(() => getComputedStyle(document.body).outlineWidth === '7px');
+    await page.waitForTimeout(300);
+  }
+  await page.close();
+  await send('reset', saved);
+  assert.deepEqual(tracker.seen, []);
+});
+
+test('other extensions cannot connect', async () => {
+  assert.equal(await worker.evaluate(() => chrome.runtime.onConnectExternal.hasListeners()), false);
+  assert.equal(await worker.evaluate(() => chrome.runtime.onMessageExternal.hasListeners()), false);
 });
 
 test('no page and no background script reported an error', () => assert.deepEqual(problems, []));

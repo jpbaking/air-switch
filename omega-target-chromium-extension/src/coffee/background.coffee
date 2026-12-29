@@ -210,12 +210,6 @@ zeroBackground = (zeroStorage, opts) ->
 
   options.initWithOptions(null, startupCheck)
 
-  options.externalApi = new OmegaTargetCurrent.ExternalApi(options)
-  options.externalApi.listen()
-
-  if chrome.runtime.id != OmegaTargetCurrent.SwitchySharp.extId and false
-    options.switchySharp = new OmegaTargetCurrent.SwitchySharp()
-    options.switchySharp.monitor()
   tabs = new OmegaTargetCurrent.ChromeTabs(actionForUrl)
   tabs.watch()
 
@@ -249,7 +243,6 @@ zeroBackground = (zeroStorage, opts) ->
   timeout = null
 
   proxyImpl.watchProxyChange (details) ->
-    return if options.externalApi.disabled
     return unless details
     notControllableBefore = options.proxyNotControllable()
     internal = false

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { SECRET, readState, send, setUp } from './in-page.mjs';
+import { SECRET, readState, send, setUp, startTracker } from './in-page.mjs';
 import { firefoxPath, launchFirefox } from './marionette.mjs';
 import { install } from './old-version.mjs';
 import { openSockets, startTunnel } from './tunnel.mjs';
@@ -80,4 +80,20 @@ test('Firefox sends WebSockets to their own proxy', { skip, timeout: 90000 }, as
   assert.deepEqual([...new Set(ws.seen)].sort(), ['ws.test:80', 'wss.test:443']);
   assert.ok(main.seen.includes('https.test:443'));
   assert.ok(!main.seen.some((host) => host.startsWith('ws')), String(main.seen));
+});
+
+test('custom CSS cannot make a page load anything in Firefox', { skip, timeout: 90000 }, async (t) => {
+  const tracker = await startTracker();
+  t.after(tracker.close);
+  const { dir, load, inOptions } = await start(t);
+  install(dir, { manifest: 'manifest-firefox.json' });
+  await load();
+  await inOptions(`${send}
+    const all = await send('getAll');
+    await send('reset', { ...all, '-customCss': ${JSON.stringify(tracker.css)} });`);
+  const outline = await inOptions(`
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return getComputedStyle(document.body).outlineWidth;`);
+  assert.equal(outline, '7px');
+  assert.deepEqual(tracker.seen, []);
 });

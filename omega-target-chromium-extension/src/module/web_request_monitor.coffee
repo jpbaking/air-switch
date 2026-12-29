@@ -183,10 +183,10 @@ module.exports = class WebRequestMonitor
               delete info.requestStatus[requestId]
         )
         info.requestCount = Object.keys(info.requests).length
-        # if it still exceed MAXREQUESTCACHE, just clean all by reset it
+        # Still too many: start over, counting from the current request.
         if info.requestCount > MAXREQUESTCACHE
-          @tabInfo[tab.id] = @_newTabInfo()
-          return
+          for own key, value of @_newTabInfo()
+            info[key] = value
       reqInfo = info.requests[req.requestId] || {}
       statusObj = {}
       statusObj[status] = req.timeStamp || Date.now()

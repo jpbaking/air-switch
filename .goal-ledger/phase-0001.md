@@ -1,6 +1,6 @@
 # phase-0001 — Close the security gaps and the monitor crash
 
-- Status: ongoing
+- Status: done
 - Owner: planner
 - Depends on: none
 - Goal: No other extension can read settings, no extension page can load remote content, and busy tabs don't crash the monitor.
@@ -17,9 +17,9 @@ Decided policy: only the extension's own files, plus data: images and fonts and 
 - Out: stored option names and backup format
 
 ## Sub-tasks
-1. [todo] Delete external_api.coffee, the switched-off SwitchySharp bridge and every use of them — done when: `rg -i 'externalapi|onConnectExternal|switchysharp' omega-target-chromium-extension/src omega-target-chromium-extension/index.coffee` finds nothing
-2. [todo] Add the content security policy to both manifests — done when: an e2e test restores custom CSS with a remote url() and @import and the test server receives no request, in Chromium and Firefox
-3. [todo] Fix the undefined `tab` in web_request_monitor.coffee setTabRequestInfo and keep its counters right after the reset — done when: a test with more than 1,000 failed requests passes and fails on the old code
+1. [done] Delete external_api.coffee, the switched-off SwitchySharp bridge and every use of them — done when: `rg -i 'externalapi|onConnectExternal|switchysharp' omega-target-chromium-extension/src omega-target-chromium-extension/index.coffee` finds nothing
+2. [done] Add the content security policy to both manifests — done when: an e2e test restores custom CSS with a remote url() and @import and the test server receives no request, in Chromium and Firefox
+3. [done] Fix the undefined `tab` in web_request_monitor.coffee setTabRequestInfo and keep its counters right after the reset — done when: a test with more than 1,000 failed requests passes and fails on the old code
 
 ## Verify
 ```sh
@@ -32,6 +32,7 @@ npm run lint && npm run build && npm run test:bundle && npm run test:e2e
 ## Log
 - drafted
 - started
+- completed
 
 ## Evidence
-- none yet
+- lint, 14 bundle tests and 15 browser tests pass; the CSS and monitor tests fail on the 2.1.0 code

@@ -23,7 +23,6 @@ export interface PopupAppProps {
   /** Defaults to `window.location.hash`. */
   hash?: string;
   closeWindow?: () => void;
-  navigate?: (href: string) => void;
   inspectNetwork?: () => void;
 }
 
@@ -45,14 +44,13 @@ export interface PageState {
   currentDomain?: string;
   subdomain?: string;
   tempRuleProfileName?: string;
+  tempRuleCount?: number;
 }
 
 const defaultClose = () => {
-  (window.top ?? window).close();
-};
-
-const defaultNavigate = (href: string) => {
-  window.location.href = href;
+  window.close();
+  // Opened as a tab, the popup stays. Show the new state then.
+  setTimeout(() => window.location.reload(), 300);
 };
 
 /** Options-page hash in the React router format (`#/profile/<name>`, `#/general`). */
@@ -102,7 +100,6 @@ function buildPopupData(
 export const PopupApp: React.FC<PopupAppProps> = ({
   hash = typeof window !== 'undefined' ? window.location.hash : '',
   closeWindow = defaultClose,
-  navigate = defaultNavigate,
   inspectNetwork = openNetworkInspector,
 }) => {
   const target = useOmegaTarget();
@@ -193,6 +190,7 @@ export const PopupApp: React.FC<PopupAppProps> = ({
         'validResultProfiles',
         'refreshOnProfileChange',
         'externalProfile',
+        'showExternalProfile',
         'proxyNotControllable',
         'lastProfileNameForCondition',
       ])
@@ -200,6 +198,7 @@ export const PopupApp: React.FC<PopupAppProps> = ({
     const pagePromise = Promise.all([
       Promise.resolve(target.state('currentProfileCanAddRule')),
       Promise.resolve(target.getActivePageInfo()),
+      Promise.resolve(target.getTempRules()),
     ]);
 
     statePromise.then(async (values) => {
@@ -211,6 +210,7 @@ export const PopupApp: React.FC<PopupAppProps> = ({
         validResultProfiles,
         refreshOnProfileChange,
         externalProfile,
+        showExternalProfile,
         notControllable,
         lastProfileNameForCondition,
       ] = values as [
@@ -220,6 +220,7 @@ export const PopupApp: React.FC<PopupAppProps> = ({
         string[] | undefined,
         boolean | undefined,
         OmegaProfile | null | undefined,
+        boolean | undefined,
         string | null | undefined,
         string | undefined,
       ];
@@ -235,7 +236,7 @@ export const PopupApp: React.FC<PopupAppProps> = ({
         currentProfileName ?? '',
         !!isSystemProfile,
         validResultProfiles,
-        externalProfile
+        showExternalProfile === false ? null : externalProfile
       );
       refreshOnProfileChangeRef.current = !!refreshOnProfileChange;
       if (
@@ -247,9 +248,12 @@ export const PopupApp: React.FC<PopupAppProps> = ({
       setData(popupData);
       setLoaded(true);
 
-      const [canAddRule, info] = await pagePromise;
+      const [canAddRule, info, tempRules] = await pagePromise;
       if (cancelled) return;
-      const nextPage: PageState = { canAddRule: !!canAddRule };
+      const nextPage: PageState = {
+        canAddRule: !!canAddRule,
+        tempRuleCount: Object.keys(tempRules ?? {}).length,
+      };
       if (info) {
         nextPage.tempRuleProfileName = info.tempRuleProfileName;
         if (info.tempRuleProfileName) preselectedRef.current = info.tempRuleProfileName;
@@ -266,13 +270,7 @@ export const PopupApp: React.FC<PopupAppProps> = ({
     };
   }, [target]);
 
-  const returnToMenu = useCallback(() => {
-    if (hash.indexOf('!') >= 0) {
-      navigate('popup/index.html');
-      return;
-    }
-    setView('menu');
-  }, [hash, navigate]);
+  const returnToMenu = useCallback(() => setView('menu'), []);
 
   const applyProfile = useCallback(
     (profile: OmegaProfile) => {
@@ -311,6 +309,12 @@ export const PopupApp: React.FC<PopupAppProps> = ({
         target.state('lastProfileNameForCondition', profileName);
         return refresh();
       }),
+    [target, refresh]
+  );
+
+  const clearTempRule = useCallback(
+    (domain: string, profileName: string) =>
+      Promise.resolve(target.addTempRule(domain, profileName, -1)).then(() => refresh()),
     [target, refresh]
   );
 
@@ -424,6 +428,7 @@ export const PopupApp: React.FC<PopupAppProps> = ({
           target.openManage();
           closeWindow();
         }}
+        onLearnMore={() => openOptions(optionsHash('/general'))}
       />
     );
   }
@@ -485,6 +490,8 @@ export const PopupApp: React.FC<PopupAppProps> = ({
       onSetDefaultProfile={setDefaultProfile}
       onAddRule={prepareConditionForm}
       onAddTempRule={addTempRule}
+      onClearTempRule={clearTempRule}
+      onOpenTempRules={() => Promise.resolve(target.openTempRules()).then(() => closeWindow())}
       onShowRequestInfo={() => setView('requestInfo')}
       onOpenOptions={() => openOptions()}
     />

@@ -108,7 +108,8 @@ test('a switch profile routes by rule', async () => {
 test('the popup lists the profiles and switches between them', async () => {
   const popup = await context.newPage();
   watch(popup, 'popup');
-  await popup.goto(`${base}/popup.html`);
+  // The page the toolbar button opens.
+  await popup.goto(await worker.evaluate(() => chrome.action.getPopup({})));
   for (const name of [/proxy/i, /auto switch/i, /direct/i]) {
     await popup.getByText(name).first().waitFor({ timeout: 5000 });
   }
@@ -121,6 +122,22 @@ test('the popup lists the profiles and switches between them', async () => {
     throw new Error(`still ${(await proxySettings()).mode}`);
   });
   if (!popup.isClosed()) await popup.close();
+});
+
+test('the popup keeps every profile within reach', async () => {
+  const saved = await send('getAll');
+  const many = Object.fromEntries(Array.from({ length: 30 }, (_, i) =>
+    [`+p${i}`, { ...saved['+proxy'], name: `p${i}` }]));
+  await send('reset', { ...saved, ...many });
+  const popup = await context.newPage();
+  watch(popup, 'popup');
+  await popup.setViewportSize({ width: 300, height: 600 }); // Chromium's limit for popups.
+  await popup.goto(await worker.evaluate(() => chrome.action.getPopup({})));
+  await popup.getByRole('button', { name: 'Options' }).scrollIntoViewIfNeeded();
+  await popup.getByRole('button', { name: 'Options' }).click({ trial: true });
+  assert.equal(await popup.evaluate(() => document.documentElement.scrollWidth), 300);
+  await popup.close();
+  await send('reset', saved);
 });
 
 test('options can be exported and restored', async () => {

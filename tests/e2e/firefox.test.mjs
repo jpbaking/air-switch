@@ -21,12 +21,15 @@ async function start(t) {
   const { command, run, close } = await launchFirefox(path.join(root, 'profile'));
   t.after(close);
   const dir = path.join(root, 'extension');
-  const load = () => command('Addon:Install', { path: dir, temporary: true, allowPrivateBrowsing: true });
+  const load = (allowPrivateBrowsing = true) =>
+    command('Addon:Install', { path: dir, temporary: true, allowPrivateBrowsing });
 
-  const inOptions = async (body) => {
+  const inOptions = (body) => inPage('options.html', body);
+  // `shown` is the page that ends up in the tab, if `file` sends the user elsewhere.
+  const inPage = async (file, body, shown = file) => {
     await run('chrome', `
-      const url = WebExtensionPolicy.getByID('${ID}').getURL('options.html');
-      const tab = gBrowser.addTab(url, { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+      const url = WebExtensionPolicy.getByID('${ID}').getURL('${shown}');
+      const tab = gBrowser.addTab(WebExtensionPolicy.getByID('${ID}').getURL('${file}'), { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
       gBrowser.selectedTab = tab;
       const { promise, resolve } = Promise.withResolvers();
       const timer = setInterval(() => {
@@ -39,10 +42,15 @@ async function start(t) {
       await promise;`);
     await command('Marionette:SetContext', { value: 'content' });
     const handles = await command('WebDriver:GetWindowHandles');
-    await command('WebDriver:SwitchToWindow', { handle: handles.at(-1) });
+    // The options page may have opened by itself, as it does after installing.
+    for (const handle of handles.reverse()) {
+      await command('WebDriver:SwitchToWindow', { handle });
+      const { value } = await command('WebDriver:GetCurrentURL');
+      if (new URL(value).pathname === `/${shown}`) break;
+    }
     return run('content', body);
   };
-  return { command, run, dir, load, inOptions };
+  return { command, run, dir, load, inOptions, inPage };
 }
 
 test('an update in Firefox keeps the settings and clears old logs', { skip, timeout: 90000 }, async (t) => {
@@ -97,3 +105,18 @@ test('custom CSS cannot make a page load anything in Firefox', { skip, timeout: 
   assert.equal(outline, '7px');
   assert.deepEqual(tracker.seen, []);
 });
+
+for (const allowed of [true, false]) {
+  const shows = allowed ? 'the profiles' : 'what to allow';
+  test(`the popup in Firefox shows ${shows}`, { skip, timeout: 30000 }, async (t) => {
+    const { dir, load, inPage } = await start(t);
+    install(dir, { manifest: 'manifest-firefox.json' });
+    await load(allowed);
+    const seen = await inPage('popup.html', `
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      return { popup: await browser.action.getPopup({}), text: document.body.innerText };`,
+    allowed ? 'popup.html' : 'popup/grant_permissions.html');
+    assert.match(seen.popup, /\/popup\.html$/);
+    assert.match(seen.text, allowed ? /auto switch/i : /private browsing/i);
+  });
+}

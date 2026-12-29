@@ -9,6 +9,7 @@ export interface ProxyNotControllableViewProps {
   reason: string;
   onCancel: () => void;
   onManage: () => void;
+  onLearnMore: () => void;
 }
 
 /** Falls back to the generic details message when no reason-specific one exists. */
@@ -27,6 +28,7 @@ export const ProxyNotControllableView: React.FC<ProxyNotControllableViewProps> =
   reason,
   onCancel,
   onManage,
+  onLearnMore,
 }) => {
   const target = useOmegaTarget();
   return (
@@ -38,6 +40,9 @@ export const ProxyNotControllableView: React.FC<ProxyNotControllableViewProps> =
     <p className="as-help">{detailsMessage(target, reason)}</p>
     <div className="as-popup-actions proxy-not-controllable-controls">
       <Button onClick={onCancel}>{tr('dialog_cancel')}</Button>
+      <Button variant="ghost" onClick={onLearnMore}>
+        {tr('popup_learnMore')}
+      </Button>
       <Button variant="primary" onClick={onManage}>
         {tr('popup_proxyNotControllableManage')}
       </Button>

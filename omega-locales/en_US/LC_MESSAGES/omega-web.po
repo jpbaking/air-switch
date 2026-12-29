@@ -1242,6 +1242,9 @@ msgstr ""
 "You can't enable two (or more) versions of AirSwitch at the same time. "
 "Please disable one of them."
 
+msgid "popup_learnMore"
+msgstr "Learn more"
+
 msgid "popup_proxyNotControllableManage"
 msgstr "Manage extensions"
 

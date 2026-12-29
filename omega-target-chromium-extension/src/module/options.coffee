@@ -74,7 +74,7 @@ class ChromeOptions extends OmegaTarget.Options
         if not @_options['-enableQuickSwitch']
           # If we reach here, then the browser does not support popup.
           # Let's open the popup page in a tab.
-          chrome.tabs.create(url: 'popup/index.html')
+          chrome.tabs.create(url: 'popup.html')
           return
         profiles = @_options['-quickSwitchProfiles']
         index = profiles.indexOf(@_currentProfileName)
@@ -174,7 +174,7 @@ class ChromeOptions extends OmegaTarget.Options
     if quickSwitch
       chrome.action.setPopup({popup: ''})
     else
-      chrome.action.setPopup({popup: globalThis.POPUPHTMLURL})
+      chrome.action.setPopup({popup: 'popup.html'})
 
     chrome.contextMenus?.update('enableQuickSwitch', {checked: !!quickSwitch})
     Promise.resolve()

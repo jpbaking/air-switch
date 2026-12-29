@@ -165,6 +165,8 @@ export interface OmegaTargetApi {
   applyProfile(name: string): Promise<unknown>;
   applyProfileNoReply(name: string): void;
   addTempRule(domain: string, profileName: string, toggle?: number): Promise<unknown>;
+  getTempRules(): Promise<Record<string, unknown> | undefined>;
+  openTempRules(): Promise<void>;
   addCondition(condition: OmegaCondition | OmegaCondition[], profileName: string): Promise<unknown>;
   addProfile(profile: OmegaProfile): Promise<unknown>;
   setDefaultProfile(profileName: string, defaultProfileName: string): Promise<unknown>;

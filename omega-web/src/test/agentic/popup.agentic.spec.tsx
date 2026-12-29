@@ -136,7 +136,6 @@ function makePopupTarget(setup: PopupSetup = {}) {
 
 function renderPopup(target: OmegaTargetApi, hash = '', overrides: Partial<PopupAppProps> = {}) {
   const closeWindow = vi.fn();
-  const navigate = vi.fn();
   const inspectNetwork = vi.fn();
   window.OmegaTargetWeb = target;
   const utils = render(
@@ -144,13 +143,12 @@ function renderPopup(target: OmegaTargetApi, hash = '', overrides: Partial<Popup
       <PopupApp
         hash={hash}
         closeWindow={closeWindow}
-        navigate={navigate}
         inspectNetwork={inspectNetwork}
         {...overrides}
       />
     </OmegaTargetProvider>
   );
-  return { ...utils, closeWindow, navigate, inspectNetwork };
+  return { ...utils, closeWindow, inspectNetwork };
 }
 
 /** Renders a standalone popup view with the target available to tr/dispName. */
@@ -379,37 +377,37 @@ describe('logic.ts — openNetworkInspector', () => {
     else (globalThis as ChromeGlobal).chrome = originalChrome;
   });
 
-  it('opens the network inspector for the active tab', () => {
+  it('opens the network inspector for the active tab', async () => {
     const create = vi.fn();
     (globalThis as ChromeGlobal).chrome = {
       runtime: { getURL: vi.fn((path: string) => 'chrome-extension://abc/' + path) },
-      tabs: { create },
+      tabs: { create, query: vi.fn(async () => [{ id: 42 }]) },
     };
-    openNetworkInspector('?activeTabId=42');
+    await openNetworkInspector();
     expect(create).toHaveBeenCalledWith({
       url: 'chrome-extension://abc/popup/network/index.html?tabId=42',
     });
   });
 
-  it('omits tabId when activeTabId is missing', () => {
+  it('omits tabId when there is no active tab', async () => {
     const create = vi.fn();
     (globalThis as ChromeGlobal).chrome = {
       runtime: { getURL: (path: string) => path },
-      tabs: { create },
+      tabs: { create, query: vi.fn(async () => []) },
     };
-    openNetworkInspector('?other=1');
+    await openNetworkInspector();
     expect(create).toHaveBeenCalledWith({ url: 'popup/network/index.html' });
   });
 
-  it('does nothing without a usable chrome API', () => {
+  it('does nothing without a usable chrome API', async () => {
     delete (globalThis as ChromeGlobal).chrome;
-    expect(() => openNetworkInspector('?activeTabId=1')).not.toThrow();
+    await openNetworkInspector();
     (globalThis as ChromeGlobal).chrome = { runtime: {}, tabs: {} };
-    expect(() => openNetworkInspector('?activeTabId=1')).not.toThrow();
+    await openNetworkInspector();
     (globalThis as ChromeGlobal).chrome = { runtime: { getURL: () => '' } };
-    expect(() => openNetworkInspector('?activeTabId=1')).not.toThrow();
+    await openNetworkInspector();
     (globalThis as ChromeGlobal).chrome = { runtime: { getURL: () => '' }, tabs: {} };
-    expect(() => openNetworkInspector('?activeTabId=1')).not.toThrow();
+    await openNetworkInspector();
   });
 });
 
@@ -444,7 +442,7 @@ describe('ProxyNotControllableView', () => {
     target.getMessage = (key: string) =>
       key === 'popup_proxyNotControllableDetails_policy' ? 'Policy details' : '';
     renderView(
-      <ProxyNotControllableView reason="policy" onCancel={vi.fn()} onManage={vi.fn()} />,
+      <ProxyNotControllableView reason="policy" onCancel={vi.fn()} onManage={vi.fn()} onLearnMore={vi.fn()} />,
       target
     );
     expect(screen.getByRole('alert')).toBeInTheDocument();
@@ -456,7 +454,7 @@ describe('ProxyNotControllableView', () => {
     const target = createFallbackOmegaTarget();
     target.getMessage = () => '';
     renderView(
-      <ProxyNotControllableView reason="unknown" onCancel={vi.fn()} onManage={vi.fn()} />,
+      <ProxyNotControllableView reason="unknown" onCancel={vi.fn()} onManage={vi.fn()} onLearnMore={vi.fn()} />,
       target
     );
     expect(screen.getByText('popup_proxyNotControllable_unknown')).toBeInTheDocument();
@@ -469,7 +467,7 @@ describe('ProxyNotControllableView', () => {
       throw new Error('boom');
     };
     renderView(
-      <ProxyNotControllableView reason="policy" onCancel={vi.fn()} onManage={vi.fn()} />,
+      <ProxyNotControllableView reason="policy" onCancel={vi.fn()} onManage={vi.fn()} onLearnMore={vi.fn()} />,
       target
     );
     // detailsMessage swallows the error; tr() also falls back to the key.
@@ -483,7 +481,7 @@ describe('ProxyNotControllableView', () => {
     const target = createFallbackOmegaTarget();
     target.getMessage = testGetMessage;
     renderView(
-      <ProxyNotControllableView reason="policy" onCancel={onCancel} onManage={onManage} />,
+      <ProxyNotControllableView reason="policy" onCancel={onCancel} onManage={onManage} onLearnMore={vi.fn()} />,
       target
     );
     fireEvent.click(screen.getByRole('button', { name: 'dialog_cancel' }));
@@ -785,6 +783,8 @@ function makeMenuProps(overrides: Partial<Parameters<typeof PopupMenuView>[0]> =
     onSetDefaultProfile: vi.fn(),
     onAddRule: vi.fn(),
     onAddTempRule: vi.fn(),
+    onClearTempRule: vi.fn(),
+    onOpenTempRules: vi.fn(),
     onShowRequestInfo: vi.fn(),
     onOpenOptions: vi.fn(),
     ...overrides,
@@ -1534,24 +1534,23 @@ describe('PopupApp — add rule view', () => {
     expect(screen.getByRole('button', { name: 'options_resultProfile' })).toHaveTextContent('work');
   });
 
-  it('disables submit on an empty pattern and returns to the quick popup on cancel', async () => {
+  it('disables submit on an empty pattern and returns to the menu on cancel', async () => {
     const { target } = makePopupTarget({ pageInfo: examplePage });
-    const { navigate } = renderPopup(target, '#!addRule');
+    renderPopup(target, '#!addRule');
     const input = await screen.findByLabelText('options_conditionDetails');
     fireEvent.change(input, { target: { value: '' } });
     expect(screen.getByRole('button', { name: 'popup_addCondition' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'dialog_cancel' }));
-    expect(navigate).toHaveBeenCalledWith('popup/index.html');
+    await waitMenu();
   });
 
   it('returns to the menu view when the popup has no hash', async () => {
     const { target } = makePopupTarget({ pageInfo: examplePage });
-    const { navigate } = renderPopup(target);
+    renderPopup(target);
     await waitMenu();
     fireEvent.click(screen.getByRole('button', { name: 'popup_addCondition' }));
     await screen.findByLabelText('options_conditionDetails');
     fireEvent.click(screen.getByRole('button', { name: 'dialog_cancel' }));
-    expect(navigate).not.toHaveBeenCalled();
     await waitMenu();
   });
 
@@ -1750,28 +1749,6 @@ describe('PopupApp — request info flows', () => {
     expect(screen.getByRole('button', { name: /popup_requestErrorCount 8/ })).toBeInTheDocument();
     emitRequestInfo({ errorCount: 0, domains: [], summary: {} });
     expect(screen.getByRole('button', { name: /popup_requestErrorCount 0/ })).toBeInTheDocument();
-  });
-
-  it('navigates to the quick popup via the default navigate implementation', async () => {
-    const originalDescriptor = Object.getOwnPropertyDescriptor(window, 'location')!;
-    Object.defineProperty(window, 'location', {
-      value: { href: '', hash: '#!requestInfo', search: '' },
-      configurable: true,
-      writable: true,
-    });
-    try {
-      const { target } = makePopupTarget({ pageInfo: examplePage });
-      window.OmegaTargetWeb = target;
-      render(
-        <OmegaTargetProvider target={target}>
-          <PopupApp hash="#!requestInfo" closeWindow={vi.fn()} />
-        </OmegaTargetProvider>
-      );
-      fireEvent.click(await screen.findByRole('button', { name: 'dialog_cancel' }));
-      expect((window.location as unknown as { href: string }).href).toBe('popup/index.html');
-    } finally {
-      Object.defineProperty(window, 'location', originalDescriptor);
-    }
   });
 });
 

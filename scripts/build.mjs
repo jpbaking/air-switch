@@ -15,7 +15,7 @@ const out = (...parts) => from(extension, 'build', ...parts);
 
 // Extension locale -> folder in omega-locales.
 const locales = {
-  en: 'en_US', zh: 'zh_CN', cs: 'cs', fa: 'fa', ko: 'ko_KR', ru: 'ru', zh_CN: 'zh_CN', zh_TW: 'zh_TW',
+  en: 'en_US', zh: 'zh_CN', cs: 'cs', es: 'es', fa: 'fa', ko: 'ko_KR', ru: 'ru', uk: 'uk', zh_CN: 'zh_CN', zh_TW: 'zh_TW',
 };
 
 function write(file, content) {
@@ -70,11 +70,6 @@ async function buildBundles() {
     globalBundle('omega-pac', 'OmegaPac', pac),
     globalBundle('omega-target', 'OmegaTarget', out('js/omega_target.min.js')),
     globalBundle(extension, 'OmegaTargetChromium', out('js/omega_target_chromium_extension.min.js')),
-    bundle({
-      entryPoints: [from(extension, 'src/js/omega_webext_proxy_script.js')],
-      outfile: out('js/omega_webext_proxy_script.min.js'),
-      alias: { ...common.alias, 'omega-pac': from('omega-pac/index.coffee') },
-    }),
   ]);
   copy(pac, out('js/omega_pac.min.js'));
 }
@@ -106,13 +101,17 @@ function convertMessage(text) {
 }
 
 function buildLocales() {
+  const catalog = (folder) =>
+    po.parse(fs.readFileSync(from('omega-locales', folder, 'LC_MESSAGES/omega-web.po'))).translations;
+  // Other languages still have strings of features that were removed.
+  const used = new Set(Object.keys(catalog('en_US')['']));
   for (const [locale, folder] of Object.entries(locales)) {
-    const { translations } = po.parse(fs.readFileSync(from('omega-locales', folder, 'LC_MESSAGES/omega-web.po')));
+    const translations = catalog(folder);
     const messages = {};
     for (const [context, entries] of Object.entries(translations)) {
       for (const [id, entry] of Object.entries(entries)) {
         const key = context ? `${context}\u0004${id}` : id;
-        if (key && !entry.comments?.flag?.includes('fuzzy')) messages[key] = convertMessage(entry.msgstr[0]);
+        if (key && used.has(key) && !entry.comments?.flag?.includes('fuzzy')) messages[key] = convertMessage(entry.msgstr[0]);
       }
     }
     write(out('_locales', locale, 'messages.json'), JSON.stringify(messages));
@@ -122,7 +121,7 @@ function buildLocales() {
 function copyFiles() {
   copy(from('omega-web/src/js'), out('js'));
   copy(from('omega-web/src/popup'), out('popup'));
-  copy(from('omega-web/img'), out('img'));
+  copy(from('omega-web/img'), out('img'), { skip: [from('omega-web/img/icons/omega-128.svg')] });
   copy(from('omega-web/lib'), out('lib'));
 
   const vendor = from('omega-web/vendor/zero-dependencies');

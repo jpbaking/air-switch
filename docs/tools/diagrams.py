@@ -2,7 +2,7 @@
 
 Usage: python3 diagrams.py [output-dir]
 The visual language (colors, node shapes, animated flow lines) matches
-https://rusty-conduit.lazyway.io/ so the two sites read as one family.
+https://rustyconduit.lazyway.io/ so the two sites read as one family.
 """
 import pathlib
 import sys

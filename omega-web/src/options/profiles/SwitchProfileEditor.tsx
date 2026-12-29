@@ -10,14 +10,17 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import { Button, Card, ProfileSelect } from '../../components/ui';
-import { tr } from '../../lib/i18n';
+import { Button, Card, InputWithClear, ProfileSelect } from '../../components/ui';
+import { dispName, tr } from '../../lib/i18n';
+import { getOmegaPac } from '../../lib/pac';
 import { useOmegaTarget } from '../../lib/omegaTarget';
 import type { OmegaRule, SwitchProfile } from '../../lib/types';
 import { useOptions } from '../OptionsContext';
 import { deepClone, profileByName } from '../helpers';
 import { RuleRemoveConfirmModal } from '../modals/RuleRemoveConfirmModal';
 import { RuleResetConfirmModal } from '../modals/RuleResetConfirmModal';
+import { conditionText, findHiddenRules } from './hiddenRules';
+import { RuleTester } from './RuleTester';
 import {
   getSwitchyRuleList,
   parseOmegaRules,
@@ -60,6 +63,16 @@ export function newRuleFor(rules: OmegaRule[], defaultProfileName: string): Omeg
     profileName: defaultProfileName,
   };
 }
+
+/** What the rule search looks at: the condition as text, the profile and the note. */
+function ruleText(rule: OmegaRule): string {
+  const { _savedCondition, note } = rule as RuleWithNote & { _savedCondition?: OmegaRule['condition'] };
+  const condition = _savedCondition ?? rule.condition;
+  const text = condition.pattern ?? conditionText(condition) ?? '';
+  return [text, dispName(rule.profileName), note ?? ''].join('\n').toLowerCase();
+}
+
+const SEARCH_FROM = 6;
 
 export function moveItem<T>(list: T[], from: number, to: number): void {
   if (from === to || to < 0 || to >= list.length) return;
@@ -124,6 +137,21 @@ export const SwitchProfileEditor: React.FC<ProfileEditorProps> = ({
       if (list[index]) mutate(list[index]);
     });
 
+  const hiddenBy = useMemo(() => findHiddenRules(rules), [rules]);
+  const [testedRule, setTestedRule] = useState<number | undefined>();
+
+  // == Search ==
+  // The rules found stay listed while they are edited, even if they no longer fit the search.
+  const [search, setSearch] = useState('');
+  const [ruleOrder, setRuleOrder] = useState(0);
+  const orderChanged = () => setRuleOrder((n) => n + 1);
+  const found = useMemo(() => {
+    const words = search.trim().toLowerCase();
+    if (!words) return null;
+    return new Set(rules.flatMap((rule, i) => (ruleText(rule).includes(words) ? [i] : [])));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, ruleOrder, rules.length]);
+
   const [pendingFocus, setPendingFocus] = useState<number | null>(null);
   useEffect(() => {
     if (pendingFocus === null) return;
@@ -136,6 +164,7 @@ export const SwitchProfileEditor: React.FC<ProfileEditorProps> = ({
   }, [pendingFocus]);
 
   const addRule = () => {
+    setSearch('');
     updateRules((list) => {
       list.push(newRuleFor(list, effectiveDefault));
     });
@@ -143,19 +172,25 @@ export const SwitchProfileEditor: React.FC<ProfileEditorProps> = ({
   };
 
   const cloneRule = (index: number) => {
+    orderChanged();
     updateRules((list) => {
       if (list[index]) list.splice(index + 1, 0, deepClone(list[index]));
     });
     setPendingFocus(index + 1);
   };
 
-  const moveRule = (from: number, to: number) => updateRules((list) => moveItem(list, from, to));
+  const moveRule = (from: number, to: number) => {
+    orderChanged();
+    updateRules((list) => moveItem(list, from, to));
+  };
 
   const [removeIndex, setRemoveIndex] = useState<number | null>(null);
-  const removeRuleNow = (index: number) =>
+  const removeRuleNow = (index: number) => {
+    orderChanged();
     updateRules((list) => {
       list.splice(index, 1);
     });
+  };
   const removeRule = (index: number) => {
     if (options?.['-confirmDeletion']) setRemoveIndex(index);
     else removeRuleNow(index);
@@ -365,6 +400,10 @@ export const SwitchProfileEditor: React.FC<ProfileEditorProps> = ({
         </Card>
       )}
 
+      {options && getOmegaPac() && (
+        <RuleTester profileName={profile.name} options={options} onMatch={setTestedRule} />
+      )}
+
       <Card
         title={tr('options_group_switchRules')}
         headerRight={
@@ -407,6 +446,21 @@ export const SwitchProfileEditor: React.FC<ProfileEditorProps> = ({
           <div className="as-alert as-alert-danger" style={{ marginBottom: 12 }}>
             <AlertTriangle size={14} />{' '}
             <span dangerouslySetInnerHTML={{ __html: tr('condition_alert_fullUrlLimitation') }} />
+          </div>
+        )}
+
+        {!editSource && (rules.length >= SEARCH_FROM || search) && (
+          <div className="as-rule-search">
+            <InputWithClear
+              type="text"
+              aria-label={tr('options_searchRules')}
+              placeholder={tr('options_searchRules')}
+              value={search}
+              onChange={setSearch}
+            />
+            <span className="as-help" role="status">
+              {found && tr('options_searchRulesCount', [String(found.size), String(rules.length)])}
+            </span>
           </div>
         )}
 
@@ -453,7 +507,7 @@ export const SwitchProfileEditor: React.FC<ProfileEditorProps> = ({
                 </tr>
               </thead>
               <tbody>
-                {rules.map((rule, index) => (
+                {rules.map((rule, index) => (!found || found.has(index)) && (
                   <SwitchRuleRow
                     key={index}
                     rule={rule}
@@ -463,6 +517,9 @@ export const SwitchProfileEditor: React.FC<ProfileEditorProps> = ({
                     resultProfiles={resultProfiles}
                     options={options}
                     showNotes={showNotes}
+                    sortable={!found}
+                    isTested={testedRule === index}
+                    hiddenBy={hiddenBy.get(index)}
                     isDragging={dragIndex === index}
                     isDropTarget={dragIndex !== null && overIndex === index && dragIndex !== index}
                     onChange={(mutate) => updateRule(index, mutate)}

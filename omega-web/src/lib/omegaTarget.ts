@@ -74,6 +74,8 @@ export function createFallbackOmegaTarget(): OmegaTargetApi {
     applyProfile: () => Promise.resolve(),
     applyProfileNoReply: () => {},
     addTempRule: () => Promise.resolve(),
+    getTempRules: () => Promise.resolve({}),
+    openTempRules: () => Promise.resolve(),
     addCondition: () => Promise.resolve(),
     addProfile: () => Promise.resolve(),
     setDefaultProfile: () => Promise.resolve(),

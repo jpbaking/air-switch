@@ -10,12 +10,14 @@ description: AirSwitch collects nothing, uploads nothing, and makes zero externa
 ## Data Storage
 - All proxy profiles, switch rules, and settings are stored **locally** in your browser's extension storage (`chrome.storage.local` / `IndexedDB`).
 - AirSwitch does **not** use cloud sync (`chrome.storage.sync`, GitHub Gist, or WebDAV).
-- Local backups exported via **Import/Export → Make backup** are saved directly to your device and never transmitted anywhere.
+- Local backups exported via **Import/Export → Make backup** are saved directly to your device and never transmitted anywhere. They include your proxy passwords unless you clear **Include proxy passwords**.
+- When you restore a backup, AirSwitch keeps one copy of your previous settings, including passwords, in `IndexedDB` on your device, so you can undo the restore. The next restore replaces it, and removing the extension deletes it.
 
 ## Network Activity
 - AirSwitch contains **no** telemetry, analytics, crash reporting, ads, or remote update fetchers.
 - AirSwitch does **not** download remote PAC URLs, online rule lists, or remote backup files.
 - The only `fetch` calls in the extension read static theme files bundled inside the extension package itself.
+- The extension's pages have a content security policy that stops them from loading anything from the internet, including from your own custom CSS.
 
 ## Permissions
 - `proxy`: Required to apply your chosen proxy profile or Auto Switch PAC script.

@@ -8,7 +8,7 @@ import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { SECRET, readState } from './in-page.mjs';
+import { SECRET, readState, startTracker } from './in-page.mjs';
 import { openSockets, startTunnel } from './tunnel.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -59,6 +59,7 @@ before(async () => {
     channel: 'chromium',
     args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`],
   });
+  context.setDefaultTimeout(10000);
   worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
   worker.on('console', (m) => m.type() === 'error' && problems.push(`worker: ${m.text()}`));
   base = `chrome-extension://${new URL(worker.url()).host}`;
@@ -88,6 +89,19 @@ test('the options page saves a proxy server', async () => {
   }, proxyPort, { timeout: 5000 }));
 });
 
+test('a new rule can change its condition type', async () => {
+  await send('setState', { 'web.switchGuide': 'shown' });
+  await options.goto(`${base}/options.html#/profile/auto%20switch`);
+  await options.getByLabel('URL to try').fill('http://www.example.com/');
+  await options.getByRole('button', { name: /add condition/i }).click();
+  const row = options.locator('tr[data-testid^="switch-rule-"]').last();
+  for (const label of ['IP / CIDR', 'Host wildcard', 'IP / CIDR', 'URL regex']) {
+    await row.locator('select').first().selectOption({ label });
+  }
+  await row.locator('input[type="text"]').first().fill('^http://new\\.test/', { timeout: 5000 });
+  await options.getByRole('button', { name: /discard changes/i }).click();
+});
+
 test('a fixed profile sends traffic through the proxy', async () => {
   await send('applyProfile', 'proxy');
   assert.equal((await proxySettings()).mode, 'fixed_servers');
@@ -108,7 +122,8 @@ test('a switch profile routes by rule', async () => {
 test('the popup lists the profiles and switches between them', async () => {
   const popup = await context.newPage();
   watch(popup, 'popup');
-  await popup.goto(`${base}/popup.html`);
+  // The page the toolbar button opens.
+  await popup.goto(await worker.evaluate(() => chrome.action.getPopup({})));
   for (const name of [/proxy/i, /auto switch/i, /direct/i]) {
     await popup.getByText(name).first().waitFor({ timeout: 5000 });
   }
@@ -121,6 +136,42 @@ test('the popup lists the profiles and switches between them', async () => {
     throw new Error(`still ${(await proxySettings()).mode}`);
   });
   if (!popup.isClosed()) await popup.close();
+});
+
+test('the popup keeps every profile within reach', async () => {
+  const saved = await send('getAll');
+  const many = Object.fromEntries(Array.from({ length: 30 }, (_, i) =>
+    [`+p${i}`, { ...saved['+proxy'], name: `p${i}` }]));
+  await send('reset', { ...saved, ...many });
+  const popup = await context.newPage();
+  watch(popup, 'popup');
+  await popup.setViewportSize({ width: 300, height: 600 }); // Chromium's limit for popups.
+  await popup.goto(await worker.evaluate(() => chrome.action.getPopup({})));
+  await popup.getByRole('button', { name: 'Options' }).scrollIntoViewIfNeeded();
+  await popup.getByRole('button', { name: 'Options' }).click({ trial: true });
+  assert.equal(await popup.evaluate(() => document.documentElement.scrollWidth), 300);
+  await popup.close();
+  await send('reset', saved);
+});
+
+test('the browser knows the shortcuts, and they switch profiles', async () => {
+  const commands = await worker.evaluate(() => chrome.commands.getAll());
+  assert.deepEqual(commands.map(({ name }) => name).sort(),
+    ['_execute_action', 'last-profile', ...Array.from({ length: 9 }, (_, i) => `profile-${i + 1}`)]);
+  assert.equal(commands.find(({ name }) => name === 'profile-3').description, 'Switch to profile 3');
+  const current = async () => (await send('getState', 'currentProfileName')).currentProfileName;
+  const press = async (name, expected) => {
+    // Key presses that Playwright sends don't reach the browser's own shortcuts.
+    await worker.evaluate((command) => chrome.commands.onCommand.dispatch(command), name);
+    for (let i = 0; i < 25 && await current() !== expected; i += 1) await new Promise((r) => setTimeout(r, 40));
+    assert.equal(await current(), expected);
+  };
+  await send('applyProfile', 'direct');
+  await press('profile-1', 'proxy');
+  await press('profile-2', 'auto switch');
+  await press('last-profile', 'proxy');
+  await press('last-profile', 'auto switch');
+  await press('profile-9', 'auto switch');
 });
 
 test('options can be exported and restored', async () => {
@@ -182,11 +233,39 @@ test('restoring a backup keeps its contents out of the log', async () => {
   const backup = await send('getAll');
   backup['+proxy'].auth = { fallbackProxy: { username: 'me', password: SECRET } };
   await restoreFile('backup.bak', JSON.stringify(backup));
+  await options.getByRole('button', { name: 'Replace my settings' }).click();
   await options.getByText('Options imported.').first().waitFor();
   assert.equal((await send('getAll'))['+proxy'].auth.fallbackProxy.password, SECRET);
   const log = await readLog();
   assert.match(log, /Options#reset/);
   assert.ok(!log.includes(SECRET), 'the password is in the log');
+});
+
+test('a restore can be cancelled and undone, and a backup can leave out passwords', async () => {
+  await options.reload(); // Dismisses the message of the test before.
+  const original = await send('getAll');
+  const other = structuredClone(original);
+  delete other['+auto switch'];
+  await restoreFile('other.bak', JSON.stringify(other));
+  await options.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+  assert.deepEqual(await send('getAll'), original);
+
+  await restoreFile('other.bak', JSON.stringify(other));
+  await options.getByRole('button', { name: 'Replace my settings' }).click();
+  await options.getByText('Options imported.').first().waitFor();
+  assert.equal((await send('getAll'))['+auto switch'], undefined);
+  await options.reload(); // The copy has to outlive the page.
+  await options.getByRole('button', { name: 'Undo last restore' }).click();
+  await options.getByRole('button', { name: 'Replace my settings' }).click();
+  await options.getByText('Options imported.').first().waitFor();
+  assert.deepEqual(await send('getAll'), original);
+
+  await options.getByText('Include proxy passwords').click();
+  const [download] = await Promise.all([
+    options.waitForEvent('download'), options.getByRole('button', { name: 'Make backup' }).click()]);
+  const backup = fs.readFileSync(await download.path(), 'utf8');
+  assert.ok(!backup.includes(SECRET), 'the password is in the backup');
+  assert.equal(JSON.parse(backup)['+proxy'].auth.fallbackProxy.username, 'me');
 });
 
 test('a file that is not a backup is refused without changing anything', async () => {
@@ -198,6 +277,27 @@ test('a file that is not a backup is refused without changing anything', async (
     await options.reload(); // Dismisses the message.
   }
   assert.ok(!(await readLog()).includes(SECRET), 'the file is in the log');
+});
+
+test('custom CSS cannot make a page load anything from the network', async (t) => {
+  const tracker = await startTracker();
+  t.after(tracker.close);
+  const saved = await send('getAll');
+  await send('reset', { ...saved, '-customCss': tracker.css });
+  const page = await context.newPage();
+  for (const file of ['options.html', 'popup.html', 'popup/temp_rules/index.html', 'popup/network/index.html']) {
+    await page.goto(`${base}/${file}`);
+    await page.waitForFunction(() => getComputedStyle(document.body).outlineWidth === '7px');
+    await page.waitForTimeout(300);
+  }
+  await page.close();
+  await send('reset', saved);
+  assert.deepEqual(tracker.seen, []);
+});
+
+test('other extensions cannot connect', async () => {
+  assert.equal(await worker.evaluate(() => chrome.runtime.onConnectExternal.hasListeners()), false);
+  assert.equal(await worker.evaluate(() => chrome.runtime.onMessageExternal.hasListeners()), false);
 });
 
 test('no page and no background script reported an error', () => assert.deepEqual(problems, []));

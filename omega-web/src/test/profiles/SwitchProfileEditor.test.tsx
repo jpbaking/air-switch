@@ -481,6 +481,27 @@ describe('SwitchProfileEditor source mode', () => {
     });
   });
 
+  it('keeps a disabled IP rule intact through source mode', async () => {
+    window.OmegaPac = realOmegaPac;
+    const ip = { conditionType: 'IpCondition', ip: '10.0.0.0', prefixLength: 8 };
+    const base = switchOptions({
+      '+auto': {
+        name: 'auto', profileType: 'SwitchProfile', color: '#9d9', defaultProfileName: 'direct',
+        rules: [{ condition: ip, profileName: 'work' }],
+      },
+    });
+    const target = await openEditor(base);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Enable rule #1' }));
+    const source = screen.getByRole('button', { name: /options_profileEditSource/ });
+    fireEvent.click(source);
+    expect(sourceArea().value).toContain('Disabled: Ip: 10.0.0.0/8 +work');
+    fireEvent.click(source);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Enable rule #1' }));
+    fireEvent.click(screen.getByRole('button', { name: /options_addCondition/ }));
+    const result = await applyAndGetOptions(target, base);
+    expect((result['+auto'] as SwitchProfile).rules[0].condition).toEqual(ip);
+  });
+
   it('shows condition details for IP, HostLevels, Time, Weekday and disabled rules in delete confirmation', async () => {
     const base = switchOptions({
       '-confirmDeletion': true,

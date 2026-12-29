@@ -25,14 +25,15 @@ telemetry.
 ## Features
 
 - 🔒 **Strictly offline / zero egress**: removed GitHub Gist sync, WebDAV sync, `chrome.storage.sync`, online rule lists, remote PAC URLs, online backup restore, background `alarms`, and telemetry
-- ⚡ **One-click & full keyboard popup**: switch profiles from the toolbar or press `Alt+Shift+O` (`?` shows shortcuts, `0` Direct, `S` System, `1–9` custom profiles, `A`/`T`/`R`/`O` for quick actions)
+- ⚡ **One-click & full keyboard popup**: switch profiles from the toolbar or press `Alt+Shift+O` (`?` shows shortcuts, `0` Direct, `S` System, `1–9` custom profiles, `A`/`T`/`R`/`O` for quick actions); `Alt+Shift+L` goes back to the last profile, and you can assign keys to profiles 1 to 9
 - 🎯 **Rules per site (Auto Switch)**: match by Host wildcard, URL wildcard, IP / CIDR, or regex; toggle individual rules **ON/OFF** without deleting them, attach notes, clone rows, or bulk-edit via **Edit source code**
+- 🧪 **Try a URL**: see which rule and proxy a URL gets before you apply your changes, search long rule lists, and find rules that are never used because an earlier rule covers them
 - 🌐 **First-class IP / CIDR routing**: `10.0.0.0/8`, `192.168.1.1`, and `fc00::/7` are built into the default basic condition types, with bare IPs automatically treated as `/32` or `/128`
 - 🎨 **Modern React UI & themes**: rebuilt options and popup interface with **Auto** (follows OS light/dark mode), **Dark**, **Light**, dozens of bundled **Base16 presets**, and **Custom CSS**
 - 📋 **Profile productivity**: one-click **Clone**, **Rename**, **Delete**, color picker, **Export PAC**, and customizable `[Direct]` / `[System Proxy]` built-in colors
 - 🔌 **Every common proxy protocol**: HTTP, HTTPS, SOCKS4, and SOCKS5 with optional authentication, separate servers for `http://`, `https://` and WebSocket, and a bypass list
-- 💾 **Graceful legacy `.bak` restore**: import local backups from SwitchyOmega or ZeroOmega — legacy sync and remote URL fields are stripped automatically
-- 🌍 **Clean multi-language support**: refined English (`en_US`) copy plus full Korean (`ko_KR`) and 25+ bundled locales
+- 💾 **Safe backup and restore**: leave passwords out of a backup, see what a backup holds before it replaces your settings, and undo the last restore. Backups from SwitchyOmega and ZeroOmega work too — legacy sync and remote URL fields are stripped automatically
+- 🌍 **Eight languages**: English, Chinese (Simplified and Traditional), Czech, Korean, Persian, Russian, Spanish and Ukrainian. A text without a translation is shown in English
 
 ## See it in action
 

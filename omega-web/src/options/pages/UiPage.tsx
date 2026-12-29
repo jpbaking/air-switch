@@ -172,6 +172,7 @@ export const UiPage: React.FC = () => {
             <span className="as-help">{tr('options_menuShortcutHelp')}</span>
           </div>
           <p className="as-help">{tr('options_menuShortcutMore')}</p>
+          <p className="as-help">{tr('options_profileShortcutsHelp')}</p>
         </div>
       </Card>
 

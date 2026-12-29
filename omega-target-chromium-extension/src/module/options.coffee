@@ -34,10 +34,11 @@ class ChromeOptions extends OmegaTarget.Options
             if requestTabId
               _tabInfo = {}
               _tabInfo[requestTabId] = @_requestMonitor.tabInfo[requestTabId]
-            port.postMessage({
-              type: 'init'
-              data: _tabInfo
-            })
+            @_addActionProfiles(_tabInfo).then ->
+              port.postMessage({
+                type: 'init'
+                data: _tabInfo
+              })
       port.onMessage.addListener(onMessage)
       @_networkInspectPorts.push(port)
       disConnect = =>
@@ -74,7 +75,7 @@ class ChromeOptions extends OmegaTarget.Options
         if not @_options['-enableQuickSwitch']
           # If we reach here, then the browser does not support popup.
           # Let's open the popup page in a tab.
-          chrome.tabs.create(url: 'popup/index.html')
+          chrome.tabs.create(url: 'popup.html')
           return
         profiles = @_options['-quickSwitchProfiles']
         index = profiles.indexOf(@_currentProfileName)
@@ -131,6 +132,24 @@ class ChromeOptions extends OmegaTarget.Options
       }
       chrome.storage.session.set(_zeroState)
 
+  ###*
+  # The profile a keyboard shortcut switches to.
+  # @param {string} command "last-profile", or "profile-1" to "profile-9" for
+  # the profiles in the order of the popup
+  # @returns {Promise<?string>} The name, or null if there is no such profile
+  ###
+  profileForCommand: (command) ->
+    number = /^profile-(\d)$/.exec(command)?[1]
+    if number
+      profile = OmegaPac.Profiles.listed(@_options)[number - 1]
+      return Promise.resolve(profile?.name ? null)
+    return Promise.resolve(null) if command != 'last-profile'
+    @_state.get({'previousProfileName': ''}).then ({previousProfileName}) =>
+      if previousProfileName and @profile(previousProfileName)
+        previousProfileName
+      else
+        null
+
   _proxyNotControllable: null
   proxyNotControllable: -> @_proxyNotControllable
   setProxyNotControllable: (reason, badge) ->
@@ -160,7 +179,6 @@ class ChromeOptions extends OmegaTarget.Options
     else
       @_badgeTitle = null
   clearBadge: ->
-    return if @externalApi.disabled
     if @_badgeTitle
       @currentProfileChanged('clearBadge')
     if @_proxyNotControllable
@@ -175,7 +193,7 @@ class ChromeOptions extends OmegaTarget.Options
     if quickSwitch
       chrome.action.setPopup({popup: ''})
     else
-      chrome.action.setPopup({popup: globalThis.POPUPHTMLURL})
+      chrome.action.setPopup({popup: 'popup.html'})
 
     chrome.contextMenus?.update('enableQuickSwitch', {checked: !!quickSwitch})
     Promise.resolve()
@@ -211,7 +229,9 @@ class ChromeOptions extends OmegaTarget.Options
                 }
               })
             )
-          if status is 'start'
+          # Matching every request costs time, and only the network monitor page
+          # shows the result.
+          if status is 'start' and @_networkInspectPorts.length > 0
             @_actionForUrl(req.url, {skipIcon: true})
               .then((action) ->
                 request = info.requests[req.requestId]
@@ -261,6 +281,17 @@ class ChromeOptions extends OmegaTarget.Options
             })
         port.onDisconnect.addListener =>
           delete @_tabRequestInfoPorts[tabId] if tabId?
+
+  # Finds the profile of the requests made before the network monitor page was
+  # opened, with the rules of now.
+  _addActionProfiles: (tabInfo) ->
+    pending = []
+    for own _, info of tabInfo when info
+      for own _, request of info.requests when not request.actionProfile
+        do (request) =>
+          found = @_actionForUrl(request.url, {skipIcon: true})
+          pending.push(found.then((action) -> request.actionProfile = action))
+    Promise.all(pending)
 
   printFixedProfile: (profile) ->
     return unless profile.profileType == 'FixedProfile'

@@ -10,6 +10,7 @@ import { OptionsWelcomeModal } from './OptionsWelcomeModal';
 import { RenameProfileModal } from './RenameProfileModal';
 import { ReplaceProfileModal } from './ReplaceProfileModal';
 import { ResetOptionsConfirmModal } from './ResetOptionsConfirmModal';
+import { RestoreConfirmModal } from './RestoreConfirmModal';
 
 /** Renders whichever options modal is currently open in the OptionsContext. */
 export const ModalHost: React.FC = () => {
@@ -61,6 +62,8 @@ export const ModalHost: React.FC = () => {
       return <ApplyOptionsConfirmModal {...common} />;
     case 'resetOptionsConfirm':
       return <ResetOptionsConfirmModal {...common} />;
+    case 'restoreConfirm':
+      return <RestoreConfirmModal {...common} summary={d.summary} undoDate={d.undoDate} />;
     case 'optionsWelcome':
       return <OptionsWelcomeModal {...common} upgrade={d.upgrade} />;
     default:

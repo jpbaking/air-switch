@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createFallbackOmegaTarget, OmegaTargetProvider } from '../../lib/omegaTarget';
 import type { OmegaProfile, OmegaTargetApi, PageInfo, RequestInfo } from '../../lib/types';
+import { lacksFirefoxPermissions } from '../../popup-app/permissions';
 import { PopupApp } from '../../popup-app/PopupApp';
 import { generateConditionSuggestion, generateDomainInfos } from '../../popup-app/logic';
 import { testGetMessage } from '../options/utils';
@@ -73,15 +74,14 @@ function makePopupTarget({ state = {}, pageInfo = null }: Setup = {}) {
 
 function renderPopup(target: OmegaTargetApi, hash = '') {
   const closeWindow = vi.fn();
-  const navigate = vi.fn();
   const inspectNetwork = vi.fn();
   window.OmegaTargetWeb = target;
   const utils = render(
     <OmegaTargetProvider target={target}>
-      <PopupApp hash={hash} closeWindow={closeWindow} navigate={navigate} inspectNetwork={inspectNetwork} />
+      <PopupApp hash={hash} closeWindow={closeWindow} inspectNetwork={inspectNetwork} />
     </OmegaTargetProvider>
   );
-  return { ...utils, closeWindow, navigate, inspectNetwork };
+  return { ...utils, closeWindow, inspectNetwork };
 }
 
 const examplePage: PageInfo = {
@@ -270,14 +270,14 @@ describe('PopupApp — #!addRule', () => {
     expect(store.lastProfileNameForCondition).toBe('work');
   });
 
-  it('disables submit on an empty pattern and returns to the quick popup on cancel', async () => {
+  it('disables submit on an empty pattern and returns to the menu on cancel', async () => {
     const { target } = makePopupTarget({ pageInfo: examplePage });
-    const { navigate } = renderPopup(target, '#!addRule');
+    renderPopup(target, '#!addRule');
     const input = await screen.findByLabelText('options_conditionDetails');
     fireEvent.change(input, { target: { value: '' } });
     expect(screen.getByRole('button', { name: 'popup_addCondition' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'dialog_cancel' }));
-    expect(navigate).toHaveBeenCalledWith('popup/index.html');
+    expect(await screen.findByRole('navigation')).toBeInTheDocument();
   });
 
   it('opens condition help in the options page', async () => {
@@ -413,5 +413,106 @@ describe('PopupApp — proxyNotControllable', () => {
     fireEvent.click(screen.getByRole('button', { name: 'popup_proxyNotControllableManage' }));
     expect(target.openManage).toHaveBeenCalled();
     expect(closeWindow).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('what the old popup could do', () => {
+  const external: OmegaProfile = { name: '', profileType: 'FixedProfile', color: '#abc' };
+  const press = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, { key });
+
+  it('puts the focus on the active profile', async () => {
+    renderPopup(makePopupTarget({}).target);
+    await screen.findByRole('navigation');
+    const active = document.querySelector('[data-nav].is-active')!;
+    expect(active).toHaveTextContent('auto');
+    expect(active).toHaveFocus();
+  });
+
+  it('lists the temporary rules and opens their page', async () => {
+    const { target } = makePopupTarget({ pageInfo: examplePage });
+    target.getTempRules = vi.fn(async () => ({ 'a.com': {}, 'b.com': {} }));
+    target.openTempRules = vi.fn(async () => {});
+    const { closeWindow } = renderPopup(target);
+    fireEvent.click(await screen.findByRole('button', { name: 'popup_tempRules (2)' }));
+    await waitFor(() => expect(closeWindow).toHaveBeenCalled());
+    expect(target.openTempRules).toHaveBeenCalled();
+  });
+
+  it('has no entry for temporary rules when there are none', async () => {
+    renderPopup(makePopupTarget({ pageInfo: examplePage }).target);
+    await screen.findByRole('button', { name: 'example.com' });
+    expect(screen.queryByRole('button', { name: /popup_tempRules/ })).toBeNull();
+  });
+
+  it('clears the temporary rule of the page', async () => {
+    const { target } = makePopupTarget({ pageInfo: { ...examplePage, tempRuleProfileName: 'work' } });
+    const { closeWindow } = renderPopup(target);
+    fireEvent.click(await screen.findByRole('button', { name: 'example.com' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'popup_clearTempRule' }));
+    await waitFor(() => expect(closeWindow).toHaveBeenCalled());
+    expect(target.addTempRule).toHaveBeenCalledWith('example.com', 'work', -1);
+  });
+
+  it.each([
+    [true, 1],
+    [undefined, 1],
+    [false, 0],
+  ])('shows the external proxy when the setting is %s', async (showExternalProfile, count) => {
+    renderPopup(makePopupTarget({ state: { externalProfile: external, showExternalProfile } }).target);
+    await screen.findByRole('navigation');
+    expect(screen.queryAllByRole('button', { name: 'popup_externalProfile' })).toHaveLength(count);
+  });
+
+  it.each([
+    ['ArrowRight', 'ArrowLeft'],
+    ['l', 'h'],
+  ])('opens and closes menus with %s and %s', async (open, close) => {
+    renderPopup(makePopupTarget({ pageInfo: examplePage }).target);
+    const page = await screen.findByRole('button', { name: 'example.com' });
+    page.focus();
+    press(open);
+    const items = await screen.findAllByRole('menuitem');
+    await waitFor(() => expect(items[0]).toHaveFocus());
+    press(open); // Already open: stays in the menu.
+    expect(items[0]).toHaveFocus();
+    press(close);
+    expect(page).toHaveFocus();
+    await waitFor(() => expect(screen.queryByRole('menuitem')).toBeNull());
+    press(close);
+    expect(page).toHaveFocus();
+  });
+
+  it('explains why the proxy cannot be changed', async () => {
+    const { target } = makePopupTarget({ state: { proxyNotControllable: 'app' } });
+    renderPopup(target);
+    fireEvent.click(await screen.findByRole('button', { name: 'popup_learnMore' }));
+    expect(target.openOptions).toHaveBeenCalledWith('#/general');
+  });
+});
+
+describe('Firefox permissions', () => {
+  const firefox = (sites: boolean, privateWindows: boolean, contextMenus: unknown = {}) => {
+    vi.stubGlobal('browser', {
+      proxy: { onRequest: {} },
+      permissions: { contains: async () => sites },
+      extension: { isAllowedIncognitoAccess: async () => privateWindows },
+    });
+    vi.stubGlobal('chrome', { contextMenus });
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('are not needed in other browsers', async () => {
+    expect(await lacksFirefoxPermissions()).toBe(false);
+  });
+
+  it.each([
+    [true, true, {}, false],
+    [false, true, {}, true],
+    [true, false, {}, true],
+    [true, false, undefined, false],
+  ])('sites %s, private windows %s, menus %s: %s', async (sites, privateWindows, menus, lacking) => {
+    firefox(sites, privateWindows, menus);
+    if (menus === undefined) vi.stubGlobal('chrome', {});
+    expect(await lacksFirefoxPermissions()).toBe(lacking);
   });
 });

@@ -52,26 +52,6 @@ function runPac(script) {
   };
 }
 
-// The proxy script Firefox runs: it gets its options in a message and returns proxy details.
-function runWebextScript(extensionDir) {
-  let deliver;
-  const sent = [];
-  const browser = { runtime: { onMessage: { addListener: (f) => { deliver = f; } }, sendMessage: (m) => { sent.push(m); } } };
-  const context = vm.createContext({ browser, URL });
-  vm.runInContext('var self = this, window = this, global = this;', context);
-  const file = path.join(extensionDir, 'js/omega_webext_proxy_script.min.js');
-  vm.runInContext(fs.readFileSync(file, 'utf8'), context, { filename: file });
-  const results = {};
-  for (const name of ['mixed', 'beta', 'sockets']) {
-    deliver({ event: 'proxyScriptStateChanged', options: clone(options), state: { currentProfileName: name } });
-    results[name] = Object.fromEntries(urls.map((url) => {
-      const { hostname } = new URL(url.replace(/^(wss?|ftp):/, 'http:'));
-      return [url, vm.runInContext(`FindProxyForURL(${JSON.stringify(url)}, ${JSON.stringify(hostname)})`, context)];
-    }));
-  }
-  return { sent, results };
-}
-
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const shape = (value) => Object.keys(value).sort();
 
@@ -110,6 +90,5 @@ export function describeBundles(extensionDir) {
     reparsed: RuleList.Switchy.parse(composed, 'alpha', 'direct').map((r) => [r.condition.conditionType, r.profileName]),
     direct,
     pac,
-    webext: runWebextScript(extensionDir),
   };
 }

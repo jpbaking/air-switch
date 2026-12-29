@@ -1042,29 +1042,22 @@ msgid "options_profileTypePacProfile"
 msgstr "Профиль PAC"
 
 msgid "options_profileDescPacProfile"
-msgstr "Выбор прокси на основе сетевого/локального PAC-скрипта."
+msgstr "Выбор прокси на основе PAC-скрипта."
 
 msgid "options_profileDescMorePacProfile"
-msgstr ""
-"Это может понадобится только если у вас есть PAC-скрипт или его URL-адрес. "
-"Не пытайтесь создать скрипт, если у вас нет знаний о PAC."
+msgstr "Это может понадобиться, только если у вас есть PAC-скрипт. Не пытайтесь создать скрипт, если у вас нет знаний о PAC."
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "Переключаемый профиль"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"Автоматическое применение различных профилей в различных условиях, таких как "
-"домены или шаблоны.\n"
-"Вы также можете импортировать опубликованные в сети правила для более "
-"удобного переключения. (Заменяет режим автопереключения со списком правил.)"
+msgstr "Автоматическое применение различных профилей в различных условиях, таких как домены или шаблоны.\n(Заменяет режим автопереключения со списком правил.)"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "Профиль списка правил"
 
 msgid "options_profileDescRuleListProfile"
-msgstr ""
-"Используется набор условий из сети, опубликованный другим пользователем."
+msgstr "Использование списка условий, который вы вставляете как текст."
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "Виртуальный профиль"

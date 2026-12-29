@@ -27,6 +27,6 @@ btn.onclick = async ()=>{
     document.querySelector('.incognito-access-required')?.remove()
   }
   if (hasPermission && isAllowedIncognitoAccess) {
-    location.href = 'index.html'
+    location.href = '../popup.html'
   }
 }

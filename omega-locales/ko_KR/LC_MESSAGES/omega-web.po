@@ -986,27 +986,22 @@ msgid "options_profileTypePacProfile"
 msgstr "PAC 프로필"
 
 msgid "options_profileDescPacProfile"
-msgstr "온라인 또는 로컬 PAC 스크립트를 사용해 프록시를 선택합니다."
+msgstr "PAC 스크립트를 사용해 프록시를 선택합니다."
 
 msgid "options_profileDescMorePacProfile"
-msgstr ""
-"PAC 스크립트나 그 URL을 가지고 있는 경우에만 필요합니다. PAC 스크립트에 익숙하지 "
-"않다면 만들지 마세요."
+msgstr "PAC 스크립트를 가지고 있는 경우에만 필요합니다. PAC 스크립트에 익숙하지 않다면 만들지 마세요."
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "전환 프로필"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"도메인이나 패턴 등 다양한 조건에 따라 서로 다른 프로필을 자동으로 적용합니다.\n"
-" 온라인에 게시된 규칙을 가져와 더 간편하게 전환할 수도 있습니다. (자동 전환 모드 + "
-"규칙 목록을 대체합니다.)"
+msgstr "도메인이나 패턴 등 다양한 조건에 따라 서로 다른 프로필을 자동으로 적용합니다.\n (자동 전환 모드 + 규칙 목록을 대체합니다.)"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "규칙 목록 프로필"
 
 msgid "options_profileDescRuleListProfile"
-msgstr "다른 사람이 게시한 온라인 조건 모음을 재사용합니다."
+msgstr "텍스트로 붙여넣은 조건 목록을 사용합니다."
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "가상 프로필"

@@ -26,6 +26,11 @@ chrome.contextMenus?.onClicked.addListener((info, tab) ->
   )
 )
 
+runCommand = null
+chrome.commands?.onCommand.addListener((command) ->
+  options?.ready.then(-> runCommand?(command))
+)
+
 # Updates must never clear storage: it holds the user's profiles and rules.
 chrome.runtime.onInstalled.addListener( (details) ->
   console.log('installed:', details) if details.reason in ['install', 'update']
@@ -210,12 +215,6 @@ zeroBackground = (zeroStorage, opts) ->
 
   options.initWithOptions(null, startupCheck)
 
-  options.externalApi = new OmegaTargetCurrent.ExternalApi(options)
-  options.externalApi.listen()
-
-  if chrome.runtime.id != OmegaTargetCurrent.SwitchySharp.extId and false
-    options.switchySharp = new OmegaTargetCurrent.SwitchySharp()
-    options.switchySharp.monitor()
   tabs = new OmegaTargetCurrent.ChromeTabs(actionForUrl)
   tabs.watch()
 
@@ -249,7 +248,6 @@ zeroBackground = (zeroStorage, opts) ->
   timeout = null
 
   proxyImpl.watchProxyChange (details) ->
-    return if options.externalApi.disabled
     return unless details
     notControllableBefore = options.proxyNotControllable()
     internal = false
@@ -344,9 +342,15 @@ zeroBackground = (zeroStorage, opts) ->
     else
       obj
 
+  runCommand = (command) ->
+    options.profileForCommand(command).then (name) ->
+      return unless name
+      options.applyProfile(name).then(refreshActivePageIfEnabled)
+
   refreshActivePageIfEnabled = ->
     return if zeroStorage['omega.local.refreshOnProfileChange'] == 'false'
     chrome.tabs.query {active: true, lastFocusedWindow: true}, (tabs) ->
+      return if tabs.length == 0
       url = tabs[0].pendingUrl or tabs[0].url
       return if not url
       return if url.substr(0, 6) == 'chrome'

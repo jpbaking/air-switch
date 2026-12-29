@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AlertTriangle, Check, ChevronDown, Filter, Plus, Settings } from 'lucide-react';
+import { AlertTriangle, Check, ChevronDown, Filter, List, Plus, Settings, X } from 'lucide-react';
 import { ProfileIcon } from '../components/ui';
 import { dispName, tr } from '../lib/i18n';
 import type { OmegaProfile, RequestInfo } from '../lib/types';
@@ -18,6 +18,8 @@ export interface PopupMenuViewProps {
   onSetDefaultProfile: (profileName: string, defaultProfileName: string) => void;
   onAddRule: () => void;
   onAddTempRule: (domain: string, profileName: string) => void;
+  onClearTempRule: (domain: string, profileName: string) => void;
+  onOpenTempRules: () => void;
   onShowRequestInfo: () => void;
   onOpenOptions: () => void;
 }
@@ -43,6 +45,8 @@ export const PopupMenuView: React.FC<PopupMenuViewProps> = ({
   onSetDefaultProfile,
   onAddRule,
   onAddTempRule,
+  onClearTempRule,
+  onOpenTempRules,
   onShowRequestInfo,
   onOpenOptions,
 }) => {
@@ -57,6 +61,21 @@ export const PopupMenuView: React.FC<PopupMenuViewProps> = ({
   const isActive = (name: string) =>
     isSystemProfile ? name === 'system' : currentProfileName === name;
   const isEffective = (name: string) => isSystemProfile && currentProfileName === name;
+
+  useEffect(() => {
+    if (nameExternalOpen) return; // The name field has the focus.
+    navRef.current?.querySelector<HTMLElement>('[data-nav].is-active')?.focus();
+    // Only when the popup opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // After a menu was opened with the keyboard, move into it.
+  const enterMenuRef = useRef(false);
+  useEffect(() => {
+    if (!enterMenuRef.current) return;
+    enterMenuRef.current = false;
+    navRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+  }, [openDefaultMenu, tempMenuOpen]);
 
   const customProfilesRef = useRef(data.customProfiles);
   customProfilesRef.current = data.customProfiles;
@@ -91,6 +110,22 @@ export const PopupMenuView: React.FC<PopupMenuViewProps> = ({
           if (i === -1) i = items.findIndex((item) => item.classList.contains('is-active'));
           const next = i + handler.dir;
           if (next >= 0) items[next]?.focus();
+          break;
+        }
+        case 'menu': {
+          const item = el?.closest('.popup-menu-nav > li');
+          const toggle = item?.querySelector<HTMLElement>('[aria-expanded]');
+          if (!item || !toggle) break;
+          const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+          if (handler.open && isOpen) {
+            item.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+          } else if (handler.open) {
+            enterMenuRef.current = true;
+            toggle.click();
+          } else if (isOpen) {
+            toggle.click();
+            item.querySelector<HTMLElement>('[data-nav]')?.focus();
+          }
           break;
         }
       }
@@ -223,6 +258,9 @@ export const PopupMenuView: React.FC<PopupMenuViewProps> = ({
                   {profileGlyph(profile)}
                   <ShortcutHint show={!!hint} hint={hint} />
                   <span className="as-popup-item-label">{dispName(profile)}</span>
+                  {profile.defaultProfileName && (
+                    <span className="as-popup-item-meta">[{dispName(profile.defaultProfileName)}]</span>
+                  )}
                 </button>
               </li>
             );
@@ -265,6 +303,7 @@ export const PopupMenuView: React.FC<PopupMenuViewProps> = ({
                       <button
                         type="button"
                         role="menuitem"
+                        data-nav
                         className={`as-popup-item ${p.name === profile.defaultProfileName ? 'is-active' : ''}`.trim()}
                         title={title}
                         onClick={() => onSetDefaultProfile(profile.name, p.name)}
@@ -324,6 +363,7 @@ export const PopupMenuView: React.FC<PopupMenuViewProps> = ({
                     <button
                       type="button"
                       role="menuitem"
+                      data-nav
                       className={`as-popup-item ${p.name === page.tempRuleProfileName ? 'is-active' : ''}`.trim()}
                       title={getProfileTitle(p, availableProfiles)}
                       onClick={() => {
@@ -336,12 +376,41 @@ export const PopupMenuView: React.FC<PopupMenuViewProps> = ({
                     </button>
                   </li>
                 ))}
+                {page.tempRuleProfileName && (
+                  <li role="none">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-nav
+                      className="as-popup-item"
+                      onClick={() => onClearTempRule(page.currentDomain!, page.tempRuleProfileName!)}
+                    >
+                      <span className="as-popup-item-icon">
+                        <X size={15} />
+                      </span>
+                      <span className="as-popup-item-label">{tr('popup_clearTempRule')}</span>
+                    </button>
+                  </li>
+                )}
               </ul>
             )}
           </li>
         )}
 
         <li className="as-popup-divider" role="separator" />
+
+        {!!page.tempRuleCount && (
+          <li>
+            <button type="button" data-nav className="as-popup-item" onClick={onOpenTempRules}>
+              <span className="as-popup-item-icon">
+                <List size={15} />
+              </span>
+              <span className="as-popup-item-label">
+                {tr('popup_tempRules')} ({page.tempRuleCount})
+              </span>
+            </button>
+          </li>
+        )}
 
         <li>
           <button

@@ -31,10 +31,12 @@ Baseline: 0% lines, 0% branches, 0% functions (0 agent tests)
 - [x] omega-web/src/options/modals/RenameProfileModal.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/modals/ReplaceProfileModal.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/modals/ResetOptionsConfirmModal.tsx — done (100% lines / 100% branches / 100% functions)
+- [x] omega-web/src/options/modals/RestoreConfirmModal.tsx — done, see 2026-12-29
 - [x] omega-web/src/options/modals/RuleRemoveConfirmModal.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/modals/RuleResetConfirmModal.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/modals/shared.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/OptionsApp.tsx — done (100% lines / 96.87% branches / 100% functions; line 60 `route.profileName ?? ''` arm unreachable from production routing)
+- [x] omega-web/src/options/backup.ts — done, see 2026-12-29
 - [x] omega-web/src/options/OptionsContext.tsx — done (100% lines / 97.88% branches / 100% functions)
 - [x] omega-web/src/options/pages/AboutPage.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/pages/BuiltinPage.tsx — done (100% lines / 100% branches / 100% functions)
@@ -47,17 +49,21 @@ Baseline: 0% lines, 0% branches, 0% functions (0 agent tests)
 - [x] omega-web/src/options/profiles/FixedAuthModal.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/profiles/FixedProfileEditor.tsx — done (100% lines / 98.03% branches / 100% functions)
 - [x] omega-web/src/options/profiles/PacProfileEditor.tsx — done (100% lines / 100% branches / 100% functions)
+- [x] omega-web/src/options/profiles/hiddenRules.ts — done, see 2026-12-29
 - [x] omega-web/src/options/profiles/RuleListProfileEditor.tsx — done (100% lines / 100% branches / 100% functions)
+- [x] omega-web/src/options/profiles/RuleTester.tsx — done, see 2026-12-29
 - [x] omega-web/src/options/profiles/shared.ts — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/profiles/SwitchProfileEditor.tsx — done (100% lines / 94.2% branches / 100% functions)
 - [x] omega-web/src/options/profiles/SwitchRuleRow.tsx — done (100% lines / 95.75% branches / 100% functions)
 - [x] omega-web/src/options/profiles/switchyRules.ts — done (100% lines / 96.15% branches / 100% functions)
+- [x] omega-web/src/options/profiles/traceUrl.ts — done, see 2026-12-29
 - [x] omega-web/src/options/profiles/UnsupportedProfileEditor.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/profiles/VirtualProfileEditor.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/options/router.ts — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/popup-app/AddRuleView.tsx — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/popup-app/logic.ts — done (100% lines / 100% branches / 100% functions)
 - [x] omega-web/src/popup-app/main.tsx — done (100% lines / 100% branches / 100% functions)
+- [x] omega-web/src/popup-app/permissions.ts — done, see 2026-12-29
 - [x] omega-web/src/popup-app/PopupApp.tsx — done (99.49% lines / 91.24% branches / 100% functions; remaining branches are unreachable defensive arms: `!data` guard, `: prev` setRule arms, currentDomain guards, `?? {}` state fallbacks, `?.` suggestion arm)
 - [x] omega-web/src/popup-app/PopupMenuView.tsx — done (100% lines / 98% branches / 100% functions; remaining: unreachable `!nav` guard and null event-target arm)
 - [x] omega-web/src/popup-app/ProxyNotControllableView.tsx — done (100% lines / 100% branches / 100% functions)
@@ -181,3 +187,9 @@ The following production findings were fixed on `goal/20261213-omega-web-fix-tes
 ## Behavior updates 2026-12-25
 - omega-web/src/options/profiles/FixedProfileEditor.tsx — `urlSchemes` and `proxyProperties`: `ftp` → `proxyForFtp` replaced by `ws` → `proxyForWs` — confirmed
 - omega-web/src/options/profiles/FixedProfileEditor.tsx — a saved `proxyForFtp` no longer has a row and is kept as it is; the `ws://, wss://` row can be cleared instead — confirmed
+
+## Behavior updates 2026-12-29 (2.2.0)
+
+- New: `backup.agentic.spec.tsx` (backups without passwords, the question before a restore, undo) and `ruleTools.agentic.spec.tsx` (rule tester, rule search, "never used" warnings).
+- `ruleTools.agentic.spec.tsx` compares `traceUrl` with the answers of the real PAC scripts in `tests/bundle/golden.json`, and runs every change of a condition type, because OmegaPac throws on conditions without a value.
+- `popup-app/permissions.ts` runs only in Firefox; `tests/e2e/firefox.test.mjs` covers it in the real browser.

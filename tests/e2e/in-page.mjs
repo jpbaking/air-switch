@@ -1,3 +1,5 @@
+import http from 'node:http';
+
 // Functions the update tests run inside the extension's options page, in either browser.
 export const SECRET = 'e2e-secret-password';
 
@@ -37,3 +39,16 @@ export const readState = `${send}${store}
     current: (await send('getState', 'currentProfileName')).currentProfileName,
     log: JSON.stringify(await logStore('readonly', (s) => s.getAll())),
   };`;
+
+// A server on this machine and custom CSS that asks it for an image, a font and another style sheet.
+// The outline shows that the CSS itself is applied.
+export async function startTracker() {
+  const seen = [];
+  const server = http.createServer((req, res) => { seen.push(req.url); res.end(); });
+  await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
+  const at = `http://127.0.0.1:${server.address().port}`;
+  const css = `@import url(${at}/import.css);
+    @font-face { font-family: tracker; src: url(${at}/font.woff2); }
+    body { outline: 7px solid red; font-family: tracker; background-image: url(${at}/image.png); }`;
+  return { seen, css, close: () => server.close() };
+}

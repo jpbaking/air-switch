@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { SECRET, readState, send, setUp } from './in-page.mjs';
+import { SECRET, readState, send, setUp, startTracker } from './in-page.mjs';
 import { firefoxPath, launchFirefox } from './marionette.mjs';
 import { install } from './old-version.mjs';
 import { openSockets, startTunnel } from './tunnel.mjs';
@@ -21,12 +21,15 @@ async function start(t) {
   const { command, run, close } = await launchFirefox(path.join(root, 'profile'));
   t.after(close);
   const dir = path.join(root, 'extension');
-  const load = () => command('Addon:Install', { path: dir, temporary: true, allowPrivateBrowsing: true });
+  const load = (allowPrivateBrowsing = true) =>
+    command('Addon:Install', { path: dir, temporary: true, allowPrivateBrowsing });
 
-  const inOptions = async (body) => {
+  const inOptions = (body) => inPage('options.html', body);
+  // `shown` is the page that ends up in the tab, if `file` sends the user elsewhere.
+  const inPage = async (file, body, shown = file) => {
     await run('chrome', `
-      const url = WebExtensionPolicy.getByID('${ID}').getURL('options.html');
-      const tab = gBrowser.addTab(url, { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
+      const url = WebExtensionPolicy.getByID('${ID}').getURL('${shown}');
+      const tab = gBrowser.addTab(WebExtensionPolicy.getByID('${ID}').getURL('${file}'), { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });
       gBrowser.selectedTab = tab;
       const { promise, resolve } = Promise.withResolvers();
       const timer = setInterval(() => {
@@ -39,10 +42,15 @@ async function start(t) {
       await promise;`);
     await command('Marionette:SetContext', { value: 'content' });
     const handles = await command('WebDriver:GetWindowHandles');
-    await command('WebDriver:SwitchToWindow', { handle: handles.at(-1) });
+    // The options page may have opened by itself, as it does after installing.
+    for (const handle of handles.reverse()) {
+      await command('WebDriver:SwitchToWindow', { handle });
+      const { value } = await command('WebDriver:GetCurrentURL');
+      if (new URL(value).pathname === `/${shown}`) break;
+    }
     return run('content', body);
   };
-  return { command, run, dir, load, inOptions };
+  return { command, run, dir, load, inOptions, inPage };
 }
 
 test('an update in Firefox keeps the settings and clears old logs', { skip, timeout: 90000 }, async (t) => {
@@ -81,3 +89,34 @@ test('Firefox sends WebSockets to their own proxy', { skip, timeout: 90000 }, as
   assert.ok(main.seen.includes('https.test:443'));
   assert.ok(!main.seen.some((host) => host.startsWith('ws')), String(main.seen));
 });
+
+test('custom CSS cannot make a page load anything in Firefox', { skip, timeout: 90000 }, async (t) => {
+  const tracker = await startTracker();
+  t.after(tracker.close);
+  const { dir, load, inOptions } = await start(t);
+  install(dir, { manifest: 'manifest-firefox.json' });
+  await load();
+  await inOptions(`${send}
+    const all = await send('getAll');
+    await send('reset', { ...all, '-customCss': ${JSON.stringify(tracker.css)} });`);
+  const outline = await inOptions(`
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return getComputedStyle(document.body).outlineWidth;`);
+  assert.equal(outline, '7px');
+  assert.deepEqual(tracker.seen, []);
+});
+
+for (const allowed of [true, false]) {
+  const shows = allowed ? 'the profiles' : 'what to allow';
+  test(`the popup in Firefox shows ${shows}`, { skip, timeout: 30000 }, async (t) => {
+    const { dir, load, inPage } = await start(t);
+    install(dir, { manifest: 'manifest-firefox.json' });
+    await load(allowed);
+    const seen = await inPage('popup.html', `
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      return { popup: await browser.action.getPopup({}), text: document.body.innerText };`,
+    allowed ? 'popup.html' : 'popup/grant_permissions.html');
+    assert.match(seen.popup, /\/popup\.html$/);
+    assert.match(seen.text, allowed ? /auto switch/i : /private browsing/i);
+  });
+}

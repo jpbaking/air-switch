@@ -868,24 +868,22 @@ msgid "options_profileTypePacProfile"
 msgstr "PAC情景模式"
 
 msgid "options_profileDescPacProfile"
-msgstr "根据在线或本地的PAC脚本选择代理。"
+msgstr "根据PAC脚本选择代理。"
 
 msgid "options_profileDescMorePacProfile"
-msgstr "如果您没有任何PAC脚本，也没有脚本的网址，则不必使用此情景模式。不了解PAC的用户不建议自行尝试编写脚本。"
+msgstr "如果您没有任何PAC脚本，则不必使用此情景模式。不了解PAC的用户不建议自行尝试编写脚本。"
 
 msgid "options_profileTypeSwitchProfile"
 msgstr "自动切换模式"
 
 msgid "options_profileDescSwitchProfile"
-msgstr ""
-"在不同的条件下，例如域或模式，自动应用不同的配置文件。\n"
-"为了方便切换，您也可以导入在线发布的规则。（替换 AutoSwitch 模式 + 规则列表.）"
+msgstr "在不同的条件下，例如域或模式，自动应用不同的配置文件。\n（替换 AutoSwitch 模式 + 规则列表.）"
 
 msgid "options_profileTypeRuleListProfile"
 msgstr "规则列表"
 
 msgid "options_profileDescRuleListProfile"
-msgstr "使用他人发布的在线规则列表来切换情景模式。"
+msgstr "使用您以文本形式粘贴的条件列表。"
 
 msgid "options_profileTypeVirtualProfile"
 msgstr "虚情景模式"

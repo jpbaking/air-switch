@@ -141,6 +141,7 @@ export function generateDomainInfos(info: RequestInfo, summaryDetail: boolean): 
 
 export type ShortcutHandler =
   | { kind: 'move'; dir: -1 | 1 }
+  | { kind: 'menu'; open: boolean }
   | { kind: 'shortcut'; name: string }
   | { kind: 'help' }
   | { kind: 'profile'; index: number };
@@ -156,6 +157,14 @@ export function shortcutForKey(key: string): ShortcutHandler | undefined {
     case 'j':
     case 'J':
       return { kind: 'move', dir: 1 };
+    case 'ArrowRight':
+    case 'l':
+    case 'L':
+      return { kind: 'menu', open: true };
+    case 'ArrowLeft':
+    case 'h':
+    case 'H':
+      return { kind: 'menu', open: false };
     case '0':
       return { kind: 'shortcut', name: '+direct' };
     case 's':
@@ -197,12 +206,11 @@ export const SHORTCUT_HELP_KEYS: Record<string, string> = {
   requestInfo: 'R',
 };
 
-export function openNetworkInspector(search: string = window.location.search): void {
+/** Opens the Network Monitor for the tab the popup belongs to. */
+export async function openNetworkInspector(): Promise<void> {
   const chromeApi = (globalThis as { chrome?: any }).chrome;
   if (!chromeApi?.runtime?.getURL || !chromeApi?.tabs?.create) return;
-  const activeTabId = new URLSearchParams(search).get('activeTabId');
-  const url = activeTabId
-    ? chromeApi.runtime.getURL(`popup/network/index.html?tabId=${encodeURIComponent(activeTabId)}`)
-    : chromeApi.runtime.getURL('popup/network/index.html');
-  chromeApi.tabs.create({ url });
+  const [tab] = await chromeApi.tabs.query({ active: true, lastFocusedWindow: true });
+  const search = tab?.id === undefined ? '' : `?tabId=${tab.id}`;
+  chromeApi.tabs.create({ url: chromeApi.runtime.getURL('popup/network/index.html' + search) });
 }

@@ -209,6 +209,12 @@ export interface SwitchRuleRowProps {
   resultProfiles: OmegaProfile[];
   options: OmegaOptions | null;
   showNotes: boolean;
+  /** False while only some rules are listed: dragging would skip the others. */
+  sortable?: boolean;
+  /** The address in the tester matches this rule. */
+  isTested?: boolean;
+  /** Index of an earlier rule that matches everything this one does. */
+  hiddenBy?: number;
   isDragging?: boolean;
   isDropTarget?: boolean;
   onChange: (mutator: RuleMutator) => void;
@@ -230,6 +236,9 @@ export const SwitchRuleRow: React.FC<SwitchRuleRowProps> = ({
   resultProfiles,
   options,
   showNotes,
+  sortable = true,
+  isTested = false,
+  hiddenBy,
   isDragging = false,
   isDropTarget = false,
   onChange,
@@ -436,7 +445,7 @@ export const SwitchRuleRow: React.FC<SwitchRuleRowProps> = ({
 
   return (
     <tr
-      className={`as-switch-rule-row ${isDragging ? 'is-dragging' : ''} ${isDisabled ? 'is-disabled' : ''}`.trim()}
+      className={`as-switch-rule-row ${isDragging ? 'is-dragging' : ''} ${isDisabled ? 'is-disabled' : ''} ${isTested ? 'is-tested' : ''}`.trim()}
       data-testid={`switch-rule-${index}`}
       data-rule-index={index}
       style={rowStyle}
@@ -456,13 +465,18 @@ export const SwitchRuleRow: React.FC<SwitchRuleRowProps> = ({
       <td style={{ whiteSpace: 'nowrap' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
           <span
-            draggable
+            draggable={sortable}
             role="button"
             tabIndex={-1}
             aria-label={`${tr('options_sort')} ${rowLabel}`}
             title={tr('options_sort')}
             data-testid={`switch-rule-handle-${index}`}
-            style={{ cursor: 'grab', display: 'inline-flex', color: 'var(--as-text-muted)' }}
+            style={{
+              cursor: sortable ? 'grab' : 'default',
+              display: 'inline-flex',
+              color: 'var(--as-text-muted)',
+              opacity: sortable ? 1 : 0.3,
+            }}
             onDragStart={(e) => {
               if (e.dataTransfer) {
                 e.dataTransfer.effectAllowed = 'move';
@@ -473,6 +487,9 @@ export const SwitchRuleRow: React.FC<SwitchRuleRowProps> = ({
             onDragEnd={onDragEnd}
           >
             <GripVertical size={16} />
+          </span>
+          <span className="as-rule-number" aria-hidden="true">
+            {index + 1}
           </span>
           <Button
             size="sm"
@@ -565,6 +582,11 @@ export const SwitchRuleRow: React.FC<SwitchRuleRowProps> = ({
         <fieldset disabled={isDisabled} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
           {renderDetails()}
         </fieldset>
+        {hiddenBy !== undefined && (
+          <p className="as-rule-hidden" data-testid={`switch-rule-hidden-${index}`}>
+            <AlertTriangle size={12} /> {tr('options_ruleHidden', [String(hiddenBy + 1)])}
+          </p>
+        )}
       </td>
       <td
         data-tour={index === 0 ? 'switch-rule-row-target' : undefined}

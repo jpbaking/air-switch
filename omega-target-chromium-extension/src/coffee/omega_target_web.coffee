@@ -167,6 +167,15 @@ createOmegaTarget = ->
       callBackgroundNoReply('applyProfile', name)
     addTempRule: (domain, profileName, toggle) ->
       callBackground('addTempRule', domain, profileName, toggle)
+    getTempRules: -> callBackground('getTempRules')
+    openTempRules: ->
+      new Promise (resolve) ->
+        url = chrome.runtime.getURL('popup/temp_rules/index.html')
+        chrome.tabs.query url: url, (tabs) ->
+          if tabs?.length > 0
+            chrome.tabs.update(tabs[0].id, {active: true}, -> resolve())
+          else
+            chrome.tabs.create({url: url}, -> resolve())
     addCondition: (condition, profileName) ->
       callBackground('addCondition', condition, profileName)
     addProfile: (profile) ->
@@ -200,6 +209,9 @@ createOmegaTarget = ->
     openManage: ->
       chrome.tabs.create url: 'chrome://extensions/?id=' + chrome.runtime.id
     openShortcutConfig: ->
+      if globalThis.browser?.commands?.openShortcutSettings
+        browser.commands.openShortcutSettings()
+        return
       chrome.tabs.create url: 'chrome://extensions/configureCommands'
     setRequestInfoCallback: (callback) ->
       requestInfoCallback = callback

@@ -576,6 +576,55 @@
   opacity: 0.5;
 }
 
+.as-switch-rule-row.is-tested td {
+  background-color: var(--as-accent-soft);
+}
+
+.as-rule-number {
+  min-width: 18px;
+  text-align: right;
+  font-size: var(--as-text-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--as-text-muted);
+}
+
+.as-rule-hidden {
+  margin: 4px 0 0;
+  font-size: var(--as-text-xs);
+  color: var(--as-warning);
+}
+
+.as-rule-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.as-rule-search .as-input-clear-wrap {
+  flex: 0 1 320px;
+}
+
+.as-tester-note {
+  margin: 8px 0 0;
+}
+
+.as-tester-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.as-tester-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- Badges & Alerts ---------- */
 .as-badge {
   display: inline-flex;

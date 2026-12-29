@@ -120,6 +120,21 @@ module.exports = exports =
         decorateCustomBuiltinProfiles(profile, options)
         callback(key, profile)
 
+  # The user's own profiles in the order of the popup, which has the same order
+  # in omega-web/src/lib/profiles.ts.
+  listed: (options) ->
+    order = {
+      FixedProfile: 1, PacProfile: 2, VirtualProfile: 4, SwitchProfile: 5
+      RuleListProfile: 6
+    }
+    rank = (profile) -> order[profile.profileType] ? 3
+    profiles = []
+    exports.each options, (key, profile) ->
+      unless profile.builtin or profile.name[0] == '_'
+        profiles.push(profile)
+    profiles.sort (a, b) ->
+      rank(a) - rank(b) or (if a.name < b.name then -1 else 1)
+
   profileResult: (profileName) ->
     key = exports.nameAsKey(profileName)
     if key == '+direct'

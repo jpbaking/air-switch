@@ -17,7 +17,7 @@ Branded Google Chrome ignores `--load-extension`, so the script uses Playwright'
 
 ## Diagrams
 
-`diagrams.py` writes the SVG diagrams in `docs/img`. They follow the visual style of [rusty-conduit.lazyway.io](https://rusty-conduit.lazyway.io/) and switch between light and dark with the reader's color scheme.
+`diagrams.py` writes the SVG diagrams in `docs/img`. They follow the visual style of [rustyconduit.lazyway.io](https://rustyconduit.lazyway.io/) and switch between light and dark with the reader's color scheme.
 
 ```sh
 python3 docs/tools/diagrams.py docs/img

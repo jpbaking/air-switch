@@ -78,15 +78,7 @@ msgid "condition_IpCondition"
 msgstr "Literales IP"
 
 msgid "condition_help_IpCondition"
-msgstr ""
-"Detecta peticiones únicamente por direcciones IP <b>literales</b> y en una "
-"determinada red especificada en <a href='https://en.wikipedia.org/wiki"
-"/Classless_Inter-Domain_Routing#CIDR_notation'>notación CIDR</a>.<br>Por "
-"ejemplo, la regla <code>127.0.0.1/16</code>, detecta todas las direcciones "
-"IP de tipo <code>127.0.*.*</code>.<br>La IP <code>127.0.0.1</code> cumple la "
-"regla, mientras que <code>127.1.0.0</code> no la cumple. Nombres como "
-"<code>localhost</code> nunca cumplirán la regla porque <b>no</b> son "
-"literales IP."
+msgstr "Detecta la petición solo si el host es una dirección IP <b>literal</b> dentro de la subred indicada en <a href='https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing#CIDR_notation'>notación CIDR</a>.<br>Ejemplos: <code>10.0.0.0/8</code> detecta <code>10.*.*.*</code>, <code>192.168.0.0/16</code> detecta <code>192.168.*.*</code> y <code>fc00::/7</code> detecta las direcciones IPv6 ULA.<br>Una IP sin prefijo (por ejemplo, <code>192.168.1.1</code> o <code>::1</code>) equivale a <code>/32</code> (IPv4) o <code>/128</code> (IPv6). Los nombres como <code>localhost</code> nunca coinciden porque <b>no</b> son IP literales."
 
 msgid "condition_UrlWildcardCondition"
 msgstr "Patrones de URL"
@@ -1323,20 +1315,136 @@ msgstr ""
 "¿Otras preguntas? ¿Necesitas ayuda con el uso de AirSwitch? Por favor ve nuestro <a href='https://airswitch.lazyway.io/faq.html'>FAQ</a>."
 
 msgid "about_copyright"
-msgstr ""
-"Copyright 2012-2017 <a href='https://github.com/FelisCatus/SwitchyOmega/blob/"
-"master/AUTHORS'>Los autores de SwitchyOmega</a>. Todos los derechos "
-"reservados."
+msgstr "Copyright 2012-2017 <a href='https://github.com/FelisCatus/SwitchyOmega/blob/master/AUTHORS'>Los autores de SwitchyOmega</a>. Todos los derechos reservados.<br>Copyright 2024-2025 <a href='https://github.com/zero-peak/ZeroOmega/graphs/contributors'>Los autores de ZeroOmega</a>.<br>Copyright 2026 <a href='https://airswitch.lazyway.io/'>AirSwitch (jpbaking)</a>."
 
 msgid "about_credits"
-msgstr ""
-"AirSwitch es posible gracias al proyecto de código abierto <a "
-"href='https://github.com/FelisCatus/SwitchyOmega'>AirSwitch</a> y otro <a "
-"href='https://github.com/FelisCatus/SwitchyOmega/blob/master/AUTHORS'>"
-"software de código abierto</a>."
+msgstr "<a href='https://airswitch.lazyway.io/'>AirSwitch</a> es una bifurcación de <a href='https://github.com/zero-peak/ZeroOmega'>ZeroOmega</a> y <a href='https://github.com/FelisCatus/SwitchyOmega'>SwitchyOmega</a>, y es posible gracias a otro <a href='https://github.com/jpbaking/air-switch/blob/main/AUTHORS'>software de código abierto</a>."
 
 msgid "about_license"
 msgstr ""
 "AirSwitch es <a href='https://www.gnu.org/philosophy/free-sw.en.html'>"
 "software libre</a> licenciado bajo <a href='https://www.gnu.org/licenses/"
 "gpl.html'>GNU General Public License</a> Versión 3 o posterior."
+
+msgid "profile_direct_badge_text"
+msgstr "Dir."
+
+msgid "profile_system_badge_text"
+msgstr "Sist"
+
+msgid "options_showResultProfileOnActionBadgeText"
+msgstr "Mostrar el nombre del perfil resultante en la insignia del icono."
+
+msgid "command_lastProfile"
+msgstr "Cambiar al último perfil"
+
+msgid "command_profile"
+msgstr "Cambiar al perfil"
+
+msgid "options_profileShortcutsHelp"
+msgstr "Otros atajos cambian de perfil sin abrir el menú: Alt+Shift+L vuelve al último perfil, y puede asignar teclas a los perfiles 1 a 9, en el orden del menú."
+
+msgid "options_backupIncludePasswords"
+msgstr "Incluir las contraseñas de los proxies"
+
+msgid "options_backupPasswordsWarning"
+msgstr "Cualquiera que abra el archivo de copia de seguridad podrá leerlas."
+
+msgid "options_backupPasswordsLeftOut"
+msgstr "Después de restaurar esta copia de seguridad, deberá introducir las contraseñas de nuevo."
+
+msgid "options_undoRestore"
+msgstr "Deshacer la última restauración"
+
+msgid "options_undoRestoreHelp"
+msgstr "Volver a la configuración anterior a la restauración del $DATE$."
+
+msgid "options_undoRestoreConfirm"
+msgstr "Esto recupera la configuración anterior a la restauración del $DATE$ y reemplaza todo lo que tiene ahora."
+
+msgid "options_restoreConfirm"
+msgstr "Esto reemplaza todos sus perfiles, reglas y ajustes actuales."
+
+msgid "options_restoreSummary"
+msgstr "Perfiles que se restaurarán: $PROFILES$. Reglas: $RULES$."
+
+msgid "options_restoreNoPasswords"
+msgstr "Algunos proxies de esta copia de seguridad no tienen contraseña. Tendrá que introducirla de nuevo."
+
+msgid "options_restoreUndoHint"
+msgstr "Su configuración actual se guarda en este dispositivo, así que puede deshacer esta acción."
+
+msgid "options_restoreConfirmButton"
+msgstr "Reemplazar mi configuración"
+
+msgid "options_builtin"
+msgstr "Integrados"
+
+msgid "options_theme"
+msgstr "Tema"
+
+msgid "options_builtinProfile"
+msgstr "Perfiles integrados"
+
+msgid "options_cloneProfile"
+msgstr "Clonar"
+
+msgid "options_proxy_proxyDNS"
+msgstr "Enviar las consultas DNS a través del proxy SOCKS."
+
+msgid "options_proxy_proxyDNSHelp"
+msgstr "Desactívelo si usa DNS sobre HTTPS en navegadores basados en Firefox."
+
+msgid "options_group_tester"
+msgstr "Probar una URL"
+
+msgid "options_testerUrl"
+msgstr "URL que se probará"
+
+msgid "options_testerHelp"
+msgstr "Vea qué regla y qué proxy se aplican a una URL, incluidos los cambios que aún no ha aplicado."
+
+msgid "options_testerInvalid"
+msgstr "Esto no es una dirección web."
+
+msgid "options_testerRule"
+msgstr "regla $NUMBER$: $CONDITION$"
+
+msgid "options_testerDirect"
+msgstr "Conexión directa"
+
+msgid "options_testerPac"
+msgstr "Lo decide el script PAC de este perfil"
+
+msgid "options_testerPathHidden"
+msgstr "Su navegador oculta a las reglas la ruta de las direcciones cifradas, así que solo ven $URL$"
+
+msgid "options_searchRules"
+msgstr "Buscar reglas"
+
+msgid "options_searchRulesCount"
+msgstr "$FOUND$ de $ALL$ reglas"
+
+msgid "options_ruleHidden"
+msgstr "Nunca se usa: la regla $NUMBER$ ya cubre esto."
+
+msgid "options_modalHeader_cloneProfile"
+msgstr "Clonar perfil"
+
+msgid "popup_learnMore"
+msgstr "Más información"
+
+msgid "popup_reload"
+msgstr "Recargar"
+
+msgid "contextMenu_networkMonitor"
+msgstr "Monitor de red"
+
+msgid "contextMenu_tempRulesManager"
+msgstr "Gestor de reglas temporales"
+
+msgid "popup_clearTempRule"
+msgstr "Quitar la regla temporal"
+
+msgid "popup_tempRules"
+msgstr "Reglas temporales"

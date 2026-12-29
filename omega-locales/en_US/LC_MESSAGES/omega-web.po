@@ -17,9 +17,6 @@ msgstr ""
 msgid "appNameShort"
 msgstr "AirSwitch"
 
-msgid "manifest_app_name"
-msgstr "AirSwitch"
-
 msgid "manifest_app_description"
 msgstr "Manage and switch between multiple proxies quickly & easily."
 
@@ -185,9 +182,6 @@ msgstr "Switchy"
 msgid "ruleListFormat_AutoProxy"
 msgstr "AutoProxy"
 
-msgid "ruleList_usageUrl"
-msgstr "https://github.com/FelisCatus/SwitchyOmega/wiki/RuleListUsage"
-
 msgid "ruleList_error_resultNotEnabled"
 msgstr "Missing '@with result' directive!"
 
@@ -209,17 +203,8 @@ msgstr "Close"
 msgid "dialog_save"
 msgstr "Save changes"
 
-msgid "dialog_ok"
-msgstr "OK"
-
 msgid "dialog_cancel"
 msgstr "Cancel"
-
-msgid "inputClear_clear"
-msgstr "Clear"
-
-msgid "inputClear_restore"
-msgstr "Restore"
 
 msgid "options_title"
 msgstr "AirSwitch Options"
@@ -339,12 +324,6 @@ msgstr ""
 msgid "options_notCycledProfiles"
 msgstr "Not Cycled Profiles"
 
-msgid "options_group_proxyChanges"
-msgstr "Proxy Changes"
-
-msgid "options_revertProxyChanges"
-msgstr "Revert proxy changes made by other apps."
-
 msgid "options_group_conflicts"
 msgstr "Conflicts"
 
@@ -388,36 +367,6 @@ msgstr "Show count of failed web requests for resources in the current tab."
 msgid "options_monitorWebRequestsHelp"
 msgstr "A yellow badge will be displayed on the icon if some resources fail to load,<br>"
 "and you can set the profile for such resources conveniently via the popup menu."
-
-msgid "options_downloadOptions"
-msgstr "Download Options"
-
-msgid "options_downloadOptionsHelp"
-msgstr "Configure the update frequency of online rule lists and PAC scripts."
-
-msgid "options_downloadInterval"
-msgstr "Download Interval"
-
-msgid "options_downloadInterval_15"
-msgstr "15 Minutes"
-
-msgid "options_downloadInterval_60"
-msgstr "1 Hour"
-
-msgid "options_downloadInterval_180"
-msgstr "3 Hours"
-
-msgid "options_downloadInterval_360"
-msgstr "6 Hours"
-
-msgid "options_downloadInterval_720"
-msgstr "12 Hours"
-
-msgid "options_downloadInterval_1440"
-msgstr "Every day"
-
-msgid "options_downloadInterval_never"
-msgstr "Never"
 
 msgid "options_group_importExportProfile"
 msgstr "Profile"
@@ -490,98 +439,6 @@ msgstr "Your current settings are kept on this device, so you can undo this."
 msgid "options_restoreConfirmButton"
 msgstr "Replace my settings"
 
-msgid "options_restoreOnline"
-msgstr "Restore from online"
-
-msgid "options_restoreOnlinePlaceholder"
-msgstr "Options file URL (e.g. 'http://example.com/switchy.bak')"
-
-msgid "options_restoreOnlineSubmit"
-msgstr "Restore"
-
-msgid "options_group_syncing"
-msgstr "Syncing (Experimental)"
-
-msgid "options_syncEnable"
-msgstr "Enable Syncing"
-
-msgid "options_useBuiltInSyncEnhance"
-msgstr "Enhance your remote sync experience with built-in browser sync"
-
-msgid "options_useBuiltInSyncEnhanceTip"
-msgstr "<li>After signing in to your browser account, the extension will be downloaded automatically and all synchronized settings will be restored.</li>"
-"<li>When settings change, they will be synchronized to other browsers immediately. (When this feature is disabled, AirSwitch checks for configuration changes every 5 minutes.)</li>"
-
-msgid "options_syncEnableForce"
-msgstr "Download from Sync"
-
-msgid "options_syncDisable"
-msgstr "Disable syncing"
-
-msgid "options_syncReset"
-msgstr "Clear remote copy"
-
-msgid "options_syncPristineHelp"
-msgstr ""
-"You can now automatically synchronize your settings and profiles across all "
-"your desktop devices running Chrome browser."
-
-msgid "options_syncSyncAlert"
-msgstr "Your options are automatically synchronized with your other devices."
-
-msgid "options_syncSyncHelp"
-msgstr ""
-"Please note that you must sign in to Chrome on each of your devices ("
-"including this one) for the syncing to actually work. <br> You may check this "
-"section on other devices to ensure that it is working."
-
-msgid "options_syncConflictAlert"
-msgstr "You have uploaded a copy of your options on another device via syncing."
-
-msgid "options_syncConflictHelp"
-msgstr ""
-"You may download the remote copy to your device if you like. <br>However, "
-"doing so would <b>overwrite your existing settings and profiles</b> on this "
-"device."
-
-msgid "options_syncUnsupportedHelp"
-msgstr ""
-"Options syncing is not supported on your platform or browser. For now, only "
-"Chrome browser on desktop is supported."
-
-msgid "options_syncBackend"
-msgstr "Sync Backend"
-
-msgid "options_syncBackendGist"
-msgstr "GitHub Gist"
-
-msgid "options_syncBackendWebdav"
-msgstr "WebDAV"
-
-msgid "options_syncUri"
-msgstr "Sync URI"
-
-msgid "options_syncUriPlaceholderGist"
-msgstr "Gist ID, e.g. https://gist.github.com/{username}/{Gist ID}"
-
-msgid "options_syncUriPlaceholderWebdav"
-msgstr "WebDAV URL, e.g. https://dav.example.com/path"
-
-msgid "options_syncWebdavUsername"
-msgstr "Username"
-
-msgid "options_syncWebdavUsernamePlaceholder"
-msgstr "WebDAV Username"
-
-msgid "options_syncWebdavPassword"
-msgstr "Password"
-
-msgid "options_syncWebdavPasswordPlaceholder"
-msgstr "WebDAV Password"
-
-msgid "options_syncWebdavHelp"
-msgstr "Enter your WebDAV service URL. Files will be stored in <URI>/zeroomega/"
-
 msgid "options_builtin"
 msgstr "Built-in"
 
@@ -602,12 +459,6 @@ msgstr "Rename"
 
 msgid "options_deleteProfile"
 msgstr "Delete"
-
-msgid "options_profileExportRuleList"
-msgstr "Publish rule list"
-
-msgid "options_profileExportRuleListHelp"
-msgstr "Export switch rules in text format for publishing."
 
 msgid "options_profileExportPac"
 msgstr "Export PAC"
@@ -657,11 +508,6 @@ msgstr ""
 "Warning: The username/password may be sent to unexpected servers returned by "
 "the PAC script."
 
-msgid "options_proxy_authAllWarningPacUrl"
-msgstr ""
-"Please make sure that you trust the script provided via the URL above before "
-"entering sensitive credentials."
-
 msgid "options_proxy_authAllWarningPacScript"
 msgstr ""
 "Please make sure that you trust the script below before providing sensitive "
@@ -682,9 +528,6 @@ msgstr "DIRECT"
 msgid "options_protocol_useDefault"
 msgstr "(use default)"
 
-msgid "options_proxy_single"
-msgstr "Use the proxy above for all protocols."
-
 msgid "options_proxy_expand"
 msgstr "Show Advanced"
 
@@ -703,35 +546,8 @@ msgstr "Servers for which you do not want to use any proxy: (One server on each 
 msgid "options_bypassListHelpLinkText"
 msgstr "(Wildcards and more available…)"
 
-msgid "options_group_pacUrl"
-msgstr "PAC URL"
-
-msgid "options_pacUrlHelp"
-msgstr ""
-"The PAC script will be updated from this URL. If it is left blank, the "
-"following script will be used directly instead."
-
-msgid "options_pacUrlFile"
-msgstr ""
-"PAC profiles with file: URLs can only be applied directly. They cannot be "
-"used as result profiles because local files cannot be accessed due to browser "
-"limitations."
-
-msgid "options_pacUrlFileDisabled"
-msgstr ""
-"Therefore, you cannot use a local PAC file for this profile. You can create a "
-"new PAC profile instead if you need one."
-
 msgid "options_group_pacScript"
 msgstr "PAC Script"
-
-msgid "options_pacScriptLastUpdate"
-msgstr "PAC script downloaded at $TIME$:"
-
-msgid "options_pacScriptObsolete"
-msgstr ""
-"PAC script is obsolete due to URL change. Press the download button above to "
-"update."
 
 msgid "options_group_virtualProfile"
 msgstr "Virtual Profile"
@@ -763,57 +579,14 @@ msgstr "Rule List Config"
 msgid "options_ruleListFormat"
 msgstr "Rule List Format"
 
-msgid "options_group_ruleListResult"
-msgstr "Rule list result profiles"
-
 msgid "options_ruleListMatchProfile"
 msgstr "Match profile"
 
 msgid "options_ruleListDefaultProfile"
 msgstr "Default profile"
 
-msgid "options_group_ruleListUrl"
-msgstr "Rule List URL"
-
-msgid "options_ruleListUrlHelp"
-msgstr ""
-"The rule list will be updated from this URL. If it is left blank, the "
-"following text will be parsed instead."
-
-msgid "options_group_ruleListHeaders"
-msgstr "Custom Headers"
-
-msgid "options_ruleListHeaderName"
-msgstr "Header Name"
-
-msgid "options_ruleListHeaderValue"
-msgstr "Header Value"
-
-msgid "options_ruleListHeaderNamePlaceholder"
-msgstr "e.g. Authorization"
-
-msgid "options_ruleListHeaderValuePlaceholder"
-msgstr "e.g. Bearer my-token"
-
-msgid "options_ruleListHeadersHelp"
-msgstr "You can specify custom HTTP headers to include when downloading the rule list. This is useful if, for example, the source requires authentication."
-
-msgid "options_deleteHeader"
-msgstr "Delete header"
-
-msgid "options_addHeader"
-msgstr "Add header"
-
 msgid "options_group_ruleListText"
 msgstr "Rule List Text"
-
-msgid "options_ruleListLastUpdate"
-msgstr "Rule list downloaded at $TIME$:"
-
-msgid "options_ruleListObsolete"
-msgstr ""
-"Rule list is obsolete due to URL change. Press the download button above to "
-"update."
 
 msgid "options_group_tester"
 msgstr "Try a URL"
@@ -878,15 +651,6 @@ msgstr "Clone"
 msgid "options_ruleNote"
 msgstr "Note"
 
-msgid "options_switchAttachedProfileInCondition"
-msgstr "Rule list rules"
-
-msgid "options_switchAttachedProfileInConditionDetails"
-msgstr "(Any request matching the rule list below)"
-
-msgid "options_switchAttachedProfileInConditionDisabled"
-msgstr "(Rule list rules are DISABLED)"
-
 msgid "options_switchDefaultProfile"
 msgstr "Default"
 
@@ -919,17 +683,6 @@ msgstr "Sa"
 
 msgid "options_group_conditionHelp"
 msgstr "About Condition Types"
-
-msgid "options_group_attachProfile"
-msgstr "Import online rule lists"
-
-msgid "options_attachProfile"
-msgstr "Add a rule list"
-
-msgid "options_attachProfileHelp"
-msgstr ""
-"You can reuse an online collection of conditions published by others by "
-"adding a rule list."
 
 msgid "options_modalHeader_welcome"
 msgstr "Welcome to AirSwitch"
@@ -987,11 +740,6 @@ msgstr "A profile with this name already exists."
 
 msgid "options_profileNameReserved"
 msgstr "Profile names beginning with a double underscore are reserved."
-
-msgid "options_profileNameHidden"
-msgstr ""
-"Profiles with names starting with an underscore will be hidden in the popup menu. "
-"However, they can still be used in places like switch profile results."
 
 msgid "options_modalHeader_replaceProfile"
 msgstr "Replace Profile"
@@ -1076,18 +824,6 @@ msgstr "Reset rules"
 msgid "options_resetRules_help"
 msgstr "Set profile for all rules"
 
-msgid "options_modalHeader_deleteAttached"
-msgstr "Remove Rule List"
-
-msgid "options_deleteAttachedConfirm"
-msgstr "Do you really want to remove the rule list from the current profile?"
-
-msgid "options_ruleListLineCount"
-msgstr "$COUNT$ line(s) of rules"
-
-msgid "options_deleteAttached"
-msgstr "Remove rule list"
-
 msgid "options_modalHeader_newProfile"
 msgstr "New Profile"
 
@@ -1167,34 +903,6 @@ msgstr "Options imported."
 
 msgid "options_importFormatError"
 msgstr "Invalid backup file!"
-
-msgid "options_importDownloadError"
-msgstr "Error downloading backup file!"
-
-msgid "options_profileDownloadSuccess"
-msgstr "Successfully updated profile."
-
-msgid "options_profileDownloadError"
-msgstr "Error downloading profile data!"
-
-msgid "options_profileDownloadError_NetworkError"
-msgstr "A network error occurred when updating."
-
-msgid "options_profileDownloadError_HttpError"
-msgstr "An HTTP error ($STATUS$) occurred when updating."
-
-msgid "options_profileDownloadError_HttpNotFoundError"
-msgstr "The Profile URL was not found on the server. Please double-check."
-
-msgid "options_profileDownloadError_HttpServerError"
-msgstr "The remote server responded with error ($STATUS$) when updating."
-
-msgid "options_profileDownloadError_ContentTypeRejectedError"
-msgstr "The downloaded data is invalid! "
-"You may open the Profile URL in your browser to inspect it."
-
-msgid "options_downloadProfileNow"
-msgstr "Download Profile Now"
 
 msgid "options_guide_fixedProfileStep"
 msgstr ""
@@ -1296,9 +1004,6 @@ msgstr "Manage extensions"
 msgid "popup_addConditionTo"
 msgstr "Add condition to"
 
-msgid "add_temp_condition"
-msgstr "Add temp condition"
-
 msgid "popup_addCondition"
 msgstr "Add condition"
 
@@ -1307,9 +1012,6 @@ msgstr "Options"
 
 msgid "popup_reload"
 msgstr "Reload"
-
-msgid "popup_reportIssues"
-msgstr "Report issues"
 
 msgid "popup_errorLog"
 msgstr "Save error log"
@@ -1341,15 +1043,6 @@ msgstr "Use this profile for all selected domains"
 msgid "options_pac_profile_unsupported_moz"
 msgstr "PAC Profiles WILL NOT work in Mozilla Firefox due to technical limitations!"
 
-msgid "popup_issueTemplate"
-msgstr ""
-"\n"
-"\n"
-"\n"
-"<!-- Please write your comment ABOVE this line. -->\n"
-"AirSwitch $projectVersion$\n"
-"$userAgent$"
-
 msgid "browserAction_profileDetails_PacProfile"
 msgstr "(PAC script)"
 
@@ -1365,22 +1058,10 @@ msgstr "(switching based on conditions)"
 msgid "browserAction_profileDetails_RuleListProfile"
 msgstr "(switching based on rule list)"
 
-msgid "browserAction_titleNormal"
-msgstr "AirSwitch:: $PROFILE$"
-
 msgid "browserAction_titleWithResult"
 msgstr ""
 "AirSwitch:: $1:PROFILE$\n"
 "$3:DETAILS$"
-
-msgid "browserAction_titleNewerOptions"
-msgstr "ERROR: A newer version of AirSwitch is required to load the stored options."
-
-msgid "browserAction_titleOptionError"
-msgstr "ERROR: The stored options are corrupted. Click here to RESET OPTIONS."
-
-msgid "browserAction_titleDownloadFail"
-msgstr "Warning: Failed to download PAC scripts and/or rule lists."
 
 msgid "browserAction_titleExternalProxy"
 msgstr "Note: The proxy settings are currently controlled by other app(s)."

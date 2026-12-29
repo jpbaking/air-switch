@@ -57,6 +57,8 @@ That's it: choose your Proxy Profile and the browser's traffic goes through it. 
 
 **Keyboard shortcuts in the popup:** press `?` (or `/`) inside the popup to show key hints — `0` for `[Direct]`, `S` for `[System Proxy]`, `1`–`9` for custom profiles, `A` to add a condition, `T` for a temporary rule, `R` for failed requests, `O` for Options, and arrow keys or `j`/`k` to navigate.
 
+**Without the popup:** press **Alt+Shift+L** to go back to the last profile you used. You can also assign keys to profiles 1 to 9 under **Options → Interface**.
+
 ![Diagram: the active profile decides where every request from the browser goes](img/hero.svg){: .diagram}
 
 ## 4. Use rules to switch automatically (optional) {#rules}
@@ -82,6 +84,12 @@ In this example:
 
 To add a rule, click **+ Add condition**, choose a **Condition Type**, type the pattern, and choose a **Profile**. Use the **ON** switch to temporarily disable a rule without deleting it, drag the handle (or click the up/down arrows) in the **Sort** column to reorder, and use the row action buttons to delete, clone, or attach a note. Click **Edit source code** in the top right to bulk-edit rules as text. Then click **Apply changes**, and select the Switch Profile in the toolbar popup to turn it on.
 
+### Check your rules
+
+Type an address under **Try a URL** to see which rule matches it and which proxy it gets, including changes you have not applied yet. Nothing is opened or sent.
+
+A rule marked **Never used** can't match, because a rule above it already covers it. In a long list, **Search rules** shows only the rules that contain a text.
+
 Tips:
 
 - **IP / CIDR** accepts `10.0.0.0/8`, `192.168.1.1` or `fc00::/7`. It matches URLs that use a literal IP address, not domain names.
@@ -91,6 +99,9 @@ Tips:
 ## 5. Back up your settings
 
 Under **Import/Export**, click **Make backup** to save a `.bak` file to your computer. Click **Restore from file** to load one back. Backups from SwitchyOmega and ZeroOmega work too.
+
+- A backup holds your proxy passwords, and anyone who opens the file can read them. Clear **Include proxy passwords** to leave them out.
+- A restore replaces all your settings, so AirSwitch shows what the backup holds and asks first. If you change your mind, click **Undo last restore**.
 
 ![Import/Export page with backup and restore buttons](images/06-import-export.png)
 
@@ -108,7 +119,7 @@ Backups are only stored where you save them; AirSwitch never uploads anything.
 
 ## Go further with rusty-conduit
 
-AirSwitch only sets the browser's proxy; you still need a proxy to point it at. [rusty-conduit](https://rusty-conduit.lazyway.io/) is a family of small, fast proxies in single Rust binaries, from the same author:
+AirSwitch only sets the browser's proxy; you still need a proxy to point it at. [rusty-conduit](https://rustyconduit.lazyway.io/) is a family of small, fast proxies in single Rust binaries, from the same author:
 
 - **Reach a homelab or private network:** run `rusty-conduit-ssh my-bastion`, then point an AirSwitch rule such as `*.home.internal` at a SOCKS5 profile on `127.0.0.1:1080`.
 - **Use the same rules outside the browser:** `rusty-conduit-switch` and the Rusty Conduit GUI desktop app import AirSwitch backups, so command-line tools, SDKs and containers can follow the rules you already wrote.

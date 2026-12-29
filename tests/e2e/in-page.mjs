@@ -3,9 +3,17 @@ import http from 'node:http';
 // Functions the update tests run inside the extension's options page, in either browser.
 export const SECRET = 'e2e-secret-password';
 
-export const send = `const send = (method, ...args) => new Promise((resolve, reject) =>
-  chrome.runtime.sendMessage({ method, args }, (reply) =>
-    reply?.error ? reject(new Error(JSON.stringify(reply.error))) : resolve(reply?.result)));`;
+// Right after installing, nobody may answer yet. Like the extension's own pages, ask again then.
+export const send = `const send = async (method, ...args) => {
+  for (let i = 0; i < 150; i += 1) {
+    const reply = await new Promise((resolve) =>
+      chrome.runtime.sendMessage({ method, args }, (r) => resolve(chrome.runtime.lastError ? undefined : r)));
+    if (reply?.error) throw new Error(JSON.stringify(reply.error));
+    if (reply) return reply.result;
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  throw new Error('No answer to ' + method);
+};`;
 const store = `const logStore = (mode, run) => new Promise((resolve, reject) => {
   const open = indexedDB.open('log-store');
   open.onupgradeneeded = () => open.result.createObjectStore('log-store');
